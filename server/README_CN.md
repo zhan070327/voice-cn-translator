@@ -1,6 +1,6 @@
 # SameFreq Cloud 部署
 
-桌面端默认使用本地平衡档。用户在详细设置登录并选择极速后，客户端先查权益，再上传语音片段或待翻译文字。服务端将请求转交给 Azure。API 不保存原始语音、待翻文字或译文。
+桌面端默认使用本地平衡档。用户在详细设置登录并选择极速后，客户端先查权益，再上传语音片段或待翻译文字。服务端将请求转交给所选的上游（国内或国外，见下）。API 不保存原始语音、待翻文字或译文。
 
 ## 本地验证
 
@@ -13,7 +13,7 @@ python -m pip install -r server/requirements.txt pytest
 python -m pytest -q server/tests
 ```
 
-测试启动 FastAPI 应用，使用临时 SQLite、测试生成的 RSA 密钥和模拟的 Azure、微信及支付宝网关。它们覆盖实际请求格式与签名核验路径。真实 Azure 资源、国内网络连通性、商户联调和游戏内延迟需要另行实测。
+测试启动 FastAPI 应用，使用临时 SQLite、测试生成的 RSA 密钥和模拟的 Azure、腾讯云、微信及支付宝网关。它们覆盖实际请求格式与签名核验路径。真实 Azure / 腾讯云资源、国内网络连通性、商户联调和游戏内延迟需要另行实测。`server/tests/test_tencent.py` 另有腾讯云 TC3 签名测试：规范请求串的哈希与腾讯云官方文档的工作示例逐字节一致，并对每次模拟上游请求独立重算签名核验。
 
 ## 环境变量
 
@@ -23,10 +23,6 @@ python -m pytest -q server/tests
 | --- | --- |
 | `JWT_SECRET` | JWT HS256 签名密钥，至少 32 字节，可用 `openssl rand -hex 32` 生成 |
 | `PUBLIC_BASE_URL` | 对外 HTTPS 基址，用于支付通知，网关需能访问 |
-| `AZURE_SPEECH_KEY` | Azure Speech 资源密钥 |
-| `AZURE_SPEECH_RESOURCE` | Azure Speech 资源短名 |
-| `AZURE_TRANSLATOR_KEY` | Azure Translator 资源密钥 |
-| `AZURE_TRANSLATOR_REGION` | Translator 资源实际区域，例如 `chinaeast2` |
 | `WECHAT_APP_ID` | 微信应用 ID，需与商户绑定 |
 | `WECHAT_MERCHANT_ID` | 微信支付商户号，开通 Native 支付 |
 | `WECHAT_MERCHANT_SERIAL` | 微信商户 API 证书序列号 |
@@ -41,6 +37,13 @@ python -m pytest -q server/tests
 
 | 可选变量 | 默认值及用途 |
 | --- | --- |
+| `TENCENT_SECRET_ID` | 国内模型密钥 ID，与 `TENCENT_SECRET_KEY` 成对配置，见下 |
+| `TENCENT_SECRET_KEY` | 国内模型密钥，只在服务端使用，绝不返回给客户端 |
+| `TENCENT_REGION` | `ap-guangzhou`，腾讯云机器翻译（TMT）区域 |
+| `AZURE_SPEECH_KEY` | 国外模型语音密钥，与以下三项成对配置，见下 |
+| `AZURE_SPEECH_RESOURCE` | 国外模型 Speech 资源短名 |
+| `AZURE_TRANSLATOR_KEY` | 国外模型翻译密钥 |
+| `AZURE_TRANSLATOR_REGION` | 国外模型 Translator 资源实际区域，例如 `chinaeast2` |
 | `DATABASE_PATH` | `server/samefreq.sqlite3`，生产环境设为服务用户专有的可写路径 |
 | `PLANS_FILE` | `server/plans.example.json`，默认套餐停用，价格待 HAOYU 定价 |
 | `AZURE_CLOUD` | `china`，决定 Speech 和 Translator 域名。保留 `global` 配置项 |
@@ -51,6 +54,20 @@ python -m pytest -q server/tests
 | `AUTH_REQUESTS_PER_MINUTE` | 每 IP 及每邮箱认证请求数上限，默认 12 |
 | `ORDERS_PER_MINUTE` | 每账号下单上限，默认 5 |
 | `TRANSLATION_MS_PER_CHARACTER` | 每个送译字符折算的等效试用毫秒数，默认 100，可按运营调整 |
+
+## 国内 / 国外模型切换
+
+在线识别和翻译有两个上游，客户端只选“国内模型”或“国外模型”，接口里不出现上游和模型名字：
+
+| 客户端选项 | 服务端上游 | 密钥 |
+| --- | --- | --- |
+| 国内模型（默认） | 腾讯云：一句话识别 + 机器翻译（TMT） | `TENCENT_SECRET_ID` / `TENCENT_SECRET_KEY` |
+| 国外模型 | Azure：Speech Fast Transcription + Translator | `AZURE_SPEECH_KEY` 等四项 |
+
+- 请求里不写就是国内模型：`/v1/speech?language=en` 默认国内；`/v1/translate` 的 `provider` 字段不写默认 `domestic`。写 `provider=foreign`（识别）或 `"provider": "foreign"`（翻译）走国外模型，其他值返回 `422 invalid_input`。
+- 所选上游没配密钥时自动用另一家；两家都没配时在线接口返回 `503 unavailable`，客户端回退本地，不扣试用。缺一半密钥（例如只配了 `TENCENT_SECRET_ID`）会在启动时明确报错。
+- 国内模型识别用腾讯云一句话识别：语种 `en` / `ja` / `ko` / `zh` 等各有专用引擎；`language=auto` 用中英粤引擎并按识别结果的文字推断语种；暂无专用引擎的语种（如泰米尔语）自动走国外模型。单段音频 Base64 后不超过 3 MB（客户端实际发送的语音片段远小于此）。
+- 响应里只有文字和语种，不含上游和模型名字。试用 5 小时计量、权益判定和限流与上游无关，两家走同一套账目。
 
 中国区 Translator 域名为 `api.translator.azure.cn`。Speech Fast Transcription 的实际可用区域及版本需用 HAOYU 的 Azure 中国资源验证。Azure 中国主权云文档和 Fast Transcription API 文档可用于排查端点、版本和能力。 [Azure 主权云语音](https://learn.microsoft.com/zh-cn/azure/ai-services/speech-service/sovereign-clouds) [Fast Transcription REST API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text) [Translator 主权云](https://learn.microsoft.com/zh-cn/azure/ai-services/translator/reference/sovereign-clouds)
 
@@ -97,8 +114,8 @@ server {
 | `POST /v1/auth/refresh` | `refresh_token`，轮换刷新令牌 |
 | `POST /v1/auth/logout` | `refresh_token`，吊销对应会话 |
 | `GET /v1/entitlement` 和 `GET /v1/subscription` | 剩余试用毫秒数、订阅状态和在线权限 |
-| `POST /v1/speech?language=auto` | `audio/wav` 请求体，16 kHz 单声道 16 位 PCM；返回文字及语种 |
-| `POST /v1/translate` | `text`、`source`、`target`，返回译文 |
+| `POST /v1/speech?language=auto` | `audio/wav` 请求体，16 kHz 单声道 16 位 PCM；返回文字及语种。`provider` 查询参数可选 `domestic`（默认，国内模型）或 `foreign`（国外模型） |
+| `POST /v1/translate` | `text`、`source`、`target`，返回译文。`provider` 字段可选 `domestic`（默认）或 `foreign` |
 | `GET /v1/plans` | 已启用套餐及人民币分价格 |
 | `POST /v1/orders` | `plan_id`、`channel`（`wechat` 或 `alipay`），返回订单 ID、支付链接、二维码 PNG 的 Base64 |
 | `GET /v1/orders/{order_id}` | 查询当前账号的订单与支付状态 |
@@ -109,7 +126,7 @@ server {
 
 ## 计量与收款
 
-每账号初始试用 5 小时。识别按实际发送的 PCM 采样帧折算毫秒，翻译按实际送译字符折算毫秒。服务端在请求 Azure 之前以事务预留额度，成功后确认账目，明确失败或超时释放预留。进程中断遗留的预留在后续额度查询或计量时释放。在线调用在本次余额不足时返回 `402 quota_exhausted`。订阅期间使用单独的周期账目，原试用余额保持可用。
+每账号初始试用 5 小时。识别按实际发送的 PCM 采样帧折算毫秒，翻译按实际送译字符折算毫秒。服务端在请求上游之前以事务预留额度，成功后确认账目，明确失败或超时释放预留。进程中断遗留的预留在后续额度查询或计量时释放。在线调用在本次余额不足时返回 `402 quota_exhausted`。订阅期间使用单独的周期账目，原试用余额保持可用。
 
 下单使用服务端套餐价格快照。将 `plans.example.json` 复制到部署配置目录，HAOYU 填写正整数 `price_cents` 并启用套餐后重启服务。微信 Native 和支付宝当面付均为扫码预付。付款后从当天起计一个日历月。提前续费从现有期限结束时起算，遇短月取末日。续费由用户主动发起。回调先验签，再核对应用、商户、订单和金额。订单结算与订阅周期在同一 SQLite 事务内写入，重复通知返回成功并沿用原周期。 [微信 Native 下单](https://pay.wechatpay.cn/doc/v3/merchant/4012791877) [微信支付回调](https://pay.wechatpay.cn/doc/v3/merchant/4012791882) [支付宝支付通知](https://aipay.alipay.com/article/2814)
 

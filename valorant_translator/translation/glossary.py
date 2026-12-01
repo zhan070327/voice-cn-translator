@@ -14,6 +14,46 @@ LOG = logging.getLogger(__name__)
 GLOSSARY_FILE = Path(__file__).resolve().parents[2] / "config" / "glossary.json"
 CUSTOM_GLOSSARY_FILE = APP_DIR / "glossary_custom.json"
 GAMES = GameCatalog().names()
+PAIR_GLOSSARY_DIR = Path(__file__).resolve().parents[2] / "config" / "pair_glossaries"
+_PAIR_CACHE: dict[tuple[str, str], Glossary | None] = {}
+
+
+def pair_glossary_path(source: str, target: str) -> Path:
+    """Per-language-pair glossary file, kept apart from per-game files.
+
+    ``GameCatalog`` discovers ``config/glossary_*.json`` as games, so pair
+    files live in ``config/pair_glossaries/`` instead of ``config/`` — a flat
+    ``glossary_ja_zh.json`` would otherwise show up as a bogus game.
+    """
+    return PAIR_GLOSSARY_DIR / f"glossary_{source}_{target}.json"
+
+
+def pair_glossary(source: str, target: str) -> Glossary | None:
+    """Load a language-pair glossary lazily; ``None`` when the pair has none.
+
+    Only the requested pair is ever loaded, and a missing file is not an
+    error — the caller falls back to bare M2M100 translation. Pair files
+    never borrow entries from another pair (or from the en→zh default).
+    """
+    key = (source, target)
+    if key not in _PAIR_CACHE:
+        path = pair_glossary_path(source, target)
+        if not path.is_file():
+            LOG.info("No pair glossary for %s→%s at %s", source, target, path)
+            _PAIR_CACHE[key] = None
+        else:
+            glossary = Glossary(path, pair=key)
+            if not glossary.data:
+                LOG.warning("Pair glossary for %s→%s could not be loaded from %s", source, target, path)
+                _PAIR_CACHE[key] = None
+            else:
+                LOG.info("Loaded pair glossary for %s→%s from %s", source, target, path)
+                _PAIR_CACHE[key] = glossary
+    return _PAIR_CACHE[key]
+
+
+def clear_pair_glossary_cache() -> None:
+    _PAIR_CACHE.clear()
 
 
 def default_glossary_path(game: str) -> Path:
@@ -88,7 +128,9 @@ def _load_default(path, backup):
 
 
 class Glossary:
-    def __init__(self, path: Path = GLOSSARY_FILE, *, backup: Path | None = None):
+    def __init__(self, path: Path = GLOSSARY_FILE, *, backup: Path | None = None,
+                 pair: tuple[str, str] | None = None):
+        self.pair = pair
         self.data = _load_default(path, backup)
         if path == GLOSSARY_FILE and CUSTOM_GLOSSARY_FILE.is_file():
             try:
@@ -276,6 +318,80 @@ class Glossary:
             return f"{self.weapons[text]}。"
         return None
 
+    def callout_pair(self, source: str) -> str | None:
+        """Translate tightly matched callouts for a non-English pair glossary.
+
+        Only used when this glossary was loaded for its own (source, target)
+        pair. Exact phrases, locations and count+location patterns come
+        from this pair's file only — never from the en→zh default.
+        """
+        if not self.data or self.pair is None:
+            return None
+        text = self.normalize(source)
+        exact = self.data.get("exact_phrases", {}).get(text)
+        if exact:
+            return exact
+        if text in self.locations:
+            return f"{self.locations[text]}。"
+        count = {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5}
+        amount_text = {1: "一个", 2: "两个", 3: "三个", 4: "四个", 5: "五个"}
+        site, amount = "", 0
+        if self.pair[0] == "ja":
+            # "Aメインに2人" / "Aに2人います" / "ミッドに1人" — site may be a
+            # letter, a "メイン/サイト" name, or ミッド; longest first so the
+            # bare letter never swallows the longer site name.
+            match = re.fullmatch(
+                r"([a-z]メイン|[a-z]サイト|ミッド|ミド|[a-z])(?:に)?\s*([1-5])人(?:います|いる)?",
+                text,
+            )
+            if match:
+                site, amount = match.group(1), count[match.group(2)]
+        elif self.pair[0] == "ko":
+            match = re.fullmatch(
+                r"([a-z]메인|[a-z]사이트|미드|[a-z])(?:에)?\s*([1-5])\s*명(?:\s*(?:있어|있어요))?",
+                text,
+            )
+            if match:
+                site, amount = match.group(1), count[match.group(2)]
+        if site and site in self.locations:
+            return f"{self.locations[site]}{amount_text[amount]}。"
+        return None
+
+    def _fix_translated_names(self, text: str, original: str) -> str:
+        source_words = self.normalize(original)
+        source_entities = dict.fromkeys(
+            self._entity_names[match[0]] for match in self._entity_pattern.finditer(source_words)
+        ) if self._entity_pattern else {}
+        aliases = {}
+        for canonical in source_entities:
+            for alias in self.data.get("translated_name_aliases", {}).get(canonical, []):
+                aliases.setdefault(alias, canonical)
+        if aliases:
+            pattern = "|".join(map(re.escape, sorted(aliases, key=len, reverse=True)))
+            text = re.sub(pattern, lambda match: aliases[match[0]], text)
+        return text
+
+    def postprocess_pair(self, translated: str, original: str = "") -> str:
+        """Fix machine output for a non-English pair, using only that pair's file.
+
+        Applies the pair's own target replacements (phrases M2M100 left
+        untranslated) and translated-name fixes. The en→zh contextual
+        rewrites and the "watch your eyes" repair do not apply here.
+
+        Replacements are plain substring matches, longest first — NOT the
+        word-boundary pattern the en→zh postprocess uses. Japanese and
+        Korean have no spaces between words, so a ``(?<!\\w)...(?!\\w)``
+        boundary can never match there; longest-first ordering keeps a
+        longer term (オペレーター) from being corrupted by its own prefix
+        (オペ).
+        """
+        text = translated.strip()
+        replacements = self.data.get("target_replacements", {})
+        for fragment in sorted(replacements, key=len, reverse=True):
+            if fragment in text:
+                text = text.replace(fragment, replacements[fragment])
+        return self._fix_translated_names(text, original)[:100]
+
     def postprocess(self, translated: str, original: str = "") -> str:
         text = translated.strip()
         if self._target_pattern:
@@ -293,15 +409,4 @@ class Glossary:
             if re.search(pattern + r"(?=\s*[,;.!?]|$)", source_with_apostrophes):
                 for literal in rule["literal"]:
                     text = text.replace(literal, rule["natural"])
-        source_words = self.normalize(original)
-        source_entities = dict.fromkeys(
-            self._entity_names[match[0]] for match in self._entity_pattern.finditer(source_words)
-        ) if self._entity_pattern else {}
-        aliases = {}
-        for canonical in source_entities:
-            for alias in self.data.get("translated_name_aliases", {}).get(canonical, []):
-                aliases.setdefault(alias, canonical)
-        if aliases:
-            pattern = "|".join(map(re.escape, sorted(aliases, key=len, reverse=True)))
-            text = re.sub(pattern, lambda match: aliases[match[0]], text)
-        return text[:100]
+        return self._fix_translated_names(text, original)[:100]

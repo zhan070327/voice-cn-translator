@@ -7,12 +7,19 @@ import re
 from urllib.parse import urlsplit
 
 REQUIRED = (
-    "JWT_SECRET", "AZURE_SPEECH_KEY", "AZURE_SPEECH_RESOURCE", "AZURE_TRANSLATOR_KEY",
-    "AZURE_TRANSLATOR_REGION", "PUBLIC_BASE_URL", "WECHAT_APP_ID", "WECHAT_MERCHANT_ID",
+    "JWT_SECRET", "PUBLIC_BASE_URL", "WECHAT_APP_ID", "WECHAT_MERCHANT_ID",
     "WECHAT_MERCHANT_SERIAL", "WECHAT_MERCHANT_PRIVATE_KEY", "WECHAT_API_V3_KEY",
     "WECHAT_PLATFORM_SERIAL", "WECHAT_PLATFORM_PUBLIC_KEY", "ALIPAY_APP_ID", "ALIPAY_SELLER_ID",
     "ALIPAY_APP_PRIVATE_KEY", "ALIPAY_PUBLIC_KEY",
 )
+# Online providers are optional and independent: set the keys for the providers
+# to offer. At least one provider should be configured for online mode; when
+# none is configured the server still starts and online endpoints answer 503.
+AZURE_VARS = (
+    "AZURE_SPEECH_KEY", "AZURE_SPEECH_RESOURCE", "AZURE_TRANSLATOR_KEY",
+    "AZURE_TRANSLATOR_REGION",
+)
+REGION_PATTERN = r"[a-z0-9][a-z0-9-]{0,62}"
 
 
 @dataclass(frozen=True)
@@ -30,6 +37,9 @@ class Settings:
     azure_cloud: str = "china"
     speech_url: str = ""
     speech_api_version: str = "2025-10-15"
+    tencent_secret_id: str = ""
+    tencent_secret_key: str = ""
+    tencent_region: str = "ap-guangzhou"
     online_per_minute: int = 90
     global_per_minute: int = 600
     auth_per_minute: int = 12
@@ -38,6 +48,14 @@ class Settings:
     access_seconds: int = 900
     refresh_seconds: int = 30 * 86400
     upstream_timeout: float = 1.6
+
+    @property
+    def azure_configured(self):
+        return all(self.secrets.get(name) for name in AZURE_VARS)
+
+    @property
+    def tencent_configured(self):
+        return bool(self.tencent_secret_id and self.tencent_secret_key)
 
     @classmethod
     def from_env(cls):
@@ -49,17 +67,27 @@ class Settings:
             raise ValueError("JWT_SECRET must be at least 32 bytes")
         if len(values["WECHAT_API_V3_KEY"].encode()) != 32:
             raise ValueError("WECHAT_API_V3_KEY must be exactly 32 bytes")
+        azure = {name: os.environ.get(name, "").strip() for name in AZURE_VARS}
+        _require_all_or_none(azure, "Azure")
+        tencent_id = os.environ.get("TENCENT_SECRET_ID", "").strip()
+        tencent_key = os.environ.get("TENCENT_SECRET_KEY", "").strip()
+        if bool(tencent_id) != bool(tencent_key):
+            raise ValueError("TENCENT_SECRET_ID and TENCENT_SECRET_KEY must be set together")
         domain = os.getenv("AZURE_CLOUD", "china")
         if domain not in {"china", "global"}:
             raise ValueError("AZURE_CLOUD must be china or global")
         for name in ("AZURE_SPEECH_RESOURCE", "AZURE_TRANSLATOR_REGION"):
-            if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", values[name]):
+            if azure[name] and not re.fullmatch(REGION_PATTERN, azure[name]):
                 raise ValueError(f"Invalid {name}")
-        if domain == "china" and values["AZURE_TRANSLATOR_REGION"] == "global":
+        if domain == "china" and azure["AZURE_TRANSLATOR_REGION"] == "global":
             raise ValueError("AZURE_TRANSLATOR_REGION requires a China region")
+        tencent_region = os.getenv("TENCENT_REGION", "ap-guangzhou").strip() or "ap-guangzhou"
+        if not re.fullmatch(REGION_PATTERN, tencent_region):
+            raise ValueError("Invalid TENCENT_REGION")
         public_url = values["PUBLIC_BASE_URL"].rstrip("/")
         _https("PUBLIC_BASE_URL", public_url)
         values["PUBLIC_BASE_URL"] = public_url
+        values.update({name: value for name, value in azure.items() if value})
         speech_url = os.getenv("AZURE_SPEECH_URL", "").strip()
         if speech_url:
             _https("AZURE_SPEECH_URL", speech_url)
@@ -74,12 +102,22 @@ class Settings:
             azure_cloud=domain,
             speech_url=speech_url,
             speech_api_version=api_version,
+            tencent_secret_id=tencent_id,
+            tencent_secret_key=tencent_key,
+            tencent_region=tencent_region,
             online_per_minute=_limit("ONLINE_REQUESTS_PER_MINUTE", 90),
             global_per_minute=_limit("GLOBAL_ONLINE_REQUESTS_PER_MINUTE", 600),
             auth_per_minute=_limit("AUTH_REQUESTS_PER_MINUTE", 12),
             orders_per_minute=_limit("ORDERS_PER_MINUTE", 5),
             text_ms_per_character=_limit("TRANSLATION_MS_PER_CHARACTER", 100),
         )
+
+
+def _require_all_or_none(values, label):
+    present = [name for name, value in values.items() if value]
+    if present and len(present) != len(values):
+        raise ValueError(f"{label} keys must be set together; missing: " + ", ".join(
+            name for name, value in values.items() if not value))
 
 
 def _https(name, url):

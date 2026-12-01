@@ -43,6 +43,8 @@ def validated_audio(payload):
 
 
 class Azure:
+    asr_languages = frozenset(SPEECH_LOCALES) | {"auto"}
+
     def __init__(self, settings, client):
         secrets = settings.secrets
         self.client = client

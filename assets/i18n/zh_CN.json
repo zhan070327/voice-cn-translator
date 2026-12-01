@@ -699,6 +699,9 @@
   "engine.config_precise": "本地 Whisper + M2M100 418M，识别模型另选，启用词库、改写和纠错",
   "engine.offline_limitations": "平衡和精准均为离线模式。词库没有的词要自己补，翻译准确度不如在线模式。",
   "engine.privacy": "极速会将语音和待翻译文字发送到服务器处理。",
+  "engine.provider": "在线模型",
+  "engine.provider_domestic": "国内模型",
+  "engine.provider_foreign": "国外模型",
   "engine.cloud_account": "SameFreq Cloud",
   "engine.sign_in": "登录 / 注册",
   "engine.signed_out": "未登录",
@@ -748,5 +751,11 @@
   "terms.add": "添加自定义术语",
   "terms.direction": "翻译方向",
   "terms.en_zh": "英 → 中",
-  "terms.zh_en": "中 → 英"
+  "terms.zh_en": "中 → 英",
+  "app.target_language": "字幕语言",
+  "app.ui_language": "界面语言",
+  "app.ui_language_zh": "中文",
+  "app.ui_language_en": "English",
+  "app.ui_language_restart_title": "需要重启",
+  "app.ui_language_restart": "界面语言将在下次启动时生效。"
 }

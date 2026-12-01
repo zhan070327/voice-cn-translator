@@ -131,14 +131,44 @@ def test_cloud_contracts_and_token_refresh(monkeypatch):
     assert saved == ["new-refresh"]
 
     first, refresh, retry, chinese, translation = captured
-    assert first.full_url == retry.full_url == "http://localhost:8000/v1/speech?language=auto"
-    assert chinese.full_url.endswith("?language=zh")
+    assert first.full_url == retry.full_url == "http://localhost:8000/v1/speech?language=auto&provider=domestic"
+    assert chinese.full_url.endswith("?language=zh&provider=domestic")
     assert refresh.get_header("Authorization") is None
     assert translation.get_header("Authorization") == "Bearer new-access"
-    assert json.loads(translation.data) == {"text": "Reloading.", "source": "en", "target": "zh"}
+    assert json.loads(translation.data) == {"text": "Reloading.", "source": "en", "target": "zh",
+                                            "provider": "domestic"}
     assert retry.get_header("Content-type") == "audio/wav"
     with wave.open(io.BytesIO(retry.data)) as wav:
         assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) == (1, 2, 16000, 3)
+
+
+def test_cloud_provider_choice_is_sent(monkeypatch, tmp_path):
+    captured = []
+
+    def reply(_client, request, **_kwargs):
+        captured.append(request)
+        if urlparse(request.full_url).path == "/v1/speech":
+            return {"text": "Hello.", "language": "en"}
+        return {"text": "你好。"}
+
+    monkeypatch.setattr(JsonRequest, "__call__", reply)
+    settings = online_settings()
+    assert settings.online_provider == "domestic"
+    settings.online_provider = "foreign"
+    client = CloudClient(settings)
+    assert CloudASR(client).transcribe(np.array([0.0, 0.5], dtype=np.float32), "auto") == Recognition(
+        "Hello.", "en", None)
+    assert CloudTranslation(client).translate("Hello.", "en", "zh") == "你好。"
+    speech, translation = captured
+    assert speech.full_url == "http://localhost:8000/v1/speech?language=auto&provider=foreign"
+    assert json.loads(translation.data) == {"text": "Hello.", "source": "en", "target": "zh",
+                                            "provider": "foreign"}
+    settings.online_provider = "bogus"
+    assert CloudClient(settings)._provider() == "domestic"
+    monkeypatch.setattr(config, "APP_DIR", tmp_path)
+    monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
+    (tmp_path / "config.json").write_text('{"online_provider":"bogus"}', encoding="utf-8")
+    assert config.Settings.load().online_provider == "domestic"
 
 
 def test_deadline_returns_despite_blocking_reader_and_does_not_queue_another_request():
