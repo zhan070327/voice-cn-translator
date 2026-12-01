@@ -28,6 +28,7 @@ class Settings:
     device_id: str = ""
     language: str = "auto"
     target_language: str = "zh"
+    ui_language: str = "zh"
     asr_provider: str = LOCAL_ASR
     whisper_model: str = "tiny"
     fast_mode: bool = True
@@ -36,6 +37,10 @@ class Settings:
     cloud_url: str = DEFAULT_CLOUD_URL
     cloud_access_token: str = field(default="", repr=False)
     cloud_refresh_token: str = field(default="", repr=False)
+    # Online provider choice, as seen by the client: "domestic" or "foreign".
+    # The server maps these to its upstreams; provider/model names are never
+    # shown in the UI. Default is domestic.
+    online_provider: str = "domestic"
     compute_device: str = "auto"
     font_size: int = 28
     overlay_x: int = 80
@@ -88,6 +93,10 @@ class Settings:
             settings = cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
             if settings.speed_mode not in SPEED_MODES:
                 settings.speed_mode = "balanced"
+            if settings.ui_language not in ("zh", "en"):
+                settings.ui_language = "zh"
+            if settings.online_provider not in ("domestic", "foreign"):
+                settings.online_provider = "domestic"
             if settings.speed_mode == "extreme" and settings.asr_provider == ONLINE_ASR:
                 settings.asr_provider, settings.translation_model = ONLINE_ASR, ONLINE_TRANSLATION
             else:

@@ -55,6 +55,15 @@ class CloudClient:
         self._retry_at = 0.0
         self.on_blocked = lambda _code: None
 
+    def _provider(self) -> str:
+        """Online provider choice for this request ("domestic"/"foreign").
+
+        Only these two values ever leave the client; the server maps them to
+        its upstreams. An unknown saved value falls back to domestic.
+        """
+        value = getattr(self.settings, "online_provider", "domestic")
+        return value if value in ("domestic", "foreign") else "domestic"
+
     def _url(self, path: str) -> str:
         base = self.settings.cloud_url.rstrip("/")
         parsed = urlsplit(base)
@@ -218,10 +227,13 @@ class CloudClient:
             raise
 
     def transcribe(self, audio, language):
-        return self._inference(self._speech, "/speech?" + urlencode({"language": language}), audio=_wav(audio))
+        return self._inference(self._speech, "/speech?" + urlencode(
+            {"language": language, "provider": self._provider()}), audio=_wav(audio))
 
     def translate(self, text, source, target):
-        return self._inference(self._translation, "/translate", {"text": text, "source": source, "target": target})
+        return self._inference(self._translation, "/translate",
+                               {"text": text, "source": source, "target": target,
+                                "provider": self._provider()})
 
 
 class CloudASR:

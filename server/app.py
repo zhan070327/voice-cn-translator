@@ -23,8 +23,14 @@ from .azure import Azure, MAX_AUDIO_BYTES, SAMPLE_RATE, SPEECH_LOCALES, Upstream
 from .payments import Alipay, Channel, PaymentError, WeChat
 from .settings import Settings
 from .store import Denied, Store, digest
+from .tencent import Tencent
 
 LOG = logging.getLogger("uvicorn.error").getChild("samefreq")
+
+# The only provider names the client ever sees. "domestic" and "foreign" are
+# mapped to upstream providers server-side; provider and model names are never
+# returned in responses.
+PROVIDERS = ("domestic", "foreign")
 
 
 class Input(BaseModel):
@@ -52,6 +58,14 @@ class Translation(Input):
     text: str = Field(min_length=1, max_length=2000)
     source: str = Field(max_length=8)
     target: str = Field(max_length=8)
+    provider: str = Field(default="domestic", max_length=8)
+
+    @field_validator("provider")
+    @classmethod
+    def check_provider(cls, value):
+        if value not in PROVIDERS:
+            raise ValueError("Expected domestic or foreign")
+        return value
 
 
 class Order(Input):
@@ -80,13 +94,36 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
     async def lifespan(app):
         async with httpx.AsyncClient(transport=transport, follow_redirects=False, trust_env=False,
                                       limits=httpx.Limits(max_connections=32, max_keepalive_connections=16)) as client:
-            app.state.azure = Azure(cfg, client)
+            app.state.azure = Azure(cfg, client) if cfg.azure_configured else None
+            app.state.tencent = Tencent(cfg, client) if cfg.tencent_configured else None
+            if app.state.azure is None and app.state.tencent is None:
+                LOG.warning("No online provider configured; online endpoints return unavailable")
             registry: dict[str, Channel] = {"wechat": WeChat(cfg.secrets, client), "alipay": Alipay(cfg.secrets, client)}
             app.state.channels = registry
             app.state.inflight = Semaphore(24)
             yield
 
     app = FastAPI(title="SameFreq Cloud", lifespan=lifespan)
+    app.state.azure = None
+    app.state.tencent = None
+
+    def resolve_provider(name, language=None):
+        """Pick the upstream backend for a request.
+
+        The requested provider comes first; when it is not configured, or it
+        has no speech engine for the requested language, the other configured
+        provider is used. Returns None when no provider can serve the request.
+        """
+        domestic = app.state.tencent
+        foreign = app.state.azure
+        order = (domestic, foreign) if name == "domestic" else (foreign, domestic)
+        for backend in order:
+            if backend is None:
+                continue
+            if language is not None and language not in backend.asr_languages:
+                continue
+            return backend
+        return None
 
     @app.middleware("http")
     async def body_limits(request, call_next):
@@ -184,8 +221,11 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
                 await run_in_threadpool(store.finalize, reservation, success)
 
     @app.post("/v1/speech")
-    async def speech(request: Request, language: str = "auto", user: str = Depends(account)):
+    async def speech(request: Request, language: str = "auto", provider: str = "domestic",
+                     user: str = Depends(account)):
         if language != "auto" and language not in SPEECH_LOCALES:
+            raise Denied(422, "invalid_input")
+        if provider not in PROVIDERS:
             raise Denied(422, "invalid_input")
         if request.headers.get("content-type") != "audio/wav":
             raise Denied(415, "invalid_input")
@@ -193,17 +233,23 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
             audio, frames = validated_audio(await read_bounded(request, MAX_AUDIO_BYTES))
         except ValueError:
             raise Denied(422, "invalid_input") from None
+        backend = resolve_provider(provider, language)
+        if backend is None:
+            raise Denied(503, "unavailable")
         elapsed_ms = (frames * 1000 + SAMPLE_RATE - 1) // SAMPLE_RATE
-        return await online(user, "asr", frames, elapsed_ms, app.state.azure.transcribe, audio, language)
+        return await online(user, "asr", frames, elapsed_ms, backend.transcribe, audio, language)
 
     @app.post("/v1/translate")
     async def translate(data: Translation, user: str = Depends(account)):
         text = data.text.strip()
         if not text or data.source not in SPEECH_LOCALES or data.target not in SPEECH_LOCALES:
             raise Denied(422, "invalid_input")
+        backend = resolve_provider(data.provider)
+        if backend is None:
+            raise Denied(503, "unavailable")
         units = len(text)
         return await online(user, "translation", units, units * cfg.text_ms_per_character,
-                            app.state.azure.translate, text, data.source, data.target)
+                            backend.translate, text, data.source, data.target)
 
     @app.post("/v1/orders", status_code=201)
     async def create_order(data: Order, user: str = Depends(account)):

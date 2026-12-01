@@ -1,5 +1,5 @@
 from __future__ import annotations
-from valorant_translator.ui.texts import tr
+from valorant_translator.ui.texts import language as ui_language, set_language, tr
 
 import logging
 import math
@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
 from valorant_translator.audio.capture import list_devices, preferred_microphone
 from valorant_translator.feedback import FeedbackStore
 from valorant_translator.config import APP_DIR, MODEL_DIR, SPEED_MODES, Settings, get_model_dir
+from valorant_translator.languages import DEFAULT_LANGUAGES
 from valorant_translator.history import HistoryStore
 from valorant_translator.models.catalog import fetch_catalog, install_selected
 from valorant_translator.models.cloud import CloudClient, CloudError
@@ -109,6 +110,12 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.settings = Settings.load()
+        # Interface language applies at startup; the module-level caption
+        # hints were evaluated at import time (Chinese), so refresh them.
+        set_language(self.settings.ui_language)
+        global FIRST_CAPTION_HINT, EMPTY_HISTORY
+        FIRST_CAPTION_HINT = tr("app.first_caption_hint")
+        EMPTY_HISTORY = tr("app.empty_recent_history")
         self.cloud = CloudClient(self.settings, save_session=self.settings.save)
         self._cloud_mode_check = None
         self._cloud_account_dialog = None
@@ -612,6 +619,11 @@ class MainWindow(QMainWindow):
         self.language_combo = self._combo([(tr("app.0058"), "auto"),
                                             *[(name, code) for code, name in LANGUAGES.items()]], self.settings.language)
         self._row(form, tr("app.0059"), self.language_combo)
+        target_names = {code: name.removesuffix("（直接显示）")
+                        for code, name in DEFAULT_LANGUAGES.translation_names().items()}
+        self.target_language_combo = self._combo([(name, code) for code, name in target_names.items()],
+                                                 self.settings.target_language)
+        self._row(form, tr("app.target_language"), self.target_language_combo)
         if self._model_channel and self._model_channel["channel"] == "dual":
             self.model_source = self._combo([(tr("app.0061"), "cos"), (tr("app.0062"), "huggingface")],
                                             self.settings.model_source)
@@ -723,6 +735,11 @@ class MainWindow(QMainWindow):
         self.reduce_motion_check.setChecked(self.settings.reduce_motion)
         self.reduce_motion_check.toggled.connect(self._set_reduce_motion)
         form.addRow(self.reduce_motion_check)
+        self.ui_language_combo = self._combo([(tr("app.ui_language_zh"), "zh"),
+                                              (tr("app.ui_language_en"), "en")],
+                                             self.settings.ui_language)
+        self.ui_language_combo.currentIndexChanged.connect(self._ui_language_changed)
+        self._row(form, tr("app.ui_language"), self.ui_language_combo)
         form = self._settings_card(settings_layout, tr("app.0099"), "shield")
         self.history_check = self._check(tr("app.0100"), self.settings.save_history)
         self.history_check.setToolTip(tr("app.0101"))
@@ -1115,6 +1132,14 @@ class MainWindow(QMainWindow):
         self.settings.save()
         self._apply_theme()
 
+    def _ui_language_changed(self):
+        # The interface language only takes effect on restart: every label
+        # is already rendered. Tell the user once, instead of silently
+        # leaving the UI in the old language.
+        if self.ui_language_combo.currentData() != ui_language():
+            QMessageBox.information(self, tr("app.ui_language_restart_title"),
+                                    tr("app.ui_language_restart"))
+
     def _sync_motion(self):
         reduced = self.settings.reduce_motion
         for item in (*self.findChildren(LoadingSkeleton), self.caption_light, self.nav_capsule,
@@ -1352,6 +1377,14 @@ class MainWindow(QMainWindow):
         account.addWidget(self.cloud_account_button)
         form.addRow(tr("engine.cloud_account"), account)
         self._show_cloud_balance()
+        # Online provider choice. Only "国内模型" / "国外模型" are shown;
+        # provider and model names are never exposed in the UI. The choice
+        # only takes effect in extreme mode and applies to the next request.
+        self.provider_combo = self._combo(
+            [(tr("engine.provider_domestic"), "domestic"),
+             (tr("engine.provider_foreign"), "foreign")],
+            self.settings.online_provider)
+        self._row(form, tr("engine.provider"), self.provider_combo)
 
     def _sync_engine_preset(self):
         widgets = (self.speed_combo, self.fast_check, *self.glossary_checks.values())
@@ -1653,7 +1686,14 @@ class MainWindow(QMainWindow):
         if self.device_combo.currentData():
             settings.device_id = str(self.device_combo.currentData())
         settings.language = self.language_combo.currentData()
+        target = self.target_language_combo.currentData()
+        if target in DEFAULT_LANGUAGES.translation_names():
+            settings.target_language = target
+        if hasattr(self, "ui_language_combo"):
+            settings.ui_language = self.ui_language_combo.currentData()
         settings.whisper_model = self.model_combo.currentData()
+        if hasattr(self, "provider_combo"):
+            settings.online_provider = self.provider_combo.currentData()
         settings.compute_device = self.compute_combo.currentData()
         if hasattr(self, "model_source"):
             settings.model_source = self.model_source.currentData()
@@ -2090,14 +2130,14 @@ class MainWindow(QMainWindow):
         label.setToolTip(hint if valid else "")
         label.setVisible(valid)
 
-    def _show_caption(self, translated, original, language, seconds, *, historical=False):
+    def _show_caption(self, translated, original, language, seconds, *, historical=False, bilingual=False):
         self._has_result = True
         self._caption_state("default")
-        self.original_label.setProperty("bilingual", language == "zh")
+        self.original_label.setProperty("bilingual", bilingual)
         self.language_label.setText(tr("app.0193", p0=LANGUAGES.get(language, language)) if language else "")
         self.language_label.setVisible(bool(language))
         self.original_label.setText(tr("app.0194", p0=original) if original else "")
-        self.original_label.setVisible((self.settings.show_original or language == "zh") and bool(original))
+        self.original_label.setVisible((self.settings.show_original or bilingual) and bool(original))
         if self.chinese_label.property("quiet"):
             self.chinese_label.setProperty("quiet", False)
             self.chinese_label.style().unpolish(self.chinese_label)
@@ -2126,9 +2166,10 @@ class MainWindow(QMainWindow):
         self._has_live_result = True
         display_original = result.display_original or result.original
         self.overlay.add_subtitle(result.chinese, display_original,
-                                  always_bilingual=result.language == "zh" and bool(result.display_original))
+                                  always_bilingual=bool(result.display_original))
         total = result.total_seconds if result.audio_end_time is None else time.monotonic() - result.audio_end_time
-        self._show_caption(result.chinese, display_original, result.language, total)
+        self._show_caption(result.chinese, display_original, result.language, total,
+                           bilingual=bool(result.display_original))
         self._quick_translation_count += 1
         self.quick_count.setText(str(self._quick_translation_count))
         self.quick_latency.setText(tr("app.0197", p0=total) if math.isfinite(total) and total >= 0 else "—")
@@ -2388,7 +2429,7 @@ class MainWindow(QMainWindow):
     def _refresh_recent_translations(self):
         read_failed = False
         try:
-            entries = self.history.recent(3, target_language="zh") if self.history is not None else []
+            entries = self.history.recent(3, target_language=self.settings.target_language) if self.history is not None else []
             message = EMPTY_HISTORY if self.history is not None else tr("app.recent_history_unavailable")
         except Exception:
             LOG.exception("Could not read recent translations")
@@ -2431,16 +2472,17 @@ class MainWindow(QMainWindow):
         self._set_previous_original("", False)
         if entries:
             latest = entries[0]
-            original = latest.display_original if latest.language == "zh" else latest.original
+            original = latest.display_original or latest.original
             self._show_caption(latest.corrected_chinese or latest.chinese, original,
-                               latest.language, latest.total_seconds, historical=True)
+                               latest.language, latest.total_seconds, historical=True,
+                               bilingual=bool(latest.display_original))
             if len(entries) > 1:
                 previous = entries[1]
                 self.previous_caption.setText(previous.corrected_chinese or previous.chinese)
                 self.previous_caption.show()
-                original = previous.display_original if previous.language == "zh" else previous.original
+                original = previous.display_original or previous.original
                 self._set_previous_original(tr("app.0194", p0=original) if original else "",
-                                            previous.language == "zh")
+                                            bool(previous.display_original))
                 self._set_caption_latency(self.previous_latency, previous.total_seconds,
                                           tr("app.caption_latency_historical"))
         else:
@@ -2479,8 +2521,8 @@ class MainWindow(QMainWindow):
         for row, entry in enumerate(entries):
             values = (entry.created_at.replace("T", " ")[:19], entry.original,
                       entry.corrected_chinese or entry.chinese,
-                      (LANGUAGES.get(entry.language, entry.language) if entry.target_language == "zh"
-                       else f"{entry.language} → {entry.target_language}"),
+                      f"{LANGUAGES.get(entry.language, entry.language)} → "
+                      f"{LANGUAGES.get(entry.target_language, entry.target_language)}",
                       f"{entry.total_seconds:.2f}s" if entry.total_seconds >= 0 else "")
             for column, value in enumerate(values):
                 item = QTableWidgetItem(value)

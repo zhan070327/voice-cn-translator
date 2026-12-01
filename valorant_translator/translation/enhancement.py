@@ -96,6 +96,10 @@ class GameEnhancer:
                 translated = self.glossary.callout(text)
                 if translated:
                     return translated, f"legacy:{normalized}"
+            if self.glossary.pair == (source, target):
+                translated = self.glossary.callout_pair(text)
+                if translated:
+                    return translated, f"pair_callout:{normalized}"
         return None, ""
 
     def match(self, original: str, source: str, target: str, settings, *, filter_speech: bool = True) -> Match:

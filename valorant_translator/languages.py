@@ -53,5 +53,9 @@ class LanguageCatalog:
     def names(self) -> dict[str, str]:
         return {code: item.name for code, item in self._languages.items() if item.asr}
 
+    def translation_names(self) -> dict[str, str]:
+        """Names of languages usable as a subtitle (target) language."""
+        return {code: item.name for code, item in self._languages.items() if item.translation}
+
 
 DEFAULT_LANGUAGES = LanguageCatalog.from_file(LANGUAGE_FILE)

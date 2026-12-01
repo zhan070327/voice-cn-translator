@@ -5,7 +5,7 @@
   #define MyAppName "同频"
   #define MySetupName "SameFreq_Beta_Setup"
 #endif
-#define MyAppVersion "0.6.1"
+#define MyAppVersion "0.4.0"
 #define MyAppExe "ValorantTranslator.exe"
 
 [Setup]

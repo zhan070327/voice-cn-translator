@@ -23,7 +23,7 @@ from valorant_translator.models.providers import (
 )
 from valorant_translator.recognition.whisper import LocalWhisper, Recognition
 from valorant_translator.translation.enhancement import GameEnhancer
-from valorant_translator.translation.glossary import Glossary, game_glossary
+from valorant_translator.translation.glossary import Glossary, game_glossary, pair_glossary
 from valorant_translator.translation.m2m import LocalM2M
 from valorant_translator.ui.texts import tr
 
@@ -104,6 +104,7 @@ class Pipeline:
         self.task_ids = count(1)
         self.history = history
         self.custom_rules = custom_rules
+        self._pair_enhancers: dict[tuple[str, str], GameEnhancer | None] = {}
         self.diagnostics = Diagnostics()
         self.chinese_converter = OpenCC("t2s")
         self.jobs: queue.Queue[SpeechChunk] = queue.Queue(maxsize=4)
@@ -339,6 +340,20 @@ class Pipeline:
             machine_translation=raw, glossary_rules=rule, confidence=recognized.probability,
         )
 
+    def _pair_enhancer(self, source: str, target: str) -> GameEnhancer | None:
+        """Per-language-pair enhancer, loaded lazily and cached per pair.
+
+        Returns ``None`` when the pair has no glossary file — the caller
+        then uses the default enhancer and bare M2M100 translation.
+        """
+        key = (source, target)
+        if key not in self._pair_enhancers:
+            pair = pair_glossary(source, target)
+            self._pair_enhancers[key] = (
+                GameEnhancer(self.settings.game, pair, self.custom_rules) if pair is not None else None
+            )
+        return self._pair_enhancers[key]
+
     def _notify_fallback(self, stage: str) -> None:
         with self._fallback_lock:
             if self._fallback_announced:
@@ -489,8 +504,10 @@ class Pipeline:
                     continue
                 started = time.monotonic()
                 target = self.settings.target_language
-                matched = enhancer.match(recognized.text, recognized.language, target, self.settings,
-                                         filter_speech=False)
+                pair_enhancer = self._pair_enhancer(recognized.language, target)
+                active_enhancer = pair_enhancer or enhancer
+                matched = active_enhancer.match(recognized.text, recognized.language, target, self.settings,
+                                                filter_speech=False)
                 translated, used = matched.translation, matched.rules
                 raw_translation = None
                 display_original = ""
@@ -524,6 +541,14 @@ class Pipeline:
                                     used = " · ".join(filter(None, (used, "term_postprocess")))
                             except (TypeError, ValueError, KeyError, AttributeError):
                                 LOG.exception("Glossary postprocessing failed; retaining machine translation")
+                        if translated and self.settings.game_terms and pair_enhancer is not None:
+                            try:
+                                fixed = pair_enhancer.glossary.postprocess_pair(translated, matched.text)
+                                if fixed != translated:
+                                    used = " · ".join(filter(None, (used, "pair_postprocess")))
+                                translated = fixed
+                            except (TypeError, ValueError, KeyError, AttributeError):
+                                LOG.exception("Pair glossary postprocessing failed; retaining machine translation")
                 if recognized.language == "zh" and target == "zh":
                     source_text = glossary.prepare_zh_en(matched.text)
                     with self.mt_lock:
