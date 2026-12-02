@@ -6,8 +6,12 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-REQUIRED = (
-    "JWT_SECRET", "PUBLIC_BASE_URL", "WECHAT_APP_ID", "WECHAT_MERCHANT_ID",
+REQUIRED = ("JWT_SECRET",)
+# Payment (WeChat Pay / Alipay) configuration is optional: the server starts
+# without it for online-mode testing, and /v1/orders answers 503 until all
+# payment variables are set together.
+PAYMENT_VARS = (
+    "PUBLIC_BASE_URL", "WECHAT_APP_ID", "WECHAT_MERCHANT_ID",
     "WECHAT_MERCHANT_SERIAL", "WECHAT_MERCHANT_PRIVATE_KEY", "WECHAT_API_V3_KEY",
     "WECHAT_PLATFORM_SERIAL", "WECHAT_PLATFORM_PUBLIC_KEY", "ALIPAY_APP_ID", "ALIPAY_SELLER_ID",
     "ALIPAY_APP_PRIVATE_KEY", "ALIPAY_PUBLIC_KEY",
@@ -48,6 +52,7 @@ class Settings:
     access_seconds: int = 900
     refresh_seconds: int = 30 * 86400
     upstream_timeout: float = 1.6
+    payments_enabled: bool = False
 
     @property
     def azure_configured(self):
@@ -65,8 +70,16 @@ class Settings:
             raise ValueError("Missing required environment variables: " + ", ".join(missing))
         if len(values["JWT_SECRET"].encode()) < 32:
             raise ValueError("JWT_SECRET must be at least 32 bytes")
-        if len(values["WECHAT_API_V3_KEY"].encode()) != 32:
-            raise ValueError("WECHAT_API_V3_KEY must be exactly 32 bytes")
+        payment = {name: os.environ.get(name, "").strip() for name in PAYMENT_VARS}
+        _require_all_or_none(payment, "Payments")
+        payments_enabled = bool(any(payment.values()))
+        if payments_enabled:
+            if len(payment["WECHAT_API_V3_KEY"].encode()) != 32:
+                raise ValueError("WECHAT_API_V3_KEY must be exactly 32 bytes")
+            public_url = payment["PUBLIC_BASE_URL"].rstrip("/")
+            _https("PUBLIC_BASE_URL", public_url)
+            payment["PUBLIC_BASE_URL"] = public_url
+            values.update(payment)
         azure = {name: os.environ.get(name, "").strip() for name in AZURE_VARS}
         _require_all_or_none(azure, "Azure")
         tencent_id = os.environ.get("TENCENT_SECRET_ID", "").strip()
@@ -84,9 +97,6 @@ class Settings:
         tencent_region = os.getenv("TENCENT_REGION", "ap-guangzhou").strip() or "ap-guangzhou"
         if not re.fullmatch(REGION_PATTERN, tencent_region):
             raise ValueError("Invalid TENCENT_REGION")
-        public_url = values["PUBLIC_BASE_URL"].rstrip("/")
-        _https("PUBLIC_BASE_URL", public_url)
-        values["PUBLIC_BASE_URL"] = public_url
         values.update({name: value for name, value in azure.items() if value})
         speech_url = os.getenv("AZURE_SPEECH_URL", "").strip()
         if speech_url:
@@ -110,6 +120,7 @@ class Settings:
             auth_per_minute=_limit("AUTH_REQUESTS_PER_MINUTE", 12),
             orders_per_minute=_limit("ORDERS_PER_MINUTE", 5),
             text_ms_per_character=_limit("TRANSLATION_MS_PER_CHARACTER", 100),
+            payments_enabled=payments_enabled,
         )
 
 
