@@ -98,7 +98,12 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
             app.state.tencent = Tencent(cfg, client) if cfg.tencent_configured else None
             if app.state.azure is None and app.state.tencent is None:
                 LOG.warning("No online provider configured; online endpoints return unavailable")
-            registry: dict[str, Channel] = {"wechat": WeChat(cfg.secrets, client), "alipay": Alipay(cfg.secrets, client)}
+            if cfg.payments_enabled:
+                registry: dict[str, Channel] = {"wechat": WeChat(cfg.secrets, client),
+                                                "alipay": Alipay(cfg.secrets, client)}
+            else:
+                LOG.warning("Payments not configured; /v1/orders returns payments_unavailable")
+                registry = {}
             app.state.channels = registry
             app.state.inflight = Semaphore(24)
             yield
@@ -253,6 +258,8 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
 
     @app.post("/v1/orders", status_code=201)
     async def create_order(data: Order, user: str = Depends(account)):
+        if not app.state.channels:
+            raise Denied(503, "payments_unavailable")
         channel = app.state.channels.get(data.channel)
         plan = cfg.plans.get(data.plan_id)
         if not channel or not plan:

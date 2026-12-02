@@ -18,7 +18,7 @@ import pytest
 
 from server.app import create_app
 from server.payments import _ali_message, _sign
-from server.settings import REQUIRED, Plan, Settings
+from server.settings import PAYMENT_VARS, REQUIRED, Plan, Settings
 from server.store import Denied, Store, TRIAL_MS
 
 EMAIL = "tester@example.invalid"
@@ -60,7 +60,7 @@ def env(key):
 @pytest.fixture
 def cfg(tmp_path, env):
     return Settings(tmp_path / "samefreq.sqlite3", env, {"monthly": PLAN},
-                    auth_per_minute=50, text_ms_per_character=1000)
+                    auth_per_minute=50, text_ms_per_character=1000, payments_enabled=True)
 
 
 def signed_wechat(body, cfg, key):
@@ -183,15 +183,32 @@ def notice(channel, cfg, key, order, *, cents=PLAN.price_cents):
 def test_configuration_reports_missing_variables(monkeypatch, env):
     for name in REQUIRED:
         monkeypatch.delenv(name, raising=False)
-    with pytest.raises(ValueError, match="JWT_SECRET.*ALIPAY_PUBLIC_KEY"):
+    with pytest.raises(ValueError, match="JWT_SECRET"):
         create_app()
     for name, value in env.items():
         monkeypatch.setenv(name, value)
     cfg = Settings.from_env()
     assert cfg.plans == {}
+    assert cfg.payments_enabled is True
     monkeypatch.setenv("WECHAT_API_V3_KEY", "invalid")
     with pytest.raises(ValueError, match="WECHAT_API_V3_KEY"):
         create_app()
+
+
+def test_orders_unavailable_without_payment_config(tmp_path, monkeypatch):
+    monkeypatch.setenv("JWT_SECRET", secrets.token_hex(32))
+    monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "samefreq.sqlite3"))
+    for name in PAYMENT_VARS:
+        monkeypatch.delenv(name, raising=False)
+    cfg = Settings.from_env()
+    assert cfg.payments_enabled is False
+    with TestClient(create_app(cfg)) as client:
+        assert client.get("/healthz").json() == {"status": "ok"}
+        tokens = register(client)
+        res = client.post("/v1/orders", headers=headers(tokens),
+                          json={"plan_id": "monthly", "channel": "wechat"})
+        assert res.status_code == 503
+        assert res.json() == {"code": "payments_unavailable"}
 
 
 def test_account_login_jwt_refresh_revocation(client, cfg, caplog):
