@@ -211,7 +211,22 @@ def _launch_updater(path: Path, release: Release, marker: Path, pending: Path) -
         _write_update_step(pending, f"安装器路径：{path}", mode="w")
         _write_update_step(pending, "已下载并校验，准备启动更新器")
         if not SCRIPT.is_file():
-            raise UpdateError("独立更新脚本缺失，请重新安装完整测试包。")
+            # The silent updater script is missing from this install. Open the
+            # installer visibly so the user can complete the update manually
+            # instead of failing silently and leaving the old version with no
+            # message. The installer is per-user (PrivilegesRequired=lowest),
+            # so no elevation is needed.
+            starter = getattr(os, "startfile", None)
+            if starter is None:
+                raise UpdateError("独立更新脚本缺失，且当前系统无法打开安装器。")
+            try:
+                starter(str(path))
+            except OSError as exc:
+                raise UpdateError(f"独立更新脚本缺失，且无法打开安装器：{exc}") from exc
+            _write_update_step(pending, "更新失败：更新脚本缺失，已打开安装器，请手动完成安装")
+            pending.replace(RESULT)
+            marker.unlink(missing_ok=True)
+            return
         edition = "cpu" if "_CPU_" in release.installer_name else "gpu"
         command, env = _powershell_invocation(
             path, sys.executable, os.getpid(), APP_IDS[edition],
