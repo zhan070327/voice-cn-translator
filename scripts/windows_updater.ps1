@@ -11,11 +11,31 @@ $restartOnFailure = $false
 function Write-UpdateStep([string]$message) {
     Add-Content -LiteralPath $ResultPath -Value "$(Get-Date -Format o) $message" -Encoding UTF8
 }
+function Test-SameVersion([string]$left, [string]$right) {
+    # Compare versions semantically: "0.6.2" and "0.6.2.0" are the same
+    # version. The installed EXE reports a 4-part ProductVersion while the
+    # release manifest uses a 3-part version, so strict string equality
+    # would reject a successful install and never relaunch the app.
+    $left = $left.Trim()
+    $right = $right.Trim()
+    if ($left -eq $right) { return $true }
+    try {
+        $leftParts = @($left -split '\.')
+        $rightParts = @($right -split '\.')
+        while ($leftParts.Count -lt 4) { $leftParts += '0' }
+        while ($rightParts.Count -lt 4) { $rightParts += '0' }
+        $leftVersion = [version]($leftParts[0..3] -join '.')
+        $rightVersion = [version]($rightParts[0..3] -join '.')
+        return $leftVersion -eq $rightVersion
+    } catch {
+        return $false
+    }
+}
 function Test-InstalledVersion([string]$candidate) {
     if (-not $candidate) { return $false }
     if (-not (Test-Path -LiteralPath $candidate -PathType Leaf -ErrorAction SilentlyContinue)) { return $false }
     $actualVersion = (Get-Item -LiteralPath $candidate -ErrorAction SilentlyContinue).VersionInfo.ProductVersion
-    if ($actualVersion -and $actualVersion.Trim() -eq $ExpectedVersion) { return $true }
+    if ($actualVersion -and (Test-SameVersion $actualVersion $ExpectedVersion)) { return $true }
     Write-UpdateStep "主程序版本不匹配：$candidate（当前：$actualVersion，目标：$ExpectedVersion）"
     return $false
 }

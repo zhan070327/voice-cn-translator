@@ -185,6 +185,31 @@ def test_installer_launch_failure_and_success(monkeypatch, tmp_path):
     assert "blocked" in finished.summary and not windows.update_in_progress()
 
 
+def test_missing_updater_script_opens_installer_visibly(monkeypatch, tmp_path):
+    content = b"installer"
+    installer = tmp_path / github.INSTALLER_NAME
+    installer.write_bytes(content)
+    release = domestic.parse_manifest(json.dumps(manifest(content)).encode(), HOSTS, "0.3.0b2")
+    result = tmp_path / "last_result.txt"
+    monkeypatch.setattr(windows, "SCRIPT", tmp_path / "no-such-updater.ps1")
+    monkeypatch.setattr(windows, "RESULT", result)
+    monkeypatch.setattr(windows.sys, "platform", "win32")
+    monkeypatch.setattr(windows.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(windows.subprocess, "DETACHED_PROCESS", 8, raising=False)
+    monkeypatch.setattr(windows.subprocess, "CREATE_NEW_PROCESS_GROUP", 512, raising=False)
+    opened = []
+    monkeypatch.setattr(windows.os, "startfile", lambda path: opened.append(path), raising=False)
+    # The silent updater script is missing: the installer must be opened for
+    # manual install instead of failing silently with the old version left.
+    windows.start_silent_installer(installer, release)
+    assert opened == [str(installer)]
+    assert not windows.update_in_progress()
+    finished = windows.read_update_result()
+    assert finished is not None and not finished.succeeded
+    assert finished.installer == installer
+    assert "已打开安装器" in finished.summary
+
+
 def test_in_progress_update_keeps_previous_and_pending_logs(monkeypatch, tmp_path):
     result = tmp_path / "last_result.txt"
     pending = tmp_path / "last_result.pending.txt"
@@ -283,6 +308,21 @@ def test_invalid_domestic_channel_config(tmp_path):
     config.write_text(json.dumps(configure(MANIFEST_URL, INSTALLER_URL)), encoding="utf-8")
     loaded = domestic.load_channel(config)
     assert loaded["channel"] == "domestic" and loaded["download_hosts"] == HOSTS
+
+
+def test_windows_updater_compares_versions_semantically():
+    # The installed EXE reports a 4-part ProductVersion ("0.6.2.0") while the
+    # release manifest uses a 3-part version ("0.6.2"). Strict string equality
+    # rejected a successful install and never relaunched the app.
+    from packaging.version import Version
+
+    assert Version("0.6.2") == Version("0.6.2.0")
+    assert Version("0.6.2") != Version("0.6.1")
+    assert Version("0.6.2") != Version("0.6.2.1")
+    script = windows.SCRIPT.read_text(encoding="utf-8-sig")
+    assert "function Test-SameVersion" in script
+    assert "Test-SameVersion $actualVersion $ExpectedVersion" in script
+    assert "$actualVersion.Trim() -eq $ExpectedVersion" not in script
 
 
 def test_windows_updater_script_uses_utf8_bom():
