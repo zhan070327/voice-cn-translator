@@ -1,4 +1,4 @@
-name: Verify and publish 0.6.2 CPU and GPU
+name: Verify and publish 0.6.3 CPU and GPU
 on:
   push:
     branches: [main]
@@ -10,7 +10,7 @@ on:
         options: [verify, publish]
         default: verify
       confirmation:
-        description: Enter PUBLISH 0.6.2 only after completing real Windows checks
+        description: Enter PUBLISH 0.6.3 only after completing real Windows checks
         type: string
 permissions:
   actions: read
@@ -39,7 +39,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'publish' && inputs.confirmation == 'PUBLISH 0.6.2'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'publish' && inputs.confirmation == 'PUBLISH 0.6.3'
     environment: cos-production
     concurrency:
       group: cos-production
@@ -68,5 +68,5 @@ jobs:
           COS_SESSION_TOKEN: ${{ secrets.COS_SESSION_TOKEN }}
         run: |
           python -m scripts.publish_paired_release --gpu dist/paired/gpu --cpu dist/paired/cpu \
-            --repo "$GITHUB_REPOSITORY" --expected-commit a1b479c0b5ed725fd9510b6caaca70b2e5a61280 \
-            --expected-run 46698178408 --expected-attempt 1 --confirm 'PUBLISH 0.6.2'
+            --repo "$GITHUB_REPOSITORY" --expected-commit 61c13268811fdd53ecf59f07c2664a63f4ac1c3e \
+            --expected-run 47113153762 --expected-attempt 1 --confirm 'PUBLISH 0.6.3'
