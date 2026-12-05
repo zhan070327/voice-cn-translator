@@ -120,6 +120,7 @@ class Settings:
             auth_per_minute=_limit("AUTH_REQUESTS_PER_MINUTE", 12),
             orders_per_minute=_limit("ORDERS_PER_MINUTE", 5),
             text_ms_per_character=_limit("TRANSLATION_MS_PER_CHARACTER", 100),
+            upstream_timeout=_timeout("UPSTREAM_TIMEOUT_SECONDS", 1.6),
             payments_enabled=payments_enabled,
         )
 
@@ -146,6 +147,16 @@ def _limit(name, default):
     except ValueError:
         pass
     raise ValueError(f"{name} must be a positive integer up to 100000")
+
+
+def _timeout(name, default):
+    try:
+        value = float(os.getenv(name, str(default)))
+        if 0 < value <= 120:
+            return value
+    except ValueError:
+        pass
+    raise ValueError(f"{name} must be a positive number up to 120")
 
 
 def _load_plans(path):
