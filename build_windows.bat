@@ -30,6 +30,7 @@ if errorlevel 1 goto fail
   --collect-all soundcard --collect-all faster_whisper --collect-all ctranslate2 ^
   --collect-all transformers --collect-all sentencepiece ^
   --collect-all huggingface_hub --collect-all tokenizers --collect-all opencc ^
+  --hidden-import pyttsx3.drivers.sapi5 ^
   --exclude-module valorant_translator.translation.nllb ^
   main.py
 if errorlevel 1 goto fail

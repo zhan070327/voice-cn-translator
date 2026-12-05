@@ -73,6 +73,10 @@ class Settings:
     max_task_age: float = 9.0
     translation_timeout: float = 4.0
     subtitle_seconds: float = 5.0
+    tts_enabled: bool = False
+    tts_voice_id: str = ""
+    tts_rate: int = 180
+    tts_volume: int = 100
 
     @property
     def source_language(self) -> str:
@@ -91,6 +95,12 @@ class Settings:
         try:
             data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
             settings = cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
+            if type(settings.tts_enabled) is not bool:
+                settings.tts_enabled = False
+            if not isinstance(settings.tts_voice_id, str):
+                settings.tts_voice_id = ""
+            settings.tts_rate = min(300, max(80, settings.tts_rate)) if type(settings.tts_rate) is int else 180
+            settings.tts_volume = min(100, max(0, settings.tts_volume)) if type(settings.tts_volume) is int else 100
             if settings.speed_mode not in SPEED_MODES:
                 settings.speed_mode = "balanced"
             if settings.ui_language not in ("zh", "en"):

@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Callable
 
@@ -53,6 +54,35 @@ def to_mono_16k(frames: np.ndarray, source_rate: int = CAPTURE_RATE) -> np.ndarr
     return resample_poly(frames, SAMPLE_RATE // divisor, source_rate // divisor).astype(np.float32)
 
 
+class PlaybackGuard:
+    """Give each capture stream a generation that TTS can invalidate."""
+
+    def __init__(self, tail_seconds: float = 0.3):
+        self._lock = threading.Lock()
+        self._generation = 0
+        self._speaking = False
+        self._resume_at = 0.0
+        self._tail_seconds = tail_seconds
+
+    @contextmanager
+    def speaking(self):
+        with self._lock:
+            self._generation += 1
+            self._speaking = True
+        try:
+            yield
+        finally:
+            with self._lock:
+                self._resume_at = time.monotonic() + self._tail_seconds
+                self._speaking = False
+
+    def capture_generation(self) -> int | None:
+        with self._lock:
+            if self._speaking or time.monotonic() < self._resume_at:
+                return None
+            return self._generation
+
+
 class AudioCapture:
     """SoundCard uses WASAPI loopback on Windows; recording never mutes playback."""
 
@@ -62,6 +92,7 @@ class AudioCapture:
         self.on_audio = on_audio
         self.on_level = on_level
         self.on_error = on_error
+        self.playback_guard: PlaybackGuard | None = None
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -87,16 +118,7 @@ class AudioCapture:
                 last_error = None
                 for rate in (48000, 44100, 16000):
                     try:
-                        block = rate // 10
-                        with mic.recorder(samplerate=rate, blocksize=block) as recorder:
-                            self.on_error("音频设备已连接，正在监听")
-                            while not self._stop.is_set():
-                                frames = recorder.record(numframes=block)
-                                stamp = time.monotonic()
-                                audio = to_mono_16k(frames, rate)
-                                rms = float(np.sqrt(np.mean(audio * audio))) if len(audio) else 0.0
-                                self.on_level(min(1.0, rms * 8))
-                                self.on_audio(audio, stamp)
+                        self._record(mic, rate)
                         break
                     except Exception as exc:
                         last_error = exc
@@ -107,3 +129,31 @@ class AudioCapture:
                 LOG.warning("Audio capture failed: %s", exc)
                 self.on_error(f"音频采集失败：{exc}")
                 self._stop.wait(2.0)
+
+    def _record(self, mic, rate: int) -> None:
+        guard = self.playback_guard
+        block = rate // 10
+        connected = False
+        while not self._stop.is_set():
+            generation = guard.capture_generation() if guard else 0
+            if generation is None:
+                self._stop.wait(0.025)
+                continue
+            with mic.recorder(samplerate=rate, blocksize=block) as recorder:
+                if not connected:
+                    self.on_error("音频设备已连接，正在监听")
+                    connected = True
+                while not self._stop.is_set():
+                    if guard and guard.capture_generation() != generation:
+                        break
+                    frames = recorder.record(numframes=block)
+                    stamp = time.monotonic()
+                    # A blocking WASAPI read can overlap even an entire short
+                    # utterance. Close this recorder so its buffered audio
+                    # cannot reach ASR after the output device has drained.
+                    if guard and guard.capture_generation() != generation:
+                        break
+                    audio = to_mono_16k(frames, rate)
+                    rms = float(np.sqrt(np.mean(audio * audio))) if len(audio) else 0.0
+                    self.on_level(min(1.0, rms * 8))
+                    self.on_audio(audio, stamp)

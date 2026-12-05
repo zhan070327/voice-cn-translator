@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
                                QButtonGroup, QColorDialog, QSizePolicy)
 
 from valorant_translator.audio.capture import list_devices, preferred_microphone
+from valorant_translator.audio.tts import TTSBroadcast, preferred_voice
 from valorant_translator.feedback import FeedbackStore
 from valorant_translator.config import APP_DIR, MODEL_DIR, SPEED_MODES, Settings, get_model_dir
 from valorant_translator.languages import DEFAULT_LANGUAGES
@@ -57,6 +58,7 @@ from valorant_translator.ui.onboarding import Onboarding
 from valorant_translator.ui.overlay import SubtitleOverlay
 from valorant_translator.ui.routing import RoutingWizard
 from valorant_translator.ui.talk import SILENT_RMS, PushToTalk
+from valorant_translator.ui.tts_settings import TTSSettingsWidget
 from valorant_translator.updates import windows as windows_updates
 from valorant_translator.updates.channel import check_for_update
 from valorant_translator.updates.domestic import load_channel
@@ -84,6 +86,7 @@ class Bridge(QObject):
     talk_result = Signal(object)
     talk_details = Signal(object)
     talk_level = Signal(float)
+    tts_voices = Signal(object)
     model_catalog = Signal(object)
     download_done = Signal()
     model_location_done = Signal(object, str)
@@ -186,9 +189,11 @@ class MainWindow(QMainWindow):
         self._live_caption_timer.setSingleShot(True)
         self._live_caption_timer.timeout.connect(self._expire_live_caption)
         self.bridge = Bridge()
+        self._tts = TTSBroadcast(self.bridge.tts_voices.emit)
+        self._tts_voices = None
         self.talk = PushToTalk(self.bridge.talk_status.emit, self.bridge.talk_result.emit,
                                level=self.bridge.talk_level.emit, details=self.bridge.talk_details.emit,
-                               custom_rules=self.custom_rules)
+                               custom_rules=self.custom_rules, playback_guard=self._tts.guard)
         self.bridge.talk_begin.connect(self._begin_talk)
         self.bridge.talk_end.connect(self.talk.end)
         self.bridge.talk_result.connect(self._reverse_result)
@@ -223,6 +228,8 @@ class MainWindow(QMainWindow):
         self.setWindowIcon(QIcon(str(Path(__file__).resolve().parents[2] / "assets" / "app_icon.ico")))
         self.resize(1160, 840)
         self._build()
+        self.bridge.tts_voices.connect(self._set_tts_voices)
+        self._tts.start()
         self.tabs.currentChanged.connect(self._page_changed)
         self._refresh_history()
         self.engine_runtime = self._compact("")
@@ -683,6 +690,10 @@ class MainWindow(QMainWindow):
         self.advanced_fields.hide()
         self.advanced_button.toggled.connect(self.advanced_fields.setVisible)
         form.addRow(self.advanced_fields)
+        tts_form = self._settings_card(settings_layout, tr("tts.title"), "speaker")
+        self.tts_settings = TTSSettingsWidget(self.settings, tts_form, preview=self._preview_tts)
+        self.tts_settings.changed.connect(self._save_tts_settings)
+        self.target_language_combo.currentIndexChanged.connect(self._refresh_tts_voices)
         form = self._settings_card(settings_layout, tr("app.0080"), "screen")
         self.screen_combo = QComboBox()
         for index, screen in enumerate(QApplication.screens()):
@@ -1673,6 +1684,21 @@ class MainWindow(QMainWindow):
             self.start_button.setEnabled(True)
             self.start_button.setToolTip("" if whisper and m2m else tr("app.start_models_missing"))
 
+    def _set_tts_voices(self, voices):
+        self._tts_voices = voices
+        self._refresh_tts_voices()
+
+    def _refresh_tts_voices(self):
+        voice_id = preferred_voice(self._tts_voices or (), self.settings.target_language)
+        self.tts_settings.set_voices(self._tts_voices, preferred_id=voice_id)
+
+    def _save_tts_settings(self):
+        self.tts_settings.apply_to(self.settings)
+        self.settings.save()
+
+    def _preview_tts(self, voice_id, rate, volume):
+        self._tts.enqueue(tr("tts.sample"), voice_id, rate, volume, self.settings.target_language)
+
     def _save_settings(self, *_):
         if not hasattr(self, "duration_spin") or self._model_moving:
             return
@@ -1965,7 +1991,7 @@ class MainWindow(QMainWindow):
                                  on_cloud_blocked=lambda code: self.bridge.cloud_blocked.emit(token, code),
                                  on_effective_mode=lambda mode: self.bridge.effective_mode.emit(token, mode),
                                  cloud_client=CloudClient(self.settings, save_session=self.settings.save),
-                                 custom_rules=self.custom_rules)
+                                 custom_rules=self.custom_rules, playback_guard=self._tts.guard)
         self._last_diagnostics = self.pipeline.diagnostics
         self.start_button.setText(tr("app.0171"))
         self._caption_state("loading", tr("app.caption_models_loading"))
@@ -2150,6 +2176,9 @@ class MainWindow(QMainWindow):
     def _receive_live_result(self, token, result):
         if token is self._trace_token:
             self._result(result)
+            if self.settings.tts_enabled:
+                self._tts.enqueue(result.chinese, self.settings.tts_voice_id, self.settings.tts_rate,
+                                  self.settings.tts_volume, result.target_language)
             self._live_caption = result.chinese
             self._live_caption_timer.start(1200)
             self._refresh_live_status()
@@ -3018,6 +3047,7 @@ class MainWindow(QMainWindow):
             self._stop_thread.join(timeout=3)
         if self.hotkey_listener:
             self.hotkey_listener.stop()
+        self._tts.close()
         self.overlay.close()
         super().closeEvent(event)
 

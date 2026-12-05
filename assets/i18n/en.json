@@ -757,5 +757,16 @@
   "app.ui_language_zh": "中文",
   "app.ui_language_en": "English",
   "app.ui_language_restart_title": "Restart required",
-  "app.ui_language_restart": "The interface language will take effect after restart."
+  "app.ui_language_restart": "The interface language will take effect after restart.",
+  "tts.title": "Speech playback (TTS)",
+  "tts.enabled": "Enable speech playback",
+  "tts.voice": "Voice",
+  "tts.rate": "Rate",
+  "tts.rate_value": "{value} wpm",
+  "tts.volume": "Volume",
+  "tts.volume_value": "{value}%",
+  "tts.preview": "Preview",
+  "tts.loading": "Looking for voices…",
+  "tts.unavailable": "No voices available",
+  "tts.sample": "Testing speech playback."
 }

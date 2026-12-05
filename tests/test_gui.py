@@ -140,7 +140,7 @@ def test_main_window_starts_without_models(qapp, monkeypatch, tmp_path):
     assert window.settings.normal_window
     settings_groups = window.settings_page.findChildren(QGroupBox)
     assert [group.title() for group in settings_groups] == [
-        "软件更新", "本地模型", "翻译引擎", "识别和翻译", "字幕", "历史和隐私", "游戏词库",
+        "软件更新", "本地模型", "翻译引擎", "识别和翻译", "语音播报 (TTS)", "字幕", "历史和隐私", "游戏词库",
     ]
     assert all(isinstance(group, GlassSection) and group.icon.width() == 20 for group in settings_groups)
     assert window.advanced_fields.isHidden()

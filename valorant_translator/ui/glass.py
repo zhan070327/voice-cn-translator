@@ -449,6 +449,26 @@ def glass_styles(accent: str, game="valorant") -> str:
             border: 2px solid {t.TEXT};
         }}
         QCheckBox {{ border: 2px solid transparent; }}
+        QCheckBox#ttsEnabled:disabled, QComboBox#ttsVoice:disabled {{ color: {t.MUTED}; }}
+        QSlider[ttsSlider="true"] {{
+            min-height: {t.SECTION}px; border: 1px solid transparent; border-radius: {t.TIGHT}px;
+        }}
+        QSlider[ttsSlider="true"]:focus {{ border-color: {t.TEXT}; }}
+        QSlider[ttsSlider="true"]::groove:horizontal {{
+            height: {t.TIGHT}px; border-radius: {t.TIGHT // 2}px; background: {t.EDGE};
+        }}
+        QSlider[ttsSlider="true"]::sub-page:horizontal {{
+            border-radius: {t.TIGHT // 2}px; background: {edge};
+        }}
+        QSlider[ttsSlider="true"]::handle:horizontal {{
+            width: {t.INLINE + t.TIGHT}px; margin: -{t.TIGHT}px 0;
+            border: 1px solid {edge}; border-radius: {t.TIGHT}px; background: {t.TEXT};
+        }}
+        QSlider[ttsSlider="true"]::handle:horizontal:hover {{ background: {edge}; }}
+        QSlider[ttsSlider="true"]::sub-page:horizontal:disabled {{ background: {t.EDGE}; }}
+        QSlider[ttsSlider="true"]::handle:horizontal:disabled {{
+            background: {surface}; border-color: {t.MUTED};
+        }}
         QPushButton:checked {{ border-color: {edge}; font-weight: 600; }}
         QPushButton:checked:focus {{ border-color: {t.TEXT}; }}
         QPushButton:pressed {{ background: {panel}; }}

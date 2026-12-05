@@ -12,7 +12,7 @@ from typing import Callable
 
 from opencc import OpenCC
 
-from valorant_translator.audio.capture import AudioCapture
+from valorant_translator.audio.capture import AudioCapture, PlaybackGuard
 from valorant_translator.audio.segmenter import SpeechChunk, SpeechSegmenter
 from valorant_translator.config import Settings
 from valorant_translator.diagnostics import Diagnostics
@@ -80,7 +80,8 @@ class Pipeline:
                  models: ModelManager | None = None, games=None, cloud_client: CloudClient | None = None,
                  on_cloud_blocked: Callable[[str], None] | None = None,
                  on_effective_mode: Callable[[str], None] | None = None,
-                 on_activity: Callable[[int, str, str], None] | None = None):
+                 on_activity: Callable[[int, str, str], None] | None = None,
+                 playback_guard: PlaybackGuard | None = None):
         self.settings = settings
         self.requested_speed_mode = settings.speed_mode
         self.cloud_client = cloud_client or CloudClient(settings)
@@ -112,6 +113,7 @@ class Pipeline:
         self.stop_event = threading.Event()
         self.asr_busy = threading.Event()
         self.capture: AudioCapture | None = None
+        self.playback_guard = playback_guard
         self.worker: threading.Thread | None = None
         self.translation_worker: threading.Thread | None = None
         self.segmenter = SpeechSegmenter(self.enqueue, settings.vad_level, self._segment_event)
@@ -398,6 +400,8 @@ class Pipeline:
             self.translation_worker.start()
             self.capture = AudioCapture(self.settings.device_id, self.segmenter.feed,
                                         self.on_level, self.on_status)
+            if self.playback_guard is not None:
+                self.capture.playback_guard = self.playback_guard
             self.capture.start()
             self.on_status(tr("engine.running", asr=self._device_label(asr), translation=self._device_label(translator)))
             self.on_diagnostic("等待语音；音量条跳动不代表已检测到说话")

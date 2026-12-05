@@ -8,7 +8,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from valorant_translator.audio.capture import SAMPLE_RATE, AudioCapture
+from valorant_translator.audio.capture import SAMPLE_RATE, AudioCapture, PlaybackGuard
 from valorant_translator.models.cloud import CloudClient, ready_engine_settings
 from valorant_translator.models.providers import configure_fallback_status, default_model_manager
 from valorant_translator.translation.enhancement import GameEnhancer
@@ -20,13 +20,15 @@ SILENT_RMS = 0.0005
 
 
 class PushToTalk:
-    def __init__(self, status, result, capture=AudioCapture, *, level=None, details=None, custom_rules=None):
+    def __init__(self, status, result, capture=AudioCapture, *, level=None, details=None, custom_rules=None,
+                 playback_guard: PlaybackGuard | None = None):
         self.status = status
         self.result = result
         self.level = level or (lambda _: None)
         self.details = details
         self.custom_rules = custom_rules
         self.capture_factory = capture
+        self.playback_guard = playback_guard
         self.capture = None
         self._cloud_client = None
         self._busy = False
@@ -69,6 +71,8 @@ class PushToTalk:
         self.status(tr("talk.0005"))
         try:
             self.capture = self.capture_factory(settings.microphone_id, frame, lambda _: None, capture_status)
+            if self.playback_guard is not None:
+                self.capture.playback_guard = self.playback_guard
             self.capture.start()
         except Exception as exc:
             self.capture = None

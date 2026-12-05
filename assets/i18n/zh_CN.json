@@ -757,5 +757,16 @@
   "app.ui_language_zh": "中文",
   "app.ui_language_en": "English",
   "app.ui_language_restart_title": "需要重启",
-  "app.ui_language_restart": "界面语言将在下次启动时生效。"
+  "app.ui_language_restart": "界面语言将在下次启动时生效。",
+  "tts.title": "语音播报 (TTS)",
+  "tts.enabled": "启用语音播报",
+  "tts.voice": "语音",
+  "tts.rate": "语速",
+  "tts.rate_value": "{value} 词/分",
+  "tts.volume": "音量",
+  "tts.volume_value": "{value}%",
+  "tts.preview": "试听",
+  "tts.loading": "正在查找语音…",
+  "tts.unavailable": "无可用语音",
+  "tts.sample": "正在测试语音播报。"
 }
