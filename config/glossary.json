@@ -153,6 +153,7 @@
     "im reloading": "我在换弹。",
     "i am reloading": "我在换弹。",
     "reloading": "换弹中。",
+    "reload": "换弹。",
     "cover me": "掩护我一下。",
     "i need to heal": "我得回血。",
     "heal me": "帮我回血。",
@@ -1432,6 +1433,14 @@
         "我正在重新装载"
       ],
       "natural": "我在换弹"
+    },
+    {
+      "source": "reload",
+      "literal": [
+        "重新加载",
+        "重新装载"
+      ],
+      "natural": "换弹"
     },
     {
       "source": "im blinded",
