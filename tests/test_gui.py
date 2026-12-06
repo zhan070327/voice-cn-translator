@@ -1323,3 +1323,68 @@ def test_startup_waits_for_finished_update_and_offers_recovery(qapp, monkeypatch
         assert "安装器返回错误代码 7" in log.read_text(encoding="utf-8")
     finally:
         window.close()
+
+
+def test_caption_appearance_backup_round_trip_and_legacy(qapp, monkeypatch, tmp_path):
+    import json
+
+    from valorant_translator import config
+    from valorant_translator.ui import app as ui
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    path = tmp_path / "appearance.json"
+    monkeypatch.setattr(ui.QFileDialog, "getSaveFileName", lambda *_: (str(path), ""))
+    monkeypatch.setattr(ui.QFileDialog, "getOpenFileName", lambda *_: (str(path), ""))
+    warnings = []
+    monkeypatch.setattr(ui.QMessageBox, "warning", lambda *args: warnings.append(args[1]))
+    try:
+        window.font_spin.setValue(42)
+        window.opacity_spin.setValue(35)
+        window.original_check.setChecked(False)
+        window.settings.cloud_access_token = "private-token"
+        window.settings.model_dir = "/private/models"
+        window._export_caption_appearance()
+        assert json.loads(path.read_text(encoding="utf-8")) == {
+            "format": "samefreq-caption-appearance", "version": 1,
+            "appearance": {"font_size": 42, "overlay_opacity": 35, "show_original": False},
+        }
+
+        window.font_spin.setValue(28)
+        window.opacity_spin.setValue(65)
+        window.original_check.setChecked(True)
+        window._import_caption_appearance()
+        assert (window.font_spin.value(), window.opacity_spin.value(), window.original_check.isChecked()) == (
+            42, 35, False,
+        )
+        assert window.overlay.settings is window.settings
+        assert Settings.load() == window.settings
+
+        path.write_text('{"font_size": 31, "hotkey": "<alt>+x", "cloud_access_token": "other-token"}',
+                        encoding="utf-8")
+        original_hotkeys = window.settings.hotkey, window.settings.ptt_hotkey
+        window._import_caption_appearance()
+        saved = Settings.load()
+        assert (saved.font_size, saved.overlay_opacity, saved.show_original) == (31, 35, False)
+        assert (saved.hotkey, saved.ptt_hotkey) == original_hotkeys
+        assert (saved.cloud_access_token, saved.model_dir) == ("private-token", "/private/models")
+        assert not warnings
+
+        original_bytes = config.CONFIG_FILE.read_bytes()
+        for invalid in ("{", '{"font_size": 45, "overlay_opacity": true}', '{"font_size": 61}',
+                        '{"format": "samefreq-caption-appearance", "version": 2, "appearance": {}}'):
+            path.write_text(invalid, encoding="utf-8")
+            window._import_caption_appearance()
+            assert config.CONFIG_FILE.read_bytes() == original_bytes
+            assert (window.font_spin.value(), window.opacity_spin.value(), window.original_check.isChecked()) == (
+                31, 35, False,
+            )
+            assert window.settings == saved
+        assert len(warnings) == 4
+        with pytest.raises(ValueError):
+            window.settings.export_caption_appearance(config.CONFIG_FILE)
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        with pytest.raises(ValueError):
+            Settings(font_size="private-data").export_caption_appearance(path)
+        assert "private-data" not in path.read_text(encoding="utf-8")
+    finally:
+        window.close()

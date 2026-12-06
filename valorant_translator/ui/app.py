@@ -28,7 +28,8 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
 
 from valorant_translator.audio.capture import list_devices, preferred_microphone
 from valorant_translator.feedback import FeedbackStore
-from valorant_translator.config import APP_DIR, MODEL_DIR, SPEED_MODES, Settings, get_model_dir
+from valorant_translator.config import (APP_DIR, MODEL_DIR, SPEED_MODES, CAPTION_FONT_RANGE,
+                                        CAPTION_OPACITY_RANGE, Settings, get_model_dir)
 from valorant_translator.languages import DEFAULT_LANGUAGES
 from valorant_translator.history import HistoryStore
 from valorant_translator.models.catalog import fetch_catalog, install_selected
@@ -694,14 +695,21 @@ class MainWindow(QMainWindow):
         self.y_spin = self._spin(self.settings.overlay_y, -5000, 5000)
         self._row(form, tr("app.0083"), self.x_spin)
         self._row(form, tr("app.0084"), self.y_spin)
-        self.font_spin = self._spin(self.settings.font_size, 14, 60)
+        self.font_spin = self._spin(self.settings.font_size, *CAPTION_FONT_RANGE)
         self._row(form, tr("app.0085"), self.font_spin)
-        self.opacity_spin = self._spin(self.settings.overlay_opacity, 0, 100)
+        self.opacity_spin = self._spin(self.settings.overlay_opacity, *CAPTION_OPACITY_RANGE)
         self._row(form, tr("app.0086"), self.opacity_spin)
         self.original_check = self._check(tr("app.0087"), self.settings.show_original)
         self.click_check = self._check(tr("app.0088"), self.settings.click_through)
         self.click_check.setToolTip(tr("app.0089"))
         form.addRow(self.original_check)
+        appearance_backup = QHBoxLayout()
+        for label, action in (("app.export_caption_appearance", self._export_caption_appearance),
+                              ("app.import_caption_appearance", self._import_caption_appearance)):
+            button = GlassButton(tr(label))
+            button.clicked.connect(action)
+            appearance_backup.addWidget(button)
+        form.addRow(appearance_backup)
         form.addRow(self.click_check)
         self.hotkey_edit = QLineEdit(self.settings.hotkey)
         self.hotkey_edit.editingFinished.connect(self._save_settings)
@@ -1673,6 +1681,43 @@ class MainWindow(QMainWindow):
             self.start_button.setEnabled(True)
             self.start_button.setToolTip("" if whisper and m2m else tr("app.start_models_missing"))
 
+    def _export_caption_appearance(self):
+        title = tr("app.export_caption_appearance")
+        name, _ = QFileDialog.getSaveFileName(self, title, "samefreq-caption-appearance.json",
+                                              tr("app.caption_appearance_json"))
+        if name:
+            try:
+                self.settings.export_caption_appearance(Path(name))
+            except (OSError, ValueError, RuntimeError):
+                QMessageBox.warning(self, title, tr("app.caption_appearance_export_error"))
+            else:
+                self.statusBar().showMessage(tr("app.caption_appearance_exported"))
+
+    def _import_caption_appearance(self):
+        if self._model_moving:
+            return
+        title = tr("app.import_caption_appearance")
+        name, _ = QFileDialog.getOpenFileName(self, title, "", tr("app.caption_appearance_json"))
+        if not name:
+            return
+        try:
+            self.settings.import_caption_appearance(Path(name))
+        except (OSError, ValueError, RecursionError):
+            QMessageBox.warning(self, title, tr("app.caption_appearance_import_error"))
+            return
+        with QSignalBlocker(self.font_spin), QSignalBlocker(self.opacity_spin), QSignalBlocker(self.original_check):
+            self.font_spin.setValue(self.settings.font_size)
+            self.opacity_spin.setValue(self.settings.overlay_opacity)
+            self.original_check.setChecked(self.settings.show_original)
+        self._refresh_original_caption_visibility()
+        self.overlay.apply_settings()
+        self.statusBar().showMessage(tr("app.caption_appearance_imported"))
+
+    def _refresh_original_caption_visibility(self):
+        for label in (self.original_label, self.previous_original):
+            label.setVisible(self._has_result and bool(label.text())
+                             and (self.settings.show_original or label.property("bilingual")))
+
     def _save_settings(self, *_):
         if not hasattr(self, "duration_spin") or self._model_moving:
             return
@@ -1703,9 +1748,7 @@ class MainWindow(QMainWindow):
         settings.overlay_x, settings.overlay_y = self.x_spin.value(), self.y_spin.value()
         settings.overlay_opacity = self.opacity_spin.value()
         settings.show_original = self.original_check.isChecked()
-        for label in (self.original_label, self.previous_original):
-            label.setVisible(self._has_result and bool(label.text())
-                             and (settings.show_original or label.property("bilingual")))
+        self._refresh_original_caption_visibility()
         settings.save_history = self.history_check.isChecked()
         settings.normal_window = self.mode_combo.currentData() == "desktop"
         settings.click_through = self.click_check.isChecked() and not settings.normal_window

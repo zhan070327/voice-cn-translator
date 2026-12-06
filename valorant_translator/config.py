@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -16,6 +16,13 @@ ONLINE_ASR = "samefreq_cloud_asr"
 ONLINE_TRANSLATION = "samefreq_cloud_translation"
 DEFAULT_CLOUD_URL = "https://cloud.samefreq.example"
 _SAVE_LOCK = Lock()
+CAPTION_FONT_RANGE = (14, 60)
+CAPTION_OPACITY_RANGE = (0, 100)
+_CAPTION_APPEARANCE = {
+    "font_size": CAPTION_FONT_RANGE,
+    "overlay_opacity": CAPTION_OPACITY_RANGE,
+    "show_original": None,
+}
 SPEED_MODES = {
     "extreme": (ONLINE_ASR, ONLINE_TRANSLATION, True),
     "balanced": (LOCAL_ASR, LOCAL_TRANSLATION, True),
@@ -115,14 +122,62 @@ class Settings:
     def save(self) -> None:
         with _SAVE_LOCK:
             APP_DIR.mkdir(parents=True, exist_ok=True)
-            temporary = NamedTemporaryFile(mode="w", encoding="utf-8", dir=CONFIG_FILE.parent, delete=False)
-            tmp = Path(temporary.name)
-            try:
-                with temporary:
-                    json.dump(asdict(self), temporary, ensure_ascii=False, indent=2)
-                tmp.replace(CONFIG_FILE)
-            finally:
-                tmp.unlink(missing_ok=True)
+            _write_json(CONFIG_FILE, asdict(self))
+
+    def export_caption_appearance(self, path: Path) -> None:
+        if path.resolve() == CONFIG_FILE.resolve():
+            raise ValueError("Choose a separate file for the appearance backup")
+        _write_json(path, {
+            "format": "samefreq-caption-appearance",
+            "version": 1,
+            "appearance": _caption_appearance({name: getattr(self, name) for name in _CAPTION_APPEARANCE}),
+        })
+
+    def import_caption_appearance(self, path: Path) -> None:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("Expected an object")
+        if "format" in data:
+            if (data["format"] != "samefreq-caption-appearance"
+                    or type(data.get("version")) is not int or data["version"] != 1):
+                raise ValueError("Unsupported appearance backup format")
+            data = data.get("appearance")
+            if not isinstance(data, dict) or not _CAPTION_APPEARANCE.keys() <= data.keys():
+                raise ValueError("Incomplete appearance backup")
+        # Older config.json files store these fields at the top level.
+        changes = _caption_appearance(data)
+        replace(self, **changes).save()
+        for name, value in changes.items():
+            setattr(self, name, value)
+
+
+def _caption_appearance(data: dict) -> dict:
+    changes = {}
+    for name, bounds in _CAPTION_APPEARANCE.items():
+        if name not in data:
+            continue
+        value = data[name]
+        if bounds is None:
+            valid = type(value) is bool
+        else:
+            valid = type(value) is int and bounds[0] <= value <= bounds[1]
+        if not valid:
+            raise ValueError(f"Invalid appearance field: {name}")
+        changes[name] = value
+    if not changes:
+        raise ValueError("No caption appearance fields found")
+    return changes
+
+
+def _write_json(path: Path, data: dict) -> None:
+    temporary = NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    tmp = Path(temporary.name)
+    try:
+        with temporary:
+            json.dump(data, temporary, ensure_ascii=False, indent=2)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def get_model_dir(settings: Settings | None = None, *, default: Path | None = None) -> Path:

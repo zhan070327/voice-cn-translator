@@ -1,4 +1,11 @@
 {
+  "app.export_caption_appearance": "Export caption appearance",
+  "app.import_caption_appearance": "Import caption appearance",
+  "app.caption_appearance_json": "JSON files (*.json)",
+  "app.caption_appearance_exported": "Caption appearance exported.",
+  "app.caption_appearance_imported": "Caption appearance imported.",
+  "app.caption_appearance_export_error": "Could not save the backup. Choose a separate writable file.",
+  "app.caption_appearance_import_error": "Could not import caption appearance. Check the file and try again.",
   "app.0001": "SameFreq",
   "app.0002": "Idle · No translations yet",
   "app.0003": "Understand teammates live",

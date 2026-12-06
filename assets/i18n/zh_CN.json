@@ -1,4 +1,11 @@
 {
+  "app.export_caption_appearance": "导出字幕外观",
+  "app.import_caption_appearance": "导入字幕外观",
+  "app.caption_appearance_json": "JSON 文件 (*.json)",
+  "app.caption_appearance_exported": "已导出字幕外观。",
+  "app.caption_appearance_imported": "已导入字幕外观。",
+  "app.caption_appearance_export_error": "无法保存备份，请选择其他可写文件。",
+  "app.caption_appearance_import_error": "无法导入字幕外观，请检查文件后重试。",
   "app.0001": "同频 / SameFreq",
   "app.0002": "待机 · 尚无翻译",
   "app.0003": "队友语音，实时看懂",
