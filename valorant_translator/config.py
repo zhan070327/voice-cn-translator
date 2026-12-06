@@ -18,6 +18,7 @@ DEFAULT_CLOUD_URL = "https://cloud.samefreq.example"
 _SAVE_LOCK = Lock()
 CAPTION_FONT_RANGE = (14, 60)
 CAPTION_OPACITY_RANGE = (0, 100)
+_CAPTION_APPEARANCE_MAX_BYTES = 1024 * 1024
 _CAPTION_APPEARANCE = {
     "font_size": CAPTION_FONT_RANGE,
     "overlay_opacity": CAPTION_OPACITY_RANGE,
@@ -134,7 +135,11 @@ class Settings:
         })
 
     def import_caption_appearance(self, path: Path) -> None:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        with path.open("rb") as source:
+            raw = source.read(_CAPTION_APPEARANCE_MAX_BYTES + 1)
+        if len(raw) > _CAPTION_APPEARANCE_MAX_BYTES:
+            raise ValueError("Caption appearance file exceeds 1 MiB")
+        data = json.loads(raw.decode("utf-8"))
         if not isinstance(data, dict):
             raise ValueError("Expected an object")
         if "format" in data:

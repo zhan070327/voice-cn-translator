@@ -1369,22 +1369,30 @@ def test_caption_appearance_backup_round_trip_and_legacy(qapp, monkeypatch, tmp_
         assert (saved.cloud_access_token, saved.model_dir) == ("private-token", "/private/models")
         assert not warnings
 
+        max_bytes = 1024 * 1024
+        path.write_bytes(b'{"font_size": 32}'.ljust(max_bytes))
+        window._import_caption_appearance()
+        saved = Settings.load()
+        assert saved.font_size == window.font_spin.value() == 32
+
         original_bytes = config.CONFIG_FILE.read_bytes()
-        for invalid in ("{", '{"font_size": 45, "overlay_opacity": true}', '{"font_size": 61}',
-                        '{"format": "samefreq-caption-appearance", "version": 2, "appearance": {}}'):
-            path.write_text(invalid, encoding="utf-8")
+        for invalid in (b"{", b'{"font_size": 45, "overlay_opacity": true}', b'{"font_size": 61}',
+                        b'{"format": "samefreq-caption-appearance", "version": 2, "appearance": {}}',
+                        b'{"font_size": 45}'.ljust(max_bytes + 1),
+                        b'{"font_size": 45, "unknown": "\xff"}'):
+            path.write_bytes(invalid)
             window._import_caption_appearance()
             assert config.CONFIG_FILE.read_bytes() == original_bytes
             assert (window.font_spin.value(), window.opacity_spin.value(), window.original_check.isChecked()) == (
-                31, 35, False,
+                32, 35, False,
             )
             assert window.settings == saved
-        assert len(warnings) == 4
+        assert len(warnings) == 6
         with pytest.raises(ValueError):
             window.settings.export_caption_appearance(config.CONFIG_FILE)
         assert config.CONFIG_FILE.read_bytes() == original_bytes
         with pytest.raises(ValueError):
             Settings(font_size="private-data").export_caption_appearance(path)
-        assert "private-data" not in path.read_text(encoding="utf-8")
+        assert b"private-data" not in path.read_bytes()
     finally:
         window.close()
