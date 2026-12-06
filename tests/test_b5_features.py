@@ -22,9 +22,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_b5_attachment_glossary_and_game_profiles():
     dictionary = glossary.Glossary(ROOT / "config/glossary.json")
-    assert tuple(len(dictionary.data[key]) for key in (
-        "exact_phrases", "location_aliases", "target_replacements", "recognition_hotwords",
-        "entity_aliases", "translated_name_aliases", "contextual_rewrites")) == (573, 177, 269, 79, 41, 38, 17)
+    # v0.6.3 category sizes are a floor so the shipped glossary can grow.
+    minimum_entries = {
+        "exact_phrases": 573,
+        "location_aliases": 177,
+        "target_replacements": 269,
+        "recognition_hotwords": 79,
+        "entity_aliases": 41,
+        "translated_name_aliases": 38,
+        "contextual_rewrites": 17,
+    }
+    for category, minimum in minimum_entries.items():
+        assert len(dictionary.data[category]) >= minimum, category
     assert dictionary.exact("finding") == "致盲。"
     assert dictionary.exact("veto ult") == "Veto 开大了。"
     assert dictionary.callout("hookah") == "B 水烟。"
