@@ -30,7 +30,8 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
 from valorant_translator.audio.capture import list_devices, preferred_microphone
 from valorant_translator.feedback import FeedbackStore
 from valorant_translator.config import (APP_DIR, MODEL_DIR, SPEED_MODES, CAPTION_FONT_RANGE,
-                                        CAPTION_OPACITY_RANGE, CAPTION_THEMES, Settings, get_model_dir)
+                                        CAPTION_OPACITY_RANGE, CAPTION_THEMES, HOTKEY_PRESET_NAMES,
+                                        MAX_HOTKEY_PROFILES, Settings, get_model_dir, hotkey_profile_name)
 from valorant_translator.languages import DEFAULT_LANGUAGES
 from valorant_translator.history import HistoryStore
 from valorant_translator.models.catalog import fetch_catalog, install_selected
@@ -68,11 +69,11 @@ from valorant_translator.updates.windows import start_silent_installer
 from valorant_translator.version import APP_VERSION
 
 LOG = logging.getLogger(__name__)
-HOTKEY_PRESETS = (
-    ("Ctrl+Shift+T / Ctrl+Shift+Z", ("<ctrl>+<shift>+t", "<ctrl>+<shift>+z")),
-    ("Alt+T / Alt+Z", ("<alt>+t", "<alt>+z")),
-    ("Ctrl+Alt+T / Ctrl+Alt+Z", ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z")),
-)
+HOTKEY_PRESETS = tuple(zip(HOTKEY_PRESET_NAMES, (
+    ("<ctrl>+<shift>+t", "<ctrl>+<shift>+z"),
+    ("<alt>+t", "<alt>+z"),
+    ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z"),
+), strict=True))
 FIRST_CAPTION_HINT = tr("app.first_caption_hint")
 EMPTY_HISTORY = tr("app.empty_recent_history")
 QUICK_START_GAP = tokens.TIGHT // 2
@@ -754,9 +755,20 @@ class MainWindow(QMainWindow):
         for label, _ in HOTKEY_PRESETS:
             self.hotkey_preset.addItem(label)
         self.hotkey_preset.addItem(tr("app.hotkey_custom"))
-        self._sync_hotkey_inputs()
         self.hotkey_preset.activated.connect(self._select_hotkey_preset)
         self._row(form, tr("app.hotkey_preset"), self.hotkey_preset)
+        self.hotkey_profile = QComboBox()
+        self.hotkey_profile.activated.connect(self._select_hotkey_profile)
+        self._row(form, tr("app.hotkey_profiles"), self.hotkey_profile)
+        profile_actions = QHBoxLayout()
+        save_profile = GlassButton(tr("app.hotkey_profile_save"))
+        save_profile.clicked.connect(self._save_hotkey_profile)
+        profile_actions.addWidget(save_profile)
+        self.delete_hotkey_profile_button = GlassButton(tr("app.hotkey_profile_delete"))
+        self.delete_hotkey_profile_button.clicked.connect(self._delete_hotkey_profile)
+        profile_actions.addWidget(self.delete_hotkey_profile_button)
+        form.addRow(profile_actions)
+        self._sync_hotkey_inputs()
         theme = GlassButton(tr("app.0091"))
         theme.clicked.connect(self._choose_accent)
         self._row(form, tr("app.0092"), theme)
@@ -1791,6 +1803,15 @@ class MainWindow(QMainWindow):
         self.ptt_hotkey_edit.setText(pair[1])
         index = next((i for i, (_, keys) in enumerate(HOTKEY_PRESETS) if keys == pair), len(HOTKEY_PRESETS))
         self.hotkey_preset.setCurrentIndex(index)
+        with QSignalBlocker(self.hotkey_profile):
+            self.hotkey_profile.clear()
+            self.hotkey_profile.addItem(tr("app.hotkey_profile_none"), "")
+            for name in self.settings.hotkey_profiles:
+                self.hotkey_profile.addItem(name, name)
+            self.hotkey_profile.setCurrentIndex(
+                max(0, self.hotkey_profile.findData(self.settings.active_hotkey_profile))
+            )
+        self.delete_hotkey_profile_button.setEnabled(bool(self.settings.hotkey_profiles))
 
     def _select_hotkey_preset(self, index):
         if 0 <= index < len(HOTKEY_PRESETS):
@@ -1800,33 +1821,94 @@ class MainWindow(QMainWindow):
 
     def _save_hotkey_edits(self):
         toggle, talk = self.hotkey_edit.text(), self.ptt_hotkey_edit.text()
-        if (toggle, talk) != (self.settings.hotkey, self.settings.ptt_hotkey):
-            self._save_hotkeys(toggle.strip(), talk.strip())
+        current = self.settings.hotkey, self.settings.ptt_hotkey
+        if (toggle, talk) != current:
+            candidate = toggle.strip(), talk.strip()
+            if candidate == current:
+                self._sync_hotkey_inputs()
+            else:
+                self._save_hotkeys(*candidate)
 
-    def _save_hotkeys(self, toggle, talk):
+    def _validate_hotkey_pair(self, toggle, talk):
         try:
-            if self._model_moving or (toggle, talk) == (self.settings.hotkey, self.settings.ptt_hotkey):
-                return
-            try:
-                from pynput import keyboard
+            from pynput import keyboard
 
-                parse = keyboard.HotKey.parse
-                _parse_talk_hotkey(parse, talk, _parse_hotkey(parse, toggle))
-            except ValueError:
-                self.statusBar().showMessage(tr("app.hotkey_invalid"), 8000)
-                return
-            except (ImportError, OSError):
-                self.statusBar().showMessage(tr("app.hotkey_validation_unavailable"), 8000)
-                return
-            try:
-                replace(self.settings, hotkey=toggle, ptt_hotkey=talk).save()
-            except OSError:
-                self.statusBar().showMessage(tr("app.hotkey_save_error"), 8000)
-                return
-            self.settings.hotkey, self.settings.ptt_hotkey = toggle, talk
-            self._start_hotkey()
+            parse = keyboard.HotKey.parse
+            _parse_talk_hotkey(parse, talk, _parse_hotkey(parse, toggle))
+        except ValueError:
+            self.statusBar().showMessage(tr("app.hotkey_invalid"), 8000)
+            return False
+        except (ImportError, OSError):
+            self.statusBar().showMessage(tr("app.hotkey_validation_unavailable"), 8000)
+            return False
+        return True
+
+    def _save_hotkeys(self, toggle, talk, *, profile=""):
+        pair_changed = (toggle, talk) != (self.settings.hotkey, self.settings.ptt_hotkey)
+        if self._model_moving or (not pair_changed and profile == self.settings.active_hotkey_profile):
+            self._sync_hotkey_inputs()
+            return
+        if (pair_changed or profile) and not self._validate_hotkey_pair(toggle, talk):
+            self._sync_hotkey_inputs()
+            return
+        self._commit_hotkey_settings(hotkey=toggle, ptt_hotkey=talk, active_hotkey_profile=profile)
+
+    def _commit_hotkey_settings(self, **changes):
+        pair = self.settings.hotkey, self.settings.ptt_hotkey
+        try:
+            replace(self.settings, **changes).save()
+        except OSError:
+            self.statusBar().showMessage(tr("app.hotkey_save_error"), 8000)
+        else:
+            for name, value in changes.items():
+                setattr(self.settings, name, value)
+            if pair != (self.settings.hotkey, self.settings.ptt_hotkey):
+                self._start_hotkey()
         finally:
             self._sync_hotkey_inputs()
+
+    def _select_hotkey_profile(self, index):
+        name = self.hotkey_profile.itemData(index)
+        if name in self.settings.hotkey_profiles:
+            self._save_hotkeys(*self.settings.hotkey_profiles[name], profile=name)
+        else:
+            self._sync_hotkey_inputs()
+
+    def _save_hotkey_profile(self):
+        if self._model_moving:
+            return
+        profiles = self.settings.hotkey_profiles
+        if len(profiles) >= MAX_HOTKEY_PROFILES:
+            self.statusBar().showMessage(tr("app.hotkey_profile_limit"), 8000)
+            return
+        name, accepted = QInputDialog.getItem(self, tr("app.hotkey_profile_save"),
+                                              tr("app.hotkey_profile_name"), [], editable=True)
+        if not accepted:
+            return
+        try:
+            name = hotkey_profile_name(name)
+        except ValueError:
+            self.statusBar().showMessage(tr("app.hotkey_profile_invalid_name"), 8000)
+            return
+        if any(name.casefold() == existing.casefold() for existing in profiles):
+            self.statusBar().showMessage(tr("app.hotkey_profile_duplicate"), 8000)
+            return
+        pair = self.settings.hotkey, self.settings.ptt_hotkey
+        if self._validate_hotkey_pair(*pair):
+            self._commit_hotkey_settings(hotkey_profiles={**profiles, name: list(pair)}, active_hotkey_profile=name)
+
+    def _delete_hotkey_profile(self):
+        if self._model_moving or not self.settings.hotkey_profiles:
+            return
+        profiles = self.settings.hotkey_profiles
+        active = self.settings.active_hotkey_profile
+        name, accepted = QInputDialog.getItem(self, tr("app.hotkey_profile_delete"),
+                                              tr("app.hotkey_profile_delete_prompt"), list(profiles))
+        if accepted and name in profiles:
+            self._commit_hotkey_settings(
+                hotkey_profiles={key: pair for key, pair in profiles.items() if key != name},
+                active_hotkey_profile="" if active == name else active,
+            )
 
     def _save_settings(self, *_):
         if not hasattr(self, "duration_spin") or self._model_moving:
@@ -3144,16 +3226,22 @@ class MainWindow(QMainWindow):
             self.hotkey_listener = None
         try:
             from pynput import keyboard
+            used_fallback = False
             try:
                 toggle_keys = _parse_hotkey(keyboard.HotKey.parse, self.settings.hotkey)
             except ValueError:
+                used_fallback = True
                 toggle_keys = _parse_hotkey(keyboard.HotKey.parse, HOTKEY_PRESETS[0][1][0])
                 self._talk_status(tr("app.0309"))
             try:
                 talk_keys = _parse_talk_hotkey(keyboard.HotKey.parse, self.settings.ptt_hotkey, toggle_keys)
             except ValueError:
+                used_fallback = True
                 talk_keys = set()
                 self._talk_status(tr("app.0310"))
+            if used_fallback and self.settings.active_hotkey_profile:
+                self.settings.active_hotkey_profile = ""
+                self._sync_hotkey_inputs()
             toggle = keyboard.HotKey(toggle_keys, self.bridge.toggle.emit)
             pressed = set()
 

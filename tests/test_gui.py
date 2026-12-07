@@ -1793,3 +1793,182 @@ def test_caption_theme_opaque_palette_contrast():
                              (colors.text, colors.panel)):
             low, high = sorted((luminance(ink), luminance(surface)))
             assert (high + 0.05) / (low + 0.05) >= 7
+
+
+def test_named_hotkey_profiles_load_without_rewriting(tmp_path, monkeypatch):
+    import json
+
+    from valorant_translator import config
+
+    path = tmp_path / "settings.json"
+    monkeypatch.setattr(config, "APP_DIR", tmp_path)
+    monkeypatch.setattr(config, "CONFIG_FILE", path)
+    pair = ["<alt>+t", "<alt>+z"]
+    data = {"hotkey": pair[0], "ptt_hotkey": pair[1], "font_size": 41}
+
+    def load():
+        previous = json.dumps(data).encode()
+        path.write_bytes(previous)
+        settings = Settings.load()
+        assert path.read_bytes() == previous
+        assert [settings.hotkey, settings.ptt_hotkey] == pair
+        assert settings.font_size == 41
+        return settings
+
+    old = load()
+    assert old.hotkey_profiles == {} and not old.active_hotkey_profile
+    data.update(hotkey_profiles={
+        "": pair, "x" * 33: pair, "Alt+T/Z": pair, "自定义": pair, "broken": {},
+        "bad length": [pair[0]], "bad type": [pair[0], 42], "empty chord": [pair[0], " "],
+        " Main ": pair, "MAIN": ["a", "z"], "Only structural": ["<unknown>", "z"],
+        **{f"Profile {i}": pair for i in range(25)},
+    }, active_hotkey_profile=" Main ")
+    settings = load()
+    assert settings.active_hotkey_profile == "Main"
+    assert list(settings.hotkey_profiles) == ["Main", "Only structural", *(f"Profile {i}" for i in range(18))]
+    data["active_hotkey_profile"] = "Only structural"
+    assert not load().active_hotkey_profile
+    data["hotkey_profiles"] = []
+    assert load().hotkey_profiles == {}
+
+
+def test_named_hotkey_profiles_save_switch_delete_and_restart(qapp, monkeypatch, tmp_path, hotkey_keyboard):
+    from unittest.mock import Mock
+
+    from valorant_translator.ui import app as ui
+    from valorant_translator.ui.texts import tr
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    prompt = Mock()
+    monkeypatch.setattr(ui.QInputDialog, "getItem", prompt)
+    listener = Mock()
+    monkeypatch.setattr(window, "_start_hotkey", listener)
+    defaults = ["<ctrl>+<shift>+t", "<ctrl>+<shift>+z"]
+    alt = ["<alt>+t", "<alt>+z"]
+
+    def choose(name):
+        index = window.hotkey_profile.findData(name)
+        assert index >= 0
+        window.hotkey_profile.setCurrentIndex(index)
+        window.hotkey_profile.activated.emit(index)
+
+    def save(name):
+        prompt.return_value = name, True
+        window._save_hotkey_profile()
+
+    def state(name, pair):
+        assert window.hotkey_profile.currentData() == window.settings.active_hotkey_profile == name
+        assert [window.hotkey_edit.text(), window.ptt_hotkey_edit.text()] == pair
+        assert [window.settings.hotkey, window.settings.ptt_hotkey] == pair
+        assert Settings.load() == window.settings
+
+    try:
+        save("  First  ")
+        save("同" * 32)
+        state("同" * 32, defaults)
+        assert window.settings.hotkey_profiles == {"First": defaults, "同" * 32: defaults}
+        for name, notice in (("first", "duplicate"), (" ", "invalid_name"),
+                             ("a" * 33, "invalid_name"), ("Alt+T / Alt+Z", "invalid_name")):
+            save(name)
+            state("同" * 32, defaults)
+            assert window.statusBar().currentMessage() == tr(f"app.hotkey_profile_{notice}")
+
+        choose("First")
+        state("First", defaults)
+        listener.assert_not_called()
+        window.hotkey_preset.activated.emit(0)
+        state("", defaults)
+        listener.assert_not_called()
+        window.hotkey_preset.activated.emit(1)
+        state("", alt)
+        assert listener.call_count == 1
+        save("Second")
+        state("Second", alt)
+        assert listener.call_count == 1
+        choose("First")
+        state("First", defaults)
+        assert listener.call_count == 2
+        window.hotkey_edit.setText("<alt>+r")
+        window.hotkey_edit.editingFinished.emit()
+        state("", ["<alt>+r", defaults[1]])
+        assert listener.call_count == 3
+        choose("Second")
+        state("Second", alt)
+        assert listener.call_count == 4
+
+        reopened = _launch_upgrade_preview(monkeypatch, tmp_path)
+        try:
+            assert reopened.hotkey_profile.currentData() == "Second"
+            assert reopened.hotkey_edit.text() == alt[0]
+        finally:
+            reopened.close()
+        prompt.return_value = "Second", True
+        window._delete_hotkey_profile()
+        state("", alt)
+        assert "Second" not in window.settings.hotkey_profiles
+        assert listener.call_count == 4
+
+        for index in range(18):
+            save(f"Profile {index}")
+        assert len(window.settings.hotkey_profiles) == 20
+        save("Overflow")
+        state("Profile 17", alt)
+        assert len(window.settings.hotkey_profiles) == 20
+        assert window.statusBar().currentMessage() == tr("app.hotkey_profile_limit")
+        assert listener.call_count == 4
+    finally:
+        window.close()
+
+
+@pytest.mark.parametrize("operation", ["save", "switch", "delete"])
+def test_named_hotkey_profile_write_failure_rolls_back(qapp, monkeypatch, tmp_path, hotkey_keyboard, operation):
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.ui import app as ui
+    from valorant_translator.ui.texts import tr
+
+    path = tmp_path / "settings.json"
+    alt = ["<alt>+t", "<alt>+z"]
+    path.write_text(json.dumps({
+        "hotkey": alt[0], "ptt_hotkey": alt[1], "active_hotkey_profile": "A",
+        "hotkey_profiles": {"A": alt, "B": ["<ctrl>+t", "<ctrl>+z"], "Invalid": ["<unknown>", "z"]},
+    }), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    listener = Mock()
+    monkeypatch.setattr(window, "_start_hotkey", listener)
+    original = path.read_bytes()
+    original_settings = Settings.load()
+
+    def choose(name):
+        index = window.hotkey_profile.findData(name)
+        window.hotkey_profile.setCurrentIndex(index)
+        window.hotkey_profile.activated.emit(index)
+
+    def unchanged():
+        assert path.read_bytes() == original and window.settings == original_settings
+        assert window.hotkey_profile.currentData() == "A"
+        assert [window.hotkey_edit.text(), window.ptt_hotkey_edit.text()] == alt
+        listener.assert_not_called()
+
+    try:
+        write = Mock(side_effect=OSError("injected atomic write failure"))
+        monkeypatch.setattr(config, "_write_json", write)
+        choose("Invalid")
+        unchanged()
+        assert window.statusBar().currentMessage() == tr("app.hotkey_invalid")
+        write.assert_not_called()
+        if operation == "switch":
+            choose("B")
+        else:
+            monkeypatch.setattr(ui.QInputDialog, "getItem", lambda *_, **__: ("New" if operation == "save" else "A", True))
+            if operation == "save":
+                window._save_hotkey_profile()
+            else:
+                window._delete_hotkey_profile()
+        unchanged()
+        write.assert_called_once()
+        assert window.statusBar().currentMessage() == tr("app.hotkey_save_error")
+    finally:
+        window.close()

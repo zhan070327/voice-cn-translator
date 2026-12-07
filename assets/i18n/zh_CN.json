@@ -1,4 +1,13 @@
 {
+  "app.hotkey_profiles": "命名快捷键配置",
+  "app.hotkey_profile_none": "未使用命名配置",
+  "app.hotkey_profile_save": "保存当前键对",
+  "app.hotkey_profile_name": "配置名称（最多 32 字）",
+  "app.hotkey_profile_delete": "删除配置",
+  "app.hotkey_profile_delete_prompt": "选择要删除的快捷键配置。当前键对会保留。",
+  "app.hotkey_profile_invalid_name": "请输入 1 到 32 字的名称，避开预设保留名。",
+  "app.hotkey_profile_duplicate": "已有同名配置，请使用其他名称。",
+  "app.hotkey_profile_limit": "最多保存 20 个快捷键配置。",
   "app.caption_theme": "字幕主题",
   "app.caption_theme.game": "跟随游戏",
   "app.caption_theme.dark": "深色",

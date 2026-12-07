@@ -19,6 +19,14 @@ _SAVE_LOCK = Lock()
 CAPTION_FONT_RANGE = (14, 60)
 CAPTION_OPACITY_RANGE = (0, 100)
 CAPTION_THEMES = ("game", "dark", "light", "high_contrast")
+HOTKEY_PRESET_NAMES = (
+    "Ctrl+Shift+T / Ctrl+Shift+Z", "Alt+T / Alt+Z", "Ctrl+Alt+T / Ctrl+Alt+Z",
+)
+MAX_HOTKEY_PROFILES = 20
+MAX_HOTKEY_PROFILE_NAME = 32
+_RESERVED_HOTKEY_NAMES = frozenset(name.casefold() for name in (
+    *HOTKEY_PRESET_NAMES, "Custom", "自定义", "Ctrl+Shift+T/Z", "Alt+T/Z", "Ctrl+Alt+T/Z",
+))
 _CAPTION_APPEARANCE_MAX_BYTES = 1024 * 1024
 _CAPTION_APPEARANCE = {
     "font_size": CAPTION_FONT_RANGE,
@@ -83,6 +91,8 @@ class Settings:
     max_task_age: float = 9.0
     translation_timeout: float = 4.0
     subtitle_seconds: float = 5.0
+    hotkey_profiles: dict[str, list[str]] = field(default_factory=dict)
+    active_hotkey_profile: str = ""
 
     @property
     def source_language(self) -> str:
@@ -101,6 +111,12 @@ class Settings:
         try:
             data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
             settings = cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
+            settings.hotkey_profiles = _clean_hotkey_profiles(settings.hotkey_profiles)
+            active = settings.active_hotkey_profile
+            active = active.strip() if isinstance(active, str) else ""
+            if settings.hotkey_profiles.get(active) != [settings.hotkey, settings.ptt_hotkey]:
+                active = ""
+            settings.active_hotkey_profile = active
             if settings.caption_theme not in CAPTION_THEMES:
                 settings.caption_theme = "game"
             if settings.speed_mode not in SPEED_MODES:
@@ -160,6 +176,35 @@ class Settings:
         replace(self, **changes).save()
         for name, value in changes.items():
             setattr(self, name, value)
+
+
+def hotkey_profile_name(name: str) -> str:
+    name = name.strip()
+    if not name or len(name) > MAX_HOTKEY_PROFILE_NAME or name.casefold() in _RESERVED_HOTKEY_NAMES:
+        raise ValueError("Invalid hotkey profile name")
+    return name
+
+
+def _clean_hotkey_profiles(data) -> dict[str, list[str]]:
+    if not isinstance(data, dict):
+        return {}
+    profiles = {}
+    seen = set()
+    for raw_name, pair in data.items():
+        try:
+            name = hotkey_profile_name(raw_name)
+        except ValueError:
+            continue
+        folded = name.casefold()
+        if folded in seen or not isinstance(pair, list) or len(pair) != 2:
+            continue
+        if not all(isinstance(key, str) and key.strip() for key in pair):
+            continue
+        profiles[name] = pair
+        seen.add(folded)
+        if len(profiles) == MAX_HOTKEY_PROFILES:
+            break
+    return profiles
 
 
 def _caption_appearance(data: dict) -> dict:

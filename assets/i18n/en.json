@@ -1,4 +1,13 @@
 {
+  "app.hotkey_profiles": "Named hotkey profiles",
+  "app.hotkey_profile_none": "No named profile active",
+  "app.hotkey_profile_save": "Save current shortcuts",
+  "app.hotkey_profile_name": "Profile name (up to 32 characters)",
+  "app.hotkey_profile_delete": "Delete profile",
+  "app.hotkey_profile_delete_prompt": "Choose a hotkey profile to delete. The current shortcuts will be kept.",
+  "app.hotkey_profile_invalid_name": "Enter a name with 1 to 32 characters. Preset names are reserved.",
+  "app.hotkey_profile_duplicate": "That profile name already exists. Choose another name.",
+  "app.hotkey_profile_limit": "You can save up to 20 hotkey profiles.",
   "app.caption_theme": "Caption theme",
   "app.caption_theme.game": "Follow game",
   "app.caption_theme.dark": "Dark",
