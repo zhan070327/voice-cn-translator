@@ -1577,3 +1577,85 @@ def test_legacy_invalid_hotkeys_keep_fallback_and_allow_other_saves(qapp, monkey
         assert window.hotkey_listener is listener
     finally:
         window.close()
+
+
+def test_runtime_selfcheck_stays_read_only_and_ignores_stale_results(qapp, monkeypatch, tmp_path):
+    import socket
+    import threading
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.audio.capture import AudioDevice
+    from valorant_translator.ui.texts import tr
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    window.settings.device_id = "private-capture-id"
+    window.settings.cloud_access_token = "secret-token"
+    window.settings.model_dir = str(tmp_path / "private-model-path")
+    window.settings.save()
+    original_bytes = config.CONFIG_FILE.read_bytes()
+    original_settings = Settings.load()
+    window.pipeline = pipeline = Mock()
+    window._live_caption = "private spoken text"
+    devices = [AudioDevice(window.settings.device_id, "private-device-name", True)]
+    started = threading.Event()
+    release = threading.Event()
+    calls = []
+
+    def enumerate_devices():
+        calls.append(threading.get_ident())
+        started.set()
+        if not release.wait(5):
+            raise TimeoutError("test did not release enumeration")
+        return devices
+
+    monkeypatch.setattr(window, "_enumerate_audio_devices", enumerate_devices)
+    monkeypatch.setattr(window, "_torch_version_ok", Mock(side_effect=RuntimeError("private torch exception")))
+    save = Mock(side_effect=AssertionError("self-check wrote configuration"))
+    network = Mock(side_effect=AssertionError("self-check accessed network"))
+    monkeypatch.setattr(Settings, "save", save)
+    monkeypatch.setattr(socket.socket, "connect", network)
+    apply_devices = Mock(side_effect=AssertionError("self-check applied devices"))
+    monkeypatch.setattr(window, "_apply_devices", apply_devices)
+    try:
+        window.tabs.setCurrentWidget(window.runtime_page)
+        window.selfcheck_button.click()
+        assert started.wait(3)
+        token = window._selfcheck_pending[0]
+        window._start_selfcheck()
+        window.bridge.selfcheck_done.emit(object(), (("whisper", "ready"),))
+        assert not window.selfcheck_button.isEnabled()
+        assert window.selfcheck_result.text() == tr("selfcheck.running")
+        assert calls != [threading.get_ident()] and len(calls) == 1
+
+        window.settings.microphone_id = "private-disconnected-mic-id"
+        release.set()
+        assert _wait_for(window.selfcheck_button.isEnabled)
+        assert window.selfcheck_result.text() == tr("selfcheck.selection_changed")
+        window.settings.microphone_id = original_settings.microphone_id
+
+        window.selfcheck_button.click()
+        window.bridge.selfcheck_done.emit(token, (("whisper", "ready"),))
+        assert _wait_for(window.selfcheck_button.isEnabled)
+        report = window.selfcheck_result.text()
+        assert len(report.splitlines()) == 6
+        for item, status in (("capture", "ready"), ("microphone", "not_set"), ("torch", "error"),
+                             ("cuda", "cuda_not_selected")):
+            assert tr("selfcheck.line", item=tr(f"selfcheck.item.{item}"),
+                      status=tr(f"selfcheck.status.{status}")) in report
+        for sentinel in ("private", "secret-token", str(tmp_path)):
+            assert sentinel not in report
+
+        assert len(calls) == 2
+        assert window.pipeline is pipeline and pipeline.mock_calls == []
+        assert window._live_caption == "private spoken text"
+        assert window.settings == original_settings
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        save.assert_not_called()
+        network.assert_not_called()
+        apply_devices.assert_not_called()
+        window._torch_version_ok.assert_called_with(metadata_only=True)
+    finally:
+        release.set()
+        window.pipeline = None
+        window.close()

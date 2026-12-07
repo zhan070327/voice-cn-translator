@@ -10,6 +10,7 @@ import time
 from collections import deque
 from dataclasses import replace
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 from importlib.metadata import PackageNotFoundError, version
 
@@ -50,7 +51,7 @@ from valorant_translator.ui.glass import (BACKGROUND_THEMES, DEFAULT_BACKGROUND_
                                         GlassSurface, accent_color, glass_styles, tint_icons)
 from valorant_translator.ui.glossary_tools import (add_custom_term, default_glossary, entry_text, manage_rules, preview,
                                                    review_feedback, submit_feedback)
-from valorant_translator.ui import tokens
+from valorant_translator.ui import selfcheck, tokens
 from valorant_translator.ui.icons import LineIcon
 from valorant_translator.ui.microphone import MicrophoneWizard, is_routed_source
 from valorant_translator.ui.motion import ActionDock, CaptionLight, DetailPanel, LoadingSkeleton, SelectionCapsule, Snapshot, Toast
@@ -112,6 +113,7 @@ class Bridge(QObject):
     diagnostic = Signal(str)
     trace = Signal(object)
     devices_ready = Signal(object, str)
+    selfcheck_done = Signal(object, object)
     runtime = Signal(str)
     cloud_reply = Signal(object, object, str)
     cloud_blocked = Signal(object, str)
@@ -205,6 +207,7 @@ class MainWindow(QMainWindow):
         self._live_caption_timer = QTimer(self)
         self._live_caption_timer.setSingleShot(True)
         self._live_caption_timer.timeout.connect(self._expire_live_caption)
+        self._selfcheck_pending = None
         self.bridge = Bridge()
         self.talk = PushToTalk(self.bridge.talk_status.emit, self.bridge.talk_result.emit,
                                level=self.bridge.talk_level.emit, details=self.bridge.talk_details.emit,
@@ -229,6 +232,7 @@ class MainWindow(QMainWindow):
         self.bridge.diagnostic.connect(self._diagnostic)
         self.bridge.trace.connect(self._receive_trace)
         self.bridge.devices_ready.connect(self._finish_device_refresh)
+        self.bridge.selfcheck_done.connect(self._finish_selfcheck)
         self.bridge.runtime.connect(self._runtime)
         self.bridge.cloud_reply.connect(self._cloud_reply)
         self.bridge.cloud_blocked.connect(self._cloud_blocked)
@@ -607,6 +611,13 @@ class MainWindow(QMainWindow):
         diagnostics_layout.addWidget(run_group)
         diagnostics_layout.addLayout(diagnostic_actions)
         diagnostics_layout.addWidget(self.details_panel)
+        self.selfcheck_button = GlassButton(tr("selfcheck.action"))
+        self.selfcheck_button.clicked.connect(self._start_selfcheck)
+        diagnostics_layout.addWidget(self.selfcheck_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        self.selfcheck_result = self._hint("")
+        self.selfcheck_result.setTextFormat(Qt.TextFormat.PlainText)
+        self.selfcheck_result.hide()
+        diagnostics_layout.addWidget(self.selfcheck_result)
         diagnostics_layout.addStretch()
 
         settings_page = QWidget()
@@ -1668,15 +1679,18 @@ class MainWindow(QMainWindow):
         self._cloud_prompt = None
 
     @staticmethod
-    def _torch_version_ok() -> bool:
+    def _torch_version_ok(*, metadata_only: bool = False) -> bool:
         try:
             installed = version("torch")
         except PackageNotFoundError:
-            try:
-                import torch
-                installed = torch.__version__
-            except Exception:
-                return False
+            if metadata_only:
+                installed = getattr(sys.modules.get("torch"), "__version__", "")
+            else:
+                try:
+                    import torch
+                    installed = torch.__version__
+                except Exception:
+                    return False
         try:
             return Version(installed.split("+")[0]) >= Version("2.6")
         except ValueError:
@@ -1895,6 +1909,47 @@ class MainWindow(QMainWindow):
     def _toggle_overlay(self) -> None:
         self.overlay.setVisible(not self.overlay.isVisible())
         self.show_button.setText(tr("app.0147") if self.overlay.isVisible() else tr("app.0148"))
+
+    def _selfcheck_selection(self) -> selfcheck.Selection:
+        return selfcheck.Selection(
+            self.settings.model_dir,
+            self.model_combo.currentData(),
+            self.device_combo.currentData() or self.settings.device_id,
+            self.mic_combo.currentData() or self.settings.microphone_id,
+            self.compute_combo.currentData(),
+        )
+
+    def _start_selfcheck(self) -> None:
+        if self._selfcheck_pending is not None:
+            return
+        token = object()
+        selection = self._selfcheck_selection()
+        self._selfcheck_pending = (token, selection)
+        self.selfcheck_button.setEnabled(False)
+        self.selfcheck_result.setText(tr("selfcheck.running"))
+        self.selfcheck_result.show()
+        emit = self.bridge.selfcheck_done.emit
+        enumerate_devices = self._enumerate_audio_devices
+        torch_version_ok = partial(self._torch_version_ok, metadata_only=True)
+
+        def task():
+            emit(token, selfcheck.run(selection, MODEL_DIR, enumerate_devices, torch_version_ok))
+
+        threading.Thread(target=task, name="offline-selfcheck", daemon=True).start()
+
+    def _finish_selfcheck(self, token, rows) -> None:
+        pending = self._selfcheck_pending
+        if pending is None or token is not pending[0]:
+            return
+        self._selfcheck_pending = None
+        self.selfcheck_button.setEnabled(True)
+        if pending[1] != self._selfcheck_selection():
+            self.selfcheck_result.setText(tr("selfcheck.selection_changed"))
+            return
+        self.selfcheck_result.setText("\n".join(
+            tr("selfcheck.line", item=tr(f"selfcheck.item.{item}"), status=tr(f"selfcheck.status.{status}"))
+            for item, status in rows
+        ))
 
     def refresh_devices(self) -> None:
         try:
@@ -3102,6 +3157,9 @@ class MainWindow(QMainWindow):
         if self._model_moving:
             event.ignore()
             return
+        self._selfcheck_pending = None
+        self.selfcheck_button.setEnabled(True)
+        self.selfcheck_result.hide()
         self._cloud_balance_timer.stop()
         self._update_result_timer.stop()
         self._live_caption_timer.stop()
