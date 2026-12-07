@@ -1,4 +1,10 @@
 {
+  "app.caption_theme": "Caption theme",
+  "app.caption_theme.game": "Follow game",
+  "app.caption_theme.dark": "Dark",
+  "app.caption_theme.light": "Light",
+  "app.caption_theme.high_contrast": "High contrast",
+  "app.caption_theme_save_error": "Could not save the caption theme. The previous theme was restored.",
   "selfcheck.action": "Run self-check",
   "selfcheck.running": "Running local self-check…",
   "selfcheck.selection_changed": "Selections changed. Run the check again.",

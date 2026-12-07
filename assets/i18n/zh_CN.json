@@ -1,4 +1,10 @@
 {
+  "app.caption_theme": "字幕主题",
+  "app.caption_theme.game": "跟随游戏",
+  "app.caption_theme.dark": "深色",
+  "app.caption_theme.light": "浅色",
+  "app.caption_theme.high_contrast": "高对比",
+  "app.caption_theme_save_error": "无法保存字幕主题，已恢复原设置。",
   "selfcheck.action": "一键自检",
   "selfcheck.running": "正在进行本地自检…",
   "selfcheck.selection_changed": "选择已变更，请重新自检。",

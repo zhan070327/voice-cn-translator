@@ -1343,16 +1343,19 @@ def test_caption_appearance_backup_round_trip_and_legacy(qapp, monkeypatch, tmp_
         window.original_check.setChecked(False)
         window.settings.cloud_access_token = "private-token"
         window.settings.model_dir = "/private/models"
+        window.caption_theme_combo.setCurrentIndex(window.caption_theme_combo.findData("dark"))
         window._export_caption_appearance()
         assert json.loads(path.read_text(encoding="utf-8")) == {
             "format": "samefreq-caption-appearance", "version": 1,
-            "appearance": {"font_size": 42, "overlay_opacity": 35, "show_original": False},
+            "appearance": {"font_size": 42, "overlay_opacity": 35, "show_original": False, "caption_theme": "dark"},
         }
 
         window.font_spin.setValue(28)
         window.opacity_spin.setValue(65)
         window.original_check.setChecked(True)
+        window.caption_theme_combo.setCurrentIndex(window.caption_theme_combo.findData("light"))
         window._import_caption_appearance()
+        assert window.caption_theme_combo.currentData() == window.settings.caption_theme == "dark"
         assert (window.font_spin.value(), window.opacity_spin.value(), window.original_check.isChecked()) == (
             42, 35, False,
         )
@@ -1659,3 +1662,134 @@ def test_runtime_selfcheck_stays_read_only_and_ignores_stale_results(qapp, monke
         release.set()
         window.pipeline = None
         window.close()
+
+
+@pytest.mark.parametrize(("game", "opacity", "baseline"), [
+    ("valorant", 65, "9f5944eab8dabd83a8b52196e54e764ba0db7670cbf21ddce68966292d54fedd"),
+    ("cs2", 0, "e1f0e0e544ed4da1a371804147f08a3a5ff2a61c130b0c35334a6ad74b6b3891"),
+    ("apex", 100, "458d51b74d86790e886407db8d7a2741fbff3c1aa220d4117a8182bf8fba90b0"),
+])
+def test_follow_game_caption_theme_matches_baseline(qapp, monkeypatch, game, opacity, baseline):
+    from hashlib import sha256
+
+    from valorant_translator.ui import overlay
+
+    # Recorded against b9ba3a9 with a fixed font string for cross-platform QSS parity.
+    monkeypatch.setattr(overlay, "display_style", lambda: "BASELINE_FONT_STYLE")
+    widget = SubtitleOverlay(Settings(game=game, overlay_opacity=opacity))
+    try:
+        assert all(sha256(row[0].styleSheet().encode()).hexdigest() == baseline for row in widget.rows)
+    finally:
+        widget.close()
+
+
+def test_caption_theme_persistence_import_and_rollback(qapp, monkeypatch, tmp_path):
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.ui import app as ui, tokens
+
+    settings_file = tmp_path / "settings.json"
+    settings_file.write_text('{"caption_theme": ["unknown"], "font_size": 35}', encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    path = tmp_path / "appearance.json"
+    monkeypatch.setattr(ui.QFileDialog, "getOpenFileName", lambda *_: (str(path), ""))
+    warning = Mock()
+    monkeypatch.setattr(ui.QMessageBox, "warning", warning)
+    overlay = window.overlay
+    overlay.add_subtitle("Caption sentinel", "Original sentinel", duration=60)
+    entries = list(overlay.entries)
+    window.pipeline = Mock()
+    main_style = window.styleSheet()
+    state = (overlay.pos(), overlay.size(), window.settings.overlay_opacity, window.settings.click_through)
+    saved_themes = []
+    save = Settings.save
+
+    def track_save(settings):
+        save(settings)
+        saved_themes.append(settings.caption_theme)
+
+    monkeypatch.setattr(Settings, "save", track_save)
+
+    def choose(theme):
+        window.caption_theme_combo.setCurrentIndex(window.caption_theme_combo.findData(theme))
+
+    def assert_theme(theme):
+        assert window.caption_theme_combo.currentData() == window.settings.caption_theme == theme
+        assert Settings.load().caption_theme == theme
+        assert window.overlay is overlay and overlay.entries == entries
+        assert window.styleSheet() == main_style
+        assert (overlay.pos(), overlay.size(), window.settings.overlay_opacity, window.settings.click_through) == state
+        assert window.pipeline.mock_calls == []
+        if theme in tokens.CAPTION_PALETTES:
+            palette = tokens.CAPTION_PALETTES[theme]
+            assert f"background: {palette.background};" in overlay.rows[0][0].styleSheet()
+            assert f"color: {palette.text};" in overlay.rows[0][0].styleSheet()
+
+    def write_v1(**extra):
+        path.write_text(json.dumps({
+            "format": "samefreq-caption-appearance", "version": 1,
+            "appearance": {"font_size": 36, "overlay_opacity": state[2], "show_original": True, **extra},
+        }), encoding="utf-8")
+
+    try:
+        assert_theme("game")
+        assert window.font_spin.value() == 35
+        for theme in ("dark", "light", "high_contrast", "game"):
+            choose(theme)
+            assert_theme(theme)
+        assert saved_themes == ["dark", "light", "high_contrast", "game"]
+
+        write_v1(caption_theme="light")
+        window._import_caption_appearance()
+        assert_theme("light")
+        assert window.font_spin.value() == 36
+        assert saved_themes[-1:] == ["light"] and len(saved_themes) == 5
+
+        write_v1()
+        window._import_caption_appearance()
+        path.write_text('{"font_size": 37}', encoding="utf-8")
+        window._import_caption_appearance()
+        assert window.font_spin.value() == 37
+        assert_theme("light")
+        assert saved_themes[5:] == ["light", "light"]
+
+        original_bytes = config.CONFIG_FILE.read_bytes()
+        write_v1(caption_theme="private-invalid-value")
+        window._import_caption_appearance()
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        assert window.font_spin.value() == 37
+        assert_theme("light")
+        assert warning.call_count == 1
+
+        with monkeypatch.context() as patch:
+            patch.setattr(config, "_write_json", Mock(side_effect=OSError("write failure")))
+            choose("dark")
+            assert_theme("light")
+            write_v1(caption_theme="high_contrast")
+            window._import_caption_appearance()
+            assert_theme("light")
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        assert window.font_spin.value() == 37
+        assert saved_themes[5:] == ["light", "light"]
+        assert warning.call_count == 2
+    finally:
+        window.pipeline = None
+        window.close()
+
+
+def test_caption_theme_opaque_palette_contrast():
+    from valorant_translator.ui.tokens import CAPTION_PALETTES
+
+    def luminance(color):
+        rgb = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in rgb]
+        return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722), strict=True))
+
+    for theme in ("light", "high_contrast"):
+        colors = CAPTION_PALETTES[theme]
+        for ink, surface in ((colors.text, colors.background), (colors.muted, colors.background),
+                             (colors.text, colors.panel)):
+            low, high = sorted((luminance(ink), luminance(surface)))
+            assert (high + 0.05) / (low + 0.05) >= 7

@@ -111,22 +111,25 @@ class SubtitleOverlay(QWidget):
             palette = self.palette()
             palette.setColor(QPalette.ColorRole.Window, QColor(skin.background))
             self.setPalette(palette)
-        line = accent_ink(self.settings.accent)
+        colors = t.CAPTION_PALETTES.get(self.settings.caption_theme)
+        if colors is None:
+            colors = t.CaptionPalette(skin.background, skin.panel, t.TEXT, t.MUTED, t.EDGE,
+                                      accent_ink(self.settings.accent))
         alpha = max(0, min(255, round(self.settings.overlay_opacity * 2.55)))
         display = display_style()
         style = f"""
-            QFrame#captionCard {{ background: {glass_fill(skin.panel, alpha) if alpha else "transparent"};
-                border: 1px solid {rgba(t.MUTED, t.GLASS_RIM_ALPHA)};
-                border-top-color: {rgba(t.MUTED, t.GLASS_HIGHLIGHT_ALPHA)};
-                border-left-color: {line}; border-radius: {t.RADIUS}px; }}
-            QFrame#captionBacking {{ background: {skin.background}; border-radius: {t.CONTROL_RADIUS}px; }}
-            QLabel {{ font-family: "{t.BODY_FONT}"; background: transparent; color: {t.MUTED};
+            QFrame#captionCard {{ background: {glass_fill(colors.panel, alpha) if alpha else "transparent"};
+                border: 1px solid {rgba(colors.muted, t.GLASS_RIM_ALPHA)};
+                border-top-color: {rgba(colors.muted, t.GLASS_HIGHLIGHT_ALPHA)};
+                border-left-color: {colors.accent}; border-radius: {t.RADIUS}px; }}
+            QFrame#captionBacking {{ background: {colors.background}; border-radius: {t.CONTROL_RADIUS}px; }}
+            QLabel {{ font-family: "{t.BODY_FONT}"; background: transparent; color: {colors.muted};
                 font-size: {t.CAPTION}px; }}
-            QLabel#captionTranslation {{ color: {t.TEXT}; {display}
+            QLabel#captionTranslation {{ color: {colors.text}; {display}
                 font-size: {self.settings.font_size}px; }}
-            QPushButton {{ background: {skin.panel}; color: {t.TEXT}; border: 1px solid {t.EDGE};
+            QPushButton {{ background: {colors.panel}; color: {colors.text}; border: 1px solid {colors.edge};
                 border-radius: {t.CONTROL_RADIUS}px; font-size: {t.CAPTION}px; }}
-            QPushButton:hover {{ border-color: {t.MUTED}; }}
+            QPushButton:hover {{ border-color: {colors.muted}; }}
         """
         for panel, badge, _, _, _, _ in self.rows:
             panel.setStyleSheet(style)

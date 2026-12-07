@@ -18,6 +18,7 @@ DEFAULT_CLOUD_URL = "https://cloud.samefreq.example"
 _SAVE_LOCK = Lock()
 CAPTION_FONT_RANGE = (14, 60)
 CAPTION_OPACITY_RANGE = (0, 100)
+CAPTION_THEMES = ("game", "dark", "light", "high_contrast")
 _CAPTION_APPEARANCE_MAX_BYTES = 1024 * 1024
 _CAPTION_APPEARANCE = {
     "font_size": CAPTION_FONT_RANGE,
@@ -56,6 +57,7 @@ class Settings:
     overlay_opacity: int = 65
     overlay_screen: int = 0
     show_original: bool = True
+    caption_theme: str = "game"
     save_history: bool = True
     click_through: bool = False
     normal_window: bool = True
@@ -99,6 +101,8 @@ class Settings:
         try:
             data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
             settings = cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
+            if settings.caption_theme not in CAPTION_THEMES:
+                settings.caption_theme = "game"
             if settings.speed_mode not in SPEED_MODES:
                 settings.speed_mode = "balanced"
             if settings.ui_language not in ("zh", "en"):
@@ -131,7 +135,9 @@ class Settings:
         _write_json(path, {
             "format": "samefreq-caption-appearance",
             "version": 1,
-            "appearance": _caption_appearance({name: getattr(self, name) for name in _CAPTION_APPEARANCE}),
+            "appearance": _caption_appearance({
+                name: getattr(self, name) for name in (*_CAPTION_APPEARANCE, "caption_theme")
+            }),
         })
 
     def import_caption_appearance(self, path: Path) -> None:
@@ -169,6 +175,11 @@ def _caption_appearance(data: dict) -> dict:
         if not valid:
             raise ValueError(f"Invalid appearance field: {name}")
         changes[name] = value
+    if "caption_theme" in data:
+        theme = data["caption_theme"]
+        if theme not in CAPTION_THEMES:
+            raise ValueError("Invalid appearance field: caption_theme")
+        changes["caption_theme"] = theme
     if not changes:
         raise ValueError("No caption appearance fields found")
     return changes

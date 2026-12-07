@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
 from valorant_translator.audio.capture import list_devices, preferred_microphone
 from valorant_translator.feedback import FeedbackStore
 from valorant_translator.config import (APP_DIR, MODEL_DIR, SPEED_MODES, CAPTION_FONT_RANGE,
-                                        CAPTION_OPACITY_RANGE, Settings, get_model_dir)
+                                        CAPTION_OPACITY_RANGE, CAPTION_THEMES, Settings, get_model_dir)
 from valorant_translator.languages import DEFAULT_LANGUAGES
 from valorant_translator.history import HistoryStore
 from valorant_translator.models.catalog import fetch_catalog, install_selected
@@ -733,6 +733,12 @@ class MainWindow(QMainWindow):
         self.click_check = self._check(tr("app.0088"), self.settings.click_through)
         self.click_check.setToolTip(tr("app.0089"))
         form.addRow(self.original_check)
+        self.caption_theme_combo = QComboBox()
+        for theme in CAPTION_THEMES:
+            self.caption_theme_combo.addItem(tr(f"app.caption_theme.{theme}"), theme)
+        self._sync_caption_theme()
+        self.caption_theme_combo.currentIndexChanged.connect(self._change_caption_theme)
+        self._row(form, tr("app.caption_theme"), self.caption_theme_combo)
         appearance_backup = QHBoxLayout()
         for label, action in (("app.export_caption_appearance", self._export_caption_appearance),
                               ("app.import_caption_appearance", self._import_caption_appearance)):
@@ -1721,6 +1727,26 @@ class MainWindow(QMainWindow):
             self.start_button.setEnabled(True)
             self.start_button.setToolTip("" if whisper and m2m else tr("app.start_models_missing"))
 
+    def _sync_caption_theme(self):
+        with QSignalBlocker(self.caption_theme_combo):
+            self.caption_theme_combo.setCurrentIndex(self.caption_theme_combo.findData(self.settings.caption_theme))
+
+    def _change_caption_theme(self):
+        theme = self.caption_theme_combo.currentData()
+        if self._model_moving or theme not in CAPTION_THEMES:
+            self._sync_caption_theme()
+            return
+        if theme == self.settings.caption_theme:
+            return
+        try:
+            replace(self.settings, caption_theme=theme).save()
+        except OSError:
+            self._sync_caption_theme()
+            self.statusBar().showMessage(tr("app.caption_theme_save_error"), 8000)
+            return
+        self.settings.caption_theme = theme
+        self.overlay.refresh_theme()
+
     def _export_caption_appearance(self):
         title = tr("app.export_caption_appearance")
         name, _ = QFileDialog.getSaveFileName(self, title, "samefreq-caption-appearance.json",
@@ -1749,6 +1775,7 @@ class MainWindow(QMainWindow):
             self.font_spin.setValue(self.settings.font_size)
             self.opacity_spin.setValue(self.settings.overlay_opacity)
             self.original_check.setChecked(self.settings.show_original)
+        self._sync_caption_theme()
         self._refresh_original_caption_visibility()
         self.overlay.apply_settings()
         self.statusBar().showMessage(tr("app.caption_appearance_imported"))
