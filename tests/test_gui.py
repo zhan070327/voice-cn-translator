@@ -2056,6 +2056,11 @@ def test_caption_frame_geometry_defaults_scaling_and_work_area():
     inset = QRect(-970, -280, 970, 650)
     assert caption_frame_geometry(second, inset, QPoint(50, 40), 100, QSize(0, 0)) == QRect(-950, -260, 760, 130)
     assert caption_frame_geometry(second, inset, QPoint(900, 670), 100, QSize(8, 30)) == QRect(-768, 210, 760, 130)
+    for size, expected in (((400, 300), (240, 80)), ((800, 600), (320, 80))):
+        area = QRect(0, 0, *size)
+        assert caption_frame_geometry(area, area, QPoint(), 50, QSize(0, 0)).size() == QSize(*expected)
+    decorated = QRect(0, 0, 245, 95)
+    assert caption_frame_geometry(decorated, decorated, QPoint(40, 40), 50, QSize(10, 30)) == QRect(0, 0, 235, 65)
     tiny = QRect(-42, 13, 41, 27)
     assert caption_frame_geometry(second, tiny, QPoint(999, 999), 150, QSize(0, 0)) == tiny
 
@@ -2112,10 +2117,12 @@ def test_caption_frame_scale_applies_to_live_overlay_and_rolls_back(qapp, monkey
 
         scale.setValue(50)
         qapp.processEvents()
-        assert (overlay.width(), overlay.height()) == (round(base_width / 2), round(base_height / 2))
+        assert (overlay.width(), overlay.height()) == (max(240, round(base_width / 2)),
+                                                       max(80, round(base_height / 2)))
         assert panel.width() < initial_panel_width
         window.font_spin.setValue(32)
-        assert (overlay.width(), overlay.height()) == (round(base_width / 2), round(base_height / 2))
+        assert (overlay.width(), overlay.height()) == (max(240, round(base_width / 2)),
+                                                       max(80, round(base_height / 2)))
         assert overlay.entries == entries and overlay.label.text() == "Caption text"
         assert overlay.pos() == initial_pos
         assert "#F5F5F5" in palette and "#F5F5F5" in panel.styleSheet()
@@ -2184,3 +2191,35 @@ def test_caption_frame_drag_saves_screen_relative_coordinates(qapp, monkeypatch,
         assert (saved.overlay_screen, saved.overlay_x, saved.overlay_y) == (1, 10, 20)
     finally:
         overlay.close()
+
+
+@pytest.mark.parametrize(("saved_index", "display_index"), [(99, 1), (-1, 0), ("1", 0), (True, 0)])
+def test_caption_frame_screen_fallback_matches_selector_without_persisting(
+        qapp, monkeypatch, tmp_path, saved_index, display_index):
+    import json
+
+    from PySide6.QtGui import QGuiApplication
+
+    screen_areas = [QRect(0, 0, 1280, 800), QRect(-1100, -200, 1100, 800)]
+    screens = [
+        SimpleNamespace(name=lambda: "Display", geometry=lambda area=area: area,
+                        availableGeometry=lambda area=area: area.adjusted(0, 40, 0, 0))
+        for area in screen_areas
+    ]
+    monkeypatch.setattr(QGuiApplication, "screens", lambda: screens)
+    file = tmp_path / "settings.json"
+    file.write_text(json.dumps({"overlay_screen": saved_index, "normal_window": False}), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    expected = screen_areas[display_index].topLeft() + QPoint(80, 80)
+    try:
+        assert window.screen_combo.currentData() == display_index
+        assert window.overlay.pos() == expected
+        window.font_spin.setValue(37)
+        assert window.overlay.pos() == expected
+        assert window.screen_combo.currentData() == display_index
+        persisted = json.loads(file.read_text(encoding="utf-8"))
+        assert type(persisted["overlay_screen"]) is type(saved_index)
+        assert persisted["overlay_screen"] == saved_index
+        assert (persisted["overlay_x"], persisted["overlay_y"]) == (80, 80)
+    finally:
+        window.close()

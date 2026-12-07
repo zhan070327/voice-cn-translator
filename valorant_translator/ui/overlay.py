@@ -27,7 +27,9 @@ class Caption:
 
 
 def overlay_screen_index(saved_index: int, count: int) -> int:
-    return saved_index if type(saved_index) is int and 0 <= saved_index < count else 0
+    if type(saved_index) is not int or saved_index < 0:
+        return 0
+    return min(saved_index, max(0, count - 1))
 
 
 def caption_frame_geometry(screen: QRect, work_area: QRect, offset: QPoint, scale: int,
@@ -35,10 +37,10 @@ def caption_frame_geometry(screen: QRect, work_area: QRect, offset: QPoint, scal
     """Compute the client size and the global top-left of the window frame."""
     base_width = min(760, max(320, int(work_area.width() * 0.8)))
     base_height = min(160, max(100, int(work_area.height() * 0.2)))
-    width = max(1, min(round(base_width * scale / DEFAULT_CAPTION_FRAME_SCALE),
-                       work_area.width() - decorations.width()))
-    height = max(1, min(round(base_height * scale / DEFAULT_CAPTION_FRAME_SCALE),
-                        work_area.height() - decorations.height()))
+    scaled_width = max(240, round(base_width * scale / DEFAULT_CAPTION_FRAME_SCALE))
+    scaled_height = max(80, round(base_height * scale / DEFAULT_CAPTION_FRAME_SCALE))
+    width = max(1, min(scaled_width, work_area.width() - decorations.width()))
+    height = max(1, min(scaled_height, work_area.height() - decorations.height()))
     requested = screen.topLeft() + offset
     right = work_area.x() + work_area.width() - width - decorations.width()
     bottom = work_area.y() + work_area.height() - height - decorations.height()
