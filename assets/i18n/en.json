@@ -759,6 +759,7 @@
   "app.ui_language_restart_title": "Restart required",
   "app.ui_language_restart": "The interface language will take effect after restart.",
   "tts.title": "Speech playback (TTS)",
+  "tts.experimental_notice": "Experimental and off by default. Clear the checkbox to disable it. Continuous speech, queue draining after disabling, and echo behavior still need testing on a Windows PC.",
   "tts.enabled": "Enable speech playback",
   "tts.voice": "Voice",
   "tts.rate": "Rate",

@@ -140,8 +140,10 @@ def test_settings_preview_and_live_captions_use_tts(qapp, monkeypatch, tmp_path)
         window._set_tts_voices((Voice("zh", "Chinese", ("zh-CN",)), Voice("en", "English", ("en-US",))))
         window._trace_token = token = object()
         english = SubtitleResult("撤退", "Fall back", "zh", 0.1, 0.1, 0.2, target_language="en")
+        assert not window.settings.tts_enabled and not controls.enabled.isChecked()
         window._receive_live_result(token, english)
         enqueue.assert_not_called()
+        assert window.overlay.entries[-1].translated == "Fall back"
 
         controls.rate.setValue(190)
         controls.volume.setValue(35)
@@ -158,5 +160,13 @@ def test_settings_preview_and_live_captions_use_tts(qapp, monkeypatch, tmp_path)
 
         saved = config.Settings.load()
         assert saved.tts_enabled and saved.tts_rate == 190 and saved.tts_volume == 35
+
+        controls.enabled.click()
+        window._receive_live_result(token, SubtitleResult(
+            "马上撤退", "Fall back now", "zh", 0.1, 0.1, 0.2, target_language="en",
+        ))
+        assert window.overlay.entries[-1].translated == "Fall back now"
+        assert enqueue.call_count == 2
+        assert not config.Settings.load().tts_enabled
     finally:
         window.close()

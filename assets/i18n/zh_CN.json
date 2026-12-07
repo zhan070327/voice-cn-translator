@@ -759,6 +759,7 @@
   "app.ui_language_restart_title": "需要重启",
   "app.ui_language_restart": "界面语言将在下次启动时生效。",
   "tts.title": "语音播报 (TTS)",
+  "tts.experimental_notice": "实验功能，默认关闭，可随时取消勾选。Windows 连续播报、关闭后队列播完及回声表现仍待真机验证。",
   "tts.enabled": "启用语音播报",
   "tts.voice": "语音",
   "tts.rate": "语速",

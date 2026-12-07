@@ -5,7 +5,7 @@
   #define MyAppName "同频"
   #define MySetupName "SameFreq_Beta_Setup"
 #endif
-#define MyAppVersion "0.6.3"
+#define MyAppVersion "0.7.0"
 #define MyAppExe "ValorantTranslator.exe"
 
 [Setup]
@@ -18,6 +18,9 @@ DefaultDirName={localappdata}\Programs\VoiceCNTranslator
 #endif
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+VersionInfoVersion={#MyAppVersion}
+VersionInfoTextVersion={#MyAppVersion}
+VersionInfoProductTextVersion={#MyAppVersion}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest

@@ -20,6 +20,10 @@ class TTSSettingsWidget(QObject):
         self.enabled = QCheckBox(tr("tts.enabled"))
         self.enabled.setObjectName("ttsEnabled")
         form.addRow(self.enabled)
+        notice = QLabel(tr("tts.experimental_notice"))
+        notice.setObjectName("muted")
+        notice.setWordWrap(True)
+        form.addRow(notice)
 
         self.voice = QComboBox()
         self.voice.setObjectName("ttsVoice")

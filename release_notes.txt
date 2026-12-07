@@ -1,1 +1,9 @@
-0.3.0b6：新增按游戏和语言区分的词库，支持识别纠错、整句台词匹配、历史纠正及本地反馈审核。按住说话会自动选择可用麦克风并显示识别失败原因。新增可选语音分流向导，支持日语和韩语识别翻译。
+SameFreq 0.7.0 · 内部候选 / Internal release candidate
+
+实验性 Windows 离线语音播报默认关闭，可在详细设置中关闭或启用。
+扬声器出声、中文多句连续播报、关闭后队列播完及回声表现待 Windows 真机验收。
+
+Experimental offline speech playback on Windows is off by default.
+Use the checkbox in advanced settings to enable or disable it.
+Speaker output, consecutive Chinese utterances, queue draining after disabling,
+and echo behavior await verification on a Windows PC.
