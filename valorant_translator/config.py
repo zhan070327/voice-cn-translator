@@ -17,6 +17,8 @@ ONLINE_TRANSLATION = "samefreq_cloud_translation"
 DEFAULT_CLOUD_URL = "https://cloud.samefreq.example"
 _SAVE_LOCK = Lock()
 CAPTION_FONT_RANGE = (14, 60)
+CAPTION_FRAME_SCALE_RANGE = (50, 150)
+DEFAULT_CAPTION_FRAME_SCALE = 100
 CAPTION_OPACITY_RANGE = (0, 100)
 CAPTION_THEMES = ("game", "dark", "light", "high_contrast")
 HOTKEY_PRESET_NAMES = (
@@ -93,6 +95,7 @@ class Settings:
     subtitle_seconds: float = 5.0
     hotkey_profiles: dict[str, list[str]] = field(default_factory=dict)
     active_hotkey_profile: str = ""
+    caption_frame_scale: int = DEFAULT_CAPTION_FRAME_SCALE
 
     @property
     def source_language(self) -> str:
@@ -117,6 +120,9 @@ class Settings:
             if settings.hotkey_profiles.get(active) != [settings.hotkey, settings.ptt_hotkey]:
                 active = ""
             settings.active_hotkey_profile = active
+            scale = settings.caption_frame_scale
+            if type(scale) is not int or not CAPTION_FRAME_SCALE_RANGE[0] <= scale <= CAPTION_FRAME_SCALE_RANGE[1]:
+                settings.caption_frame_scale = DEFAULT_CAPTION_FRAME_SCALE
             if settings.caption_theme not in CAPTION_THEMES:
                 settings.caption_theme = "game"
             if settings.speed_mode not in SPEED_MODES:

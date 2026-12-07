@@ -2039,3 +2039,148 @@ def test_named_hotkey_profile_visibility_is_read_only(qapp, monkeypatch, tmp_pat
         restart.assert_called_once_with()
     finally:
         window.close()
+
+
+def test_caption_frame_geometry_defaults_scaling_and_work_area():
+    from PySide6.QtCore import QSize
+
+    from valorant_translator.ui.overlay import caption_frame_geometry
+
+    screen = QRect(0, 0, 1920, 1080)
+    work = QRect(0, 40, 1920, 1040)
+    for scale, size in ((50, (380, 80)), (100, (760, 160)), (150, (1140, 240))):
+        assert caption_frame_geometry(screen, work, QPoint(80, 80), scale, QSize(0, 0)) == QRect(80, 80, *size)
+    assert caption_frame_geometry(screen, work, QPoint(0, 0), 100, QSize(0, 0)) == QRect(0, 40, 760, 160)
+
+    second = QRect(-1000, -300, 1000, 700)
+    inset = QRect(-970, -280, 970, 650)
+    assert caption_frame_geometry(second, inset, QPoint(50, 40), 100, QSize(0, 0)) == QRect(-950, -260, 760, 130)
+    assert caption_frame_geometry(second, inset, QPoint(900, 670), 100, QSize(8, 30)) == QRect(-768, 210, 760, 130)
+    tiny = QRect(-42, 13, 41, 27)
+    assert caption_frame_geometry(second, tiny, QPoint(999, 999), 150, QSize(0, 0)) == tiny
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(True, 100), ("75", 100), (75.0, 100), (None, 100),
+                                               (49, 100), (151, 100), (50, 50), (150, 150)])
+def test_caption_frame_scale_load_is_strict(tmp_path, monkeypatch, raw, expected):
+    import json
+
+    from valorant_translator import config
+
+    file = tmp_path / "settings.json"
+    monkeypatch.setattr(config, "CONFIG_FILE", file)
+    original = json.dumps({"caption_frame_scale": raw, "overlay_x": -50, "caption_theme": "light"}).encode()
+    file.write_bytes(original)
+    saved = Settings.load()
+    assert (saved.caption_frame_scale, saved.overlay_x, saved.caption_theme) == (expected, -50, "light")
+    assert file.read_bytes() == original
+
+
+def test_caption_frame_scale_applies_to_live_overlay_and_rolls_back(qapp, monkeypatch, tmp_path):
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.ui.texts import tr
+
+    file = tmp_path / "settings.json"
+    file.write_text(json.dumps({
+        "overlay_x": 50, "overlay_y": 60, "overlay_screen": 99, "caption_theme": "light",
+        "overlay_opacity": 47, "normal_window": False, "click_through": True,
+    }), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    overlay = window.overlay
+    overlay.add_subtitle("Caption text", "Original text", duration=60, reverse=True)
+    entries = list(overlay.entries)
+    window.pipeline = Mock(settings=SimpleNamespace())
+    scale = window.caption_frame_scale_spin
+    screen = qapp.screens()[0]
+    work = screen.availableGeometry()
+    base_width = min(760, max(320, int(work.width() * 0.8)))
+    base_height = min(160, max(100, int(work.height() * 0.2)))
+    initial_pos = screen.geometry().topLeft() + QPoint(50, 60)
+    panel, _, _, _, copy, _ = overlay.rows[-1]
+    qapp.processEvents()
+    initial_panel_width = panel.width()
+    palette = overlay.rows[-1][0].styleSheet()
+    try:
+        assert scale.value() == 100
+        assert overlay.isVisible() and panel.isVisible()
+        assert (overlay.width(), overlay.height(), overlay.pos()) == (base_width, base_height, initial_pos)
+        assert overlay.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        assert not copy.isVisible()
+
+        scale.setValue(50)
+        qapp.processEvents()
+        assert (overlay.width(), overlay.height()) == (round(base_width / 2), round(base_height / 2))
+        assert panel.width() < initial_panel_width
+        window.font_spin.setValue(32)
+        assert (overlay.width(), overlay.height()) == (round(base_width / 2), round(base_height / 2))
+        assert overlay.entries == entries and overlay.label.text() == "Caption text"
+        assert overlay.pos() == initial_pos
+        assert "#F5F5F5" in palette and "#F5F5F5" in panel.styleSheet()
+        assert overlay.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        assert not copy.isVisible()
+        saved = Settings.load()
+        assert (saved.caption_frame_scale, saved.font_size, saved.caption_theme, saved.overlay_opacity) == (
+            50, 32, "light", 47,
+        )
+        assert (saved.overlay_screen, saved.overlay_x, saved.overlay_y) == (99, 50, 60)
+        assert window.pipeline.mock_calls == []
+
+        appearance = tmp_path / "appearance.json"
+        window.settings.export_caption_appearance(appearance)
+        assert "caption_frame_scale" not in json.loads(appearance.read_text())["appearance"]
+        appearance.write_text('{"font_size": 33, "caption_frame_scale": 150}', encoding="utf-8")
+        window.settings.import_caption_appearance(appearance)
+        assert window.settings.caption_frame_scale == Settings.load().caption_frame_scale == 50
+
+        original = config.CONFIG_FILE.read_bytes()
+        previous_geometry = overlay.geometry()
+        with monkeypatch.context() as patch:
+            write = Mock(side_effect=OSError("injected write failure"))
+            patch.setattr(config, "_write_json", write)
+            scale.setValue(150)
+            write.assert_called_once()
+        assert scale.value() == window.settings.caption_frame_scale == 50
+        assert overlay.geometry() == previous_geometry and overlay.entries == entries
+        assert config.CONFIG_FILE.read_bytes() == original
+        assert window.statusBar().currentMessage() == tr("app.caption_frame_scale_save_error")
+
+        reopened = _launch_upgrade_preview(monkeypatch, tmp_path)
+        try:
+            assert reopened.caption_frame_scale_spin.value() == 50
+            assert reopened.settings.caption_theme == "light" and reopened.font_spin.value() == 33
+            assert reopened.overlay.size() == overlay.size()
+        finally:
+            reopened.close()
+    finally:
+        window.pipeline = None
+        window.close()
+
+
+def test_caption_frame_drag_saves_screen_relative_coordinates(qapp, monkeypatch, tmp_path):
+    from PySide6.QtGui import QGuiApplication
+
+    from valorant_translator import config
+
+    left = SimpleNamespace(geometry=lambda: QRect(-1100, -200, 1100, 800),
+                           availableGeometry=lambda: QRect(-1070, -160, 1070, 760))
+    right = SimpleNamespace(geometry=lambda: QRect(0, 0, 1280, 800),
+                            availableGeometry=lambda: QRect(0, 0, 1280, 800))
+    monkeypatch.setattr(QGuiApplication, "screens", lambda: [right, left])
+    monkeypatch.setattr(config, "APP_DIR", tmp_path)
+    monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "settings.json")
+    settings = Settings(overlay_screen=-1, normal_window=False)
+    overlay = SubtitleOverlay(settings)
+    try:
+        assert overlay.pos() == QPoint(80, 80)
+        overlay.move(-1090, -180)
+        overlay.drag_anchor = QPoint(0, 0)
+        overlay.mouseReleaseEvent(None)
+        assert (settings.overlay_screen, settings.overlay_x, settings.overlay_y) == (1, 10, 20)
+        assert overlay.pos() == QPoint(-1070, -160)
+        saved = Settings.load()
+        assert (saved.overlay_screen, saved.overlay_x, saved.overlay_y) == (1, 10, 20)
+    finally:
+        overlay.close()

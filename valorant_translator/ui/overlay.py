@@ -5,12 +5,12 @@ import sys
 import time
 from dataclasses import dataclass
 
-from PySide6.QtCore import QPoint, Qt, QTimer, Signal
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QGuiApplication, QPalette
 from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsOpacityEffect, QHBoxLayout,
                                QLabel, QSizePolicy, QVBoxLayout, QWidget)
 
-from valorant_translator.config import Settings
+from valorant_translator.config import DEFAULT_CAPTION_FRAME_SCALE, Settings
 from valorant_translator.ui import tokens as t
 from valorant_translator.ui.fonts import display_style, track_caption
 from valorant_translator.ui.glass import GlassButton, accent_ink, glass_fill, rgba
@@ -24,6 +24,27 @@ class Caption:
     expires: float
     reverse: bool
     always_bilingual: bool = False
+
+
+def overlay_screen_index(saved_index: int, count: int) -> int:
+    return saved_index if type(saved_index) is int and 0 <= saved_index < count else 0
+
+
+def caption_frame_geometry(screen: QRect, work_area: QRect, offset: QPoint, scale: int,
+                           decorations: QSize) -> QRect:
+    """Compute the client size and the global top-left of the window frame."""
+    base_width = min(760, max(320, int(work_area.width() * 0.8)))
+    base_height = min(160, max(100, int(work_area.height() * 0.2)))
+    width = max(1, min(round(base_width * scale / DEFAULT_CAPTION_FRAME_SCALE),
+                       work_area.width() - decorations.width()))
+    height = max(1, min(round(base_height * scale / DEFAULT_CAPTION_FRAME_SCALE),
+                        work_area.height() - decorations.height()))
+    requested = screen.topLeft() + offset
+    right = work_area.x() + work_area.width() - width - decorations.width()
+    bottom = work_area.y() + work_area.height() - height - decorations.height()
+    x = max(work_area.x(), min(requested.x(), right))
+    y = max(work_area.y(), min(requested.y(), bottom))
+    return QRect(x, y, width, height)
 
 
 class SubtitleOverlay(QWidget):
@@ -59,13 +80,20 @@ class SubtitleOverlay(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, self.settings.click_through)
         self._native_click_through(self.settings.click_through)
         self._native_topmost()
+        self.apply_frame_geometry()
+
+    def apply_frame_geometry(self) -> None:
         screens = QGuiApplication.screens()
         if screens:
-            screen = screens[min(self.settings.overlay_screen, len(screens) - 1)]
-            available = screen.availableGeometry()
-            self.setFixedSize(min(760, max(320, int(available.width() * 0.8))),
-                              min(160, max(100, int(available.height() * 0.2))))
-            self.move(screen.geometry().topLeft() + QPoint(self.settings.overlay_x, self.settings.overlay_y))
+            screen = screens[overlay_screen_index(self.settings.overlay_screen, len(screens))]
+            work_area = screen.availableGeometry()
+            if not work_area.isEmpty():
+                target = caption_frame_geometry(
+                    screen.geometry(), work_area, QPoint(self.settings.overlay_x, self.settings.overlay_y),
+                    self.settings.caption_frame_scale, self.frameGeometry().size() - self.size(),
+                )
+                self.setFixedSize(target.size())
+                self.move(target.topLeft())
         self._render()
 
     def _row(self, host):
@@ -138,6 +166,7 @@ class SubtitleOverlay(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
+        self.apply_frame_geometry()
         self._native_click_through(self.settings.click_through)
         self._native_topmost()
 
@@ -218,7 +247,7 @@ class SubtitleOverlay(QWidget):
             self.drag_anchor = event.globalPosition().toPoint() - self.pos()
 
     def mouseMoveEvent(self, event):
-        if self.drag_anchor and not self.settings.click_through:
+        if self.drag_anchor is not None and not self.settings.click_through:
             self.move(event.globalPosition().toPoint() - self.drag_anchor)
 
     def mouseReleaseEvent(self, event):
@@ -231,4 +260,5 @@ class SubtitleOverlay(QWidget):
                     self.settings.save()
                     self.position_changed.emit(index, self.settings.overlay_x, self.settings.overlay_y)
                     break
+            self.apply_frame_geometry()
         self.drag_anchor = None

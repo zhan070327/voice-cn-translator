@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
 
 from valorant_translator.audio.capture import list_devices, preferred_microphone
 from valorant_translator.feedback import FeedbackStore
-from valorant_translator.config import (APP_DIR, MODEL_DIR, SPEED_MODES, CAPTION_FONT_RANGE,
+from valorant_translator.config import (APP_DIR, MODEL_DIR, SPEED_MODES, CAPTION_FONT_RANGE, CAPTION_FRAME_SCALE_RANGE,
                                         CAPTION_OPACITY_RANGE, CAPTION_THEMES, HOTKEY_PRESET_NAMES,
                                         MAX_HOTKEY_PROFILES, Settings, get_model_dir, hotkey_profile_name)
 from valorant_translator.languages import DEFAULT_LANGUAGES
@@ -57,7 +57,7 @@ from valorant_translator.ui.icons import LineIcon
 from valorant_translator.ui.microphone import MicrophoneWizard, is_routed_source
 from valorant_translator.ui.motion import ActionDock, CaptionLight, DetailPanel, LoadingSkeleton, SelectionCapsule, Snapshot, Toast
 from valorant_translator.ui.onboarding import Onboarding
-from valorant_translator.ui.overlay import SubtitleOverlay
+from valorant_translator.ui.overlay import SubtitleOverlay, overlay_screen_index
 from valorant_translator.ui.routing import RoutingWizard
 from valorant_translator.ui.talk import SILENT_RMS, PushToTalk
 from valorant_translator.updates import windows as windows_updates
@@ -719,7 +719,7 @@ class MainWindow(QMainWindow):
         self.screen_combo = QComboBox()
         for index, screen in enumerate(QApplication.screens()):
             self.screen_combo.addItem(tr("app.0081", p0=index + 1, p1=screen.name()), index)
-        self.screen_combo.setCurrentIndex(min(self.settings.overlay_screen, max(0, self.screen_combo.count() - 1)))
+        self.screen_combo.setCurrentIndex(overlay_screen_index(self.settings.overlay_screen, self.screen_combo.count()))
         self.screen_combo.currentIndexChanged.connect(self._save_settings)
         self._row(form, tr("app.0082"), self.screen_combo)
         self.x_spin = self._spin(self.settings.overlay_x, -5000, 5000)
@@ -728,6 +728,13 @@ class MainWindow(QMainWindow):
         self._row(form, tr("app.0084"), self.y_spin)
         self.font_spin = self._spin(self.settings.font_size, *CAPTION_FONT_RANGE)
         self._row(form, tr("app.0085"), self.font_spin)
+        self.caption_frame_scale_spin = QSpinBox()
+        self.caption_frame_scale_spin.setRange(*CAPTION_FRAME_SCALE_RANGE)
+        self.caption_frame_scale_spin.setSuffix("%")
+        self.caption_frame_scale_spin.setKeyboardTracking(False)
+        self.caption_frame_scale_spin.setValue(self.settings.caption_frame_scale)
+        self.caption_frame_scale_spin.valueChanged.connect(self._change_caption_frame_scale)
+        self._row(form, tr("app.caption_frame_scale"), self.caption_frame_scale_spin)
         self.opacity_spin = self._spin(self.settings.overlay_opacity, *CAPTION_OPACITY_RANGE)
         self._row(form, tr("app.0086"), self.opacity_spin)
         self.original_check = self._check(tr("app.0087"), self.settings.show_original)
@@ -1739,6 +1746,22 @@ class MainWindow(QMainWindow):
             self.start_button.setEnabled(True)
             self.start_button.setToolTip("" if whisper and m2m else tr("app.start_models_missing"))
 
+    def _change_caption_frame_scale(self, scale):
+        previous = self.settings.caption_frame_scale
+        if scale == previous:
+            return
+        if not self._model_moving:
+            try:
+                replace(self.settings, caption_frame_scale=scale).save()
+            except OSError:
+                self.statusBar().showMessage(tr("app.caption_frame_scale_save_error"), 8000)
+            else:
+                self.settings.caption_frame_scale = scale
+                self.overlay.apply_frame_geometry()
+                return
+        with QSignalBlocker(self.caption_frame_scale_spin):
+            self.caption_frame_scale_spin.setValue(previous)
+
     def _sync_caption_theme(self):
         with QSignalBlocker(self.caption_theme_combo):
             self.caption_theme_combo.setCurrentIndex(self.caption_theme_combo.findData(self.settings.caption_theme))
@@ -1947,8 +1970,15 @@ class MainWindow(QMainWindow):
             settings.model_source = self.model_source.currentData()
         settings.fast_mode = self.fast_check.isChecked()
         settings.font_size = self.font_spin.value()
-        settings.overlay_screen = int(self.screen_combo.currentData() or 0)
-        settings.overlay_x, settings.overlay_y = self.x_spin.value(), self.y_spin.value()
+        # Screen fallback and spin-box clamping are display-only until edited.
+        displayed_screen = self.screen_combo.currentData()
+        if displayed_screen is not None and displayed_screen != overlay_screen_index(
+                settings.overlay_screen, self.screen_combo.count()):
+            settings.overlay_screen = displayed_screen
+        for field, spin in (("overlay_x", self.x_spin), ("overlay_y", self.y_spin)):
+            saved = getattr(settings, field)
+            if spin.value() != min(spin.maximum(), max(spin.minimum(), saved)):
+                setattr(settings, field, spin.value())
         settings.overlay_opacity = self.opacity_spin.value()
         settings.show_original = self.original_check.isChecked()
         self._refresh_original_caption_visibility()

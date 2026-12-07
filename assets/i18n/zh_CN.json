@@ -1,4 +1,6 @@
 {
+  "app.caption_frame_scale": "字幕框比例",
+  "app.caption_frame_scale_save_error": "无法保存字幕框比例，已恢复原值。",
   "app.hotkey_profiles_unverified": "当前无法校验已保存的快捷键配置。",
   "app.hotkey_profiles": "命名快捷键配置",
   "app.hotkey_profile_none": "未使用命名配置",

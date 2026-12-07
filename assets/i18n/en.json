@@ -1,4 +1,6 @@
 {
+  "app.caption_frame_scale": "Caption frame scale",
+  "app.caption_frame_scale_save_error": "Could not save the caption frame scale. The previous value was restored.",
   "app.hotkey_profiles_unverified": "Saved hotkey profiles could not be verified in this environment.",
   "app.hotkey_profiles": "Named hotkey profiles",
   "app.hotkey_profile_none": "No named profile active",
