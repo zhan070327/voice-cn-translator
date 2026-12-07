@@ -1806,8 +1806,15 @@ class MainWindow(QMainWindow):
         with QSignalBlocker(self.hotkey_profile):
             self.hotkey_profile.clear()
             self.hotkey_profile.addItem(tr("app.hotkey_profile_none"), "")
-            for name in self.settings.hotkey_profiles:
+            unverified = False
+            for name, shortcuts in self.settings.hotkey_profiles.items():
+                if not unverified:
+                    error = self._hotkey_pair_error(*shortcuts)
+                    if error == "app.hotkey_invalid":
+                        continue
+                    unverified = error == "app.hotkey_validation_unavailable"
                 self.hotkey_profile.addItem(name, name)
+            self.hotkey_profile.setToolTip(tr("app.hotkey_profiles_unverified") if unverified else "")
             self.hotkey_profile.setCurrentIndex(
                 max(0, self.hotkey_profile.findData(self.settings.active_hotkey_profile))
             )
@@ -1829,19 +1836,24 @@ class MainWindow(QMainWindow):
             else:
                 self._save_hotkeys(*candidate)
 
-    def _validate_hotkey_pair(self, toggle, talk):
+    @staticmethod
+    def _hotkey_pair_error(toggle, talk):
         try:
             from pynput import keyboard
 
             parse = keyboard.HotKey.parse
             _parse_talk_hotkey(parse, talk, _parse_hotkey(parse, toggle))
         except ValueError:
-            self.statusBar().showMessage(tr("app.hotkey_invalid"), 8000)
-            return False
+            return "app.hotkey_invalid"
         except (ImportError, OSError):
-            self.statusBar().showMessage(tr("app.hotkey_validation_unavailable"), 8000)
-            return False
-        return True
+            return "app.hotkey_validation_unavailable"
+        return None
+
+    def _validate_hotkey_pair(self, toggle, talk):
+        error = self._hotkey_pair_error(toggle, talk)
+        if error:
+            self.statusBar().showMessage(tr(error), 8000)
+        return error is None
 
     def _save_hotkeys(self, toggle, talk, *, profile=""):
         pair_changed = (toggle, talk) != (self.settings.hotkey, self.settings.ptt_hotkey)
@@ -3226,22 +3238,16 @@ class MainWindow(QMainWindow):
             self.hotkey_listener = None
         try:
             from pynput import keyboard
-            used_fallback = False
             try:
                 toggle_keys = _parse_hotkey(keyboard.HotKey.parse, self.settings.hotkey)
             except ValueError:
-                used_fallback = True
                 toggle_keys = _parse_hotkey(keyboard.HotKey.parse, HOTKEY_PRESETS[0][1][0])
                 self._talk_status(tr("app.0309"))
             try:
                 talk_keys = _parse_talk_hotkey(keyboard.HotKey.parse, self.settings.ptt_hotkey, toggle_keys)
             except ValueError:
-                used_fallback = True
                 talk_keys = set()
                 self._talk_status(tr("app.0310"))
-            if used_fallback and self.settings.active_hotkey_profile:
-                self.settings.active_hotkey_profile = ""
-                self._sync_hotkey_inputs()
             toggle = keyboard.HotKey(toggle_keys, self.bridge.toggle.emit)
             pressed = set()
 

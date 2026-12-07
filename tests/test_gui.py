@@ -1933,7 +1933,7 @@ def test_named_hotkey_profile_write_failure_rolls_back(qapp, monkeypatch, tmp_pa
     alt = ["<alt>+t", "<alt>+z"]
     path.write_text(json.dumps({
         "hotkey": alt[0], "ptt_hotkey": alt[1], "active_hotkey_profile": "A",
-        "hotkey_profiles": {"A": alt, "B": ["<ctrl>+t", "<ctrl>+z"], "Invalid": ["<unknown>", "z"]},
+        "hotkey_profiles": {"A": alt, "B": ["<ctrl>+t", "<ctrl>+z"]},
     }), encoding="utf-8")
     window = _launch_upgrade_preview(monkeypatch, tmp_path)
     listener = Mock()
@@ -1955,10 +1955,6 @@ def test_named_hotkey_profile_write_failure_rolls_back(qapp, monkeypatch, tmp_pa
     try:
         write = Mock(side_effect=OSError("injected atomic write failure"))
         monkeypatch.setattr(config, "_write_json", write)
-        choose("Invalid")
-        unchanged()
-        assert window.statusBar().currentMessage() == tr("app.hotkey_invalid")
-        write.assert_not_called()
         if operation == "switch":
             choose("B")
         else:
@@ -1970,5 +1966,76 @@ def test_named_hotkey_profile_write_failure_rolls_back(qapp, monkeypatch, tmp_pa
         unchanged()
         write.assert_called_once()
         assert window.statusBar().currentMessage() == tr("app.hotkey_save_error")
+    finally:
+        window.close()
+
+
+def test_named_hotkey_profile_visibility_is_read_only(qapp, monkeypatch, tmp_path, hotkey_keyboard):
+    import builtins
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator.ui.texts import tr
+
+    path = tmp_path / "settings.json"
+    profiles = {
+        "Bad syntax": ["<unknown>", "z"],
+        "Toggle subset": ["<alt>+t", "<ctrl>+<alt>+t"],
+        "Talk subset": ["<ctrl>+<alt>+z", "<alt>+z"],
+        "Good": ["<alt>+t", "<alt>+z"],
+    }
+    path.write_text(json.dumps({
+        "hotkey": "<unknown>", "ptt_hotkey": "z", "active_hotkey_profile": "Bad syntax",
+        "hotkey_profiles": profiles,
+    }), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    restart = Mock()
+    monkeypatch.setattr(window, "_start_hotkey", restart)
+    original = path.read_bytes()
+
+    def names():
+        return [window.hotkey_profile.itemData(i) for i in range(window.hotkey_profile.count())]
+
+    def unchanged():
+        assert path.read_bytes() == original
+        assert window.settings.hotkey_profiles == profiles
+        assert window.settings.active_hotkey_profile == "Bad syntax"
+        assert (window.hotkey_edit.text(), window.ptt_hotkey_edit.text()) == ("<unknown>", "z")
+        restart.assert_not_called()
+
+    try:
+        assert names() == ["", "Good"]
+        assert window.hotkey_profile.currentData() == ""
+        unchanged()
+
+        original_import = builtins.__import__
+
+        def without_pynput(name, *args, **kwargs):
+            if name == "pynput":
+                raise ImportError("injected unavailable parser")
+            return original_import(name, *args, **kwargs)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(builtins, "__import__", without_pynput)
+            window._sync_hotkey_inputs()
+            assert names() == ["", *profiles]
+            assert window.hotkey_profile.toolTip() == tr("app.hotkey_profiles_unverified")
+            index = window.hotkey_profile.findData("Good")
+            window.hotkey_profile.setCurrentIndex(index)
+            window.hotkey_profile.activated.emit(index)
+            assert window.statusBar().currentMessage() == tr("app.hotkey_validation_unavailable")
+            unchanged()
+
+        window._sync_hotkey_inputs()
+        assert names() == ["", "Good"]
+        assert window.hotkey_profile.toolTip() == ""
+        index = window.hotkey_profile.findData("Good")
+        window.hotkey_profile.setCurrentIndex(index)
+        window.hotkey_profile.activated.emit(index)
+        saved = Settings.load()
+        assert saved.active_hotkey_profile == "Good"
+        assert saved.hotkey_profiles == profiles
+        assert [saved.hotkey, saved.ptt_hotkey] == profiles["Good"]
+        restart.assert_called_once_with()
     finally:
         window.close()

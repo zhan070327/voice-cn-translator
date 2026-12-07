@@ -1,4 +1,5 @@
 {
+  "app.hotkey_profiles_unverified": "Saved hotkey profiles could not be verified in this environment.",
   "app.hotkey_profiles": "Named hotkey profiles",
   "app.hotkey_profile_none": "No named profile active",
   "app.hotkey_profile_save": "Save current shortcuts",

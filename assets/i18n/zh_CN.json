@@ -1,4 +1,5 @@
 {
+  "app.hotkey_profiles_unverified": "当前无法校验已保存的快捷键配置。",
   "app.hotkey_profiles": "命名快捷键配置",
   "app.hotkey_profile_none": "未使用命名配置",
   "app.hotkey_profile_save": "保存当前键对",
