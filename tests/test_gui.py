@@ -1398,7 +1398,56 @@ def test_caption_appearance_backup_round_trip_and_legacy(qapp, monkeypatch, tmp_
         window.close()
 
 
-def test_hotkey_presets_and_manual_validation(qapp, monkeypatch, tmp_path):
+@pytest.fixture
+def hotkey_keyboard(monkeypatch):
+    """Keep pynput parsing real when the headless backend aliases modifiers."""
+    import os
+    import sys
+    from enum import Enum
+
+    previous_modules = set(sys.modules)
+    temporary_backend = False
+    try:
+        try:
+            from pynput import keyboard
+        except ImportError:
+            if not sys.platform.startswith("linux") or os.environ.get("DISPLAY"):
+                raise
+            temporary_backend = True
+            monkeypatch.setenv("PYNPUT_BACKEND_KEYBOARD", "dummy")
+            monkeypatch.setenv("PYNPUT_BACKEND_MOUSE", "dummy")
+            from pynput import keyboard
+
+        def parses_distinct_modifiers():
+            names = ("ctrl", "shift", "alt")
+            expected = {keyboard.Key[name] for name in names}
+            if len(expected) != len(names):
+                return False
+            try:
+                return set(keyboard.HotKey.parse("<ctrl>+<shift>+<alt>+T")) == (
+                    expected | {keyboard.KeyCode.from_char("t")}
+                )
+            except ValueError:
+                return False
+
+        if not parses_distinct_modifiers() and keyboard.Key is keyboard._base.Key:
+            # The dummy backend exports the base enum, whose modifier values
+            # are aliases. Replace only the lookup and normalization values
+            # used by HotKey.parse, leaving its parsing logic untouched.
+            modifiers = Enum("TestModifiers", "ctrl shift alt")
+            monkeypatch.setattr(keyboard, "Key", modifiers)
+            monkeypatch.setattr(keyboard, "_NORMAL_MODIFIERS",
+                                {key: key for key in modifiers})
+        assert parses_distinct_modifiers()
+        yield keyboard
+    finally:
+        if temporary_backend:
+            for name in set(sys.modules) - previous_modules:
+                if name == "pynput" or name.startswith("pynput."):
+                    sys.modules.pop(name, None)
+
+
+def test_hotkey_presets_and_manual_validation(qapp, monkeypatch, tmp_path, hotkey_keyboard):
     from valorant_translator import config
     from valorant_translator.ui.texts import tr
 
@@ -1484,9 +1533,7 @@ def test_hotkey_presets_and_manual_validation(qapp, monkeypatch, tmp_path):
         window.close()
 
 
-def test_legacy_invalid_hotkeys_keep_fallback_and_allow_other_saves(qapp, monkeypatch, tmp_path):
-    from pynput import keyboard
-
+def test_legacy_invalid_hotkeys_keep_fallback_and_allow_other_saves(qapp, monkeypatch, tmp_path, hotkey_keyboard):
     from valorant_translator.ui import app as ui
     from valorant_translator.ui.texts import tr
 
@@ -1499,15 +1546,15 @@ def test_legacy_invalid_hotkeys_keep_fallback_and_allow_other_saves(qapp, monkey
     listener = SimpleNamespace(start=lambda: None, stop=lambda: None)
     statuses = []
     toggles = []
-    hotkey = keyboard.HotKey
+    hotkey = hotkey_keyboard.HotKey
 
     def track_hotkey(keys, callback):
         toggles.append(keys)
         return hotkey(keys, callback)
 
     track_hotkey.parse = hotkey.parse
-    monkeypatch.setattr(keyboard, "HotKey", track_hotkey)
-    monkeypatch.setattr(keyboard, "Listener", lambda **_: listener)
+    monkeypatch.setattr(hotkey_keyboard, "HotKey", track_hotkey)
+    monkeypatch.setattr(hotkey_keyboard, "Listener", lambda **_: listener)
     monkeypatch.setattr(window, "_talk_status", statuses.append)
     try:
         start_hotkey(window)
