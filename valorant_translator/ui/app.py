@@ -67,9 +67,28 @@ from valorant_translator.updates.windows import start_silent_installer
 from valorant_translator.version import APP_VERSION
 
 LOG = logging.getLogger(__name__)
+HOTKEY_PRESETS = (
+    ("Ctrl+Shift+T / Ctrl+Shift+Z", ("<ctrl>+<shift>+t", "<ctrl>+<shift>+z")),
+    ("Alt+T / Alt+Z", ("<alt>+t", "<alt>+z")),
+    ("Ctrl+Alt+T / Ctrl+Alt+Z", ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z")),
+)
 FIRST_CAPTION_HINT = tr("app.first_caption_hint")
 EMPTY_HISTORY = tr("app.empty_recent_history")
 QUICK_START_GAP = tokens.TIGHT // 2
+
+
+def _parse_hotkey(parse, text):
+    keys = set(parse(text))
+    if not keys:
+        raise ValueError("empty hotkey")
+    return keys
+
+
+def _parse_talk_hotkey(parse, text, toggle_keys):
+    keys = _parse_hotkey(parse, text)
+    if keys <= toggle_keys or toggle_keys <= keys:
+        raise ValueError("conflicting hotkeys")
+    return keys
 
 
 class Bridge(QObject):
@@ -651,7 +670,7 @@ class MainWindow(QMainWindow):
         talk_form = self._form()
         talk_layout.addLayout(talk_form)
         self.ptt_hotkey_edit = QLineEdit(self.settings.ptt_hotkey)
-        self.ptt_hotkey_edit.editingFinished.connect(self._save_settings)
+        self.ptt_hotkey_edit.editingFinished.connect(self._save_hotkey_edits)
         self._row(talk_form, tr("app.0070"), self.ptt_hotkey_edit)
         self.mic_combo = QComboBox()
         self.mic_combo.setToolTip(tr("app.ptt_microphone_help"))
@@ -712,8 +731,15 @@ class MainWindow(QMainWindow):
         form.addRow(appearance_backup)
         form.addRow(self.click_check)
         self.hotkey_edit = QLineEdit(self.settings.hotkey)
-        self.hotkey_edit.editingFinished.connect(self._save_settings)
+        self.hotkey_edit.editingFinished.connect(self._save_hotkey_edits)
         self._row(form, tr("app.0090"), self.hotkey_edit)
+        self.hotkey_preset = QComboBox()
+        for label, _ in HOTKEY_PRESETS:
+            self.hotkey_preset.addItem(label)
+        self.hotkey_preset.addItem(tr("app.hotkey_custom"))
+        self._sync_hotkey_inputs()
+        self.hotkey_preset.activated.connect(self._select_hotkey_preset)
+        self._row(form, tr("app.hotkey_preset"), self.hotkey_preset)
         theme = GlassButton(tr("app.0091"))
         theme.clicked.connect(self._choose_accent)
         self._row(form, tr("app.0092"), theme)
@@ -1718,12 +1744,54 @@ class MainWindow(QMainWindow):
             label.setVisible(self._has_result and bool(label.text())
                              and (self.settings.show_original or label.property("bilingual")))
 
+    def _sync_hotkey_inputs(self):
+        pair = self.settings.hotkey, self.settings.ptt_hotkey
+        self.hotkey_edit.setText(pair[0])
+        self.ptt_hotkey_edit.setText(pair[1])
+        index = next((i for i, (_, keys) in enumerate(HOTKEY_PRESETS) if keys == pair), len(HOTKEY_PRESETS))
+        self.hotkey_preset.setCurrentIndex(index)
+
+    def _select_hotkey_preset(self, index):
+        if 0 <= index < len(HOTKEY_PRESETS):
+            self._save_hotkeys(*HOTKEY_PRESETS[index][1])
+        else:
+            self._sync_hotkey_inputs()
+
+    def _save_hotkey_edits(self):
+        toggle, talk = self.hotkey_edit.text(), self.ptt_hotkey_edit.text()
+        if (toggle, talk) != (self.settings.hotkey, self.settings.ptt_hotkey):
+            self._save_hotkeys(toggle.strip(), talk.strip())
+
+    def _save_hotkeys(self, toggle, talk):
+        try:
+            if self._model_moving or (toggle, talk) == (self.settings.hotkey, self.settings.ptt_hotkey):
+                return
+            try:
+                from pynput import keyboard
+
+                parse = keyboard.HotKey.parse
+                _parse_talk_hotkey(parse, talk, _parse_hotkey(parse, toggle))
+            except ValueError:
+                self.statusBar().showMessage(tr("app.hotkey_invalid"), 8000)
+                return
+            except (ImportError, OSError):
+                self.statusBar().showMessage(tr("app.hotkey_validation_unavailable"), 8000)
+                return
+            try:
+                replace(self.settings, hotkey=toggle, ptt_hotkey=talk).save()
+            except OSError:
+                self.statusBar().showMessage(tr("app.hotkey_save_error"), 8000)
+                return
+            self.settings.hotkey, self.settings.ptt_hotkey = toggle, talk
+            self._start_hotkey()
+        finally:
+            self._sync_hotkey_inputs()
+
     def _save_settings(self, *_):
         if not hasattr(self, "duration_spin") or self._model_moving:
             return
         settings = self.settings
         old_device = settings.device_id
-        old_hotkey = (settings.hotkey, settings.ptt_hotkey)
         old_normal = settings.normal_window
         old_fast = settings.fast_mode
         old_model = settings.whisper_model
@@ -1756,8 +1824,6 @@ class MainWindow(QMainWindow):
             self.click_check.blockSignals(True)
             self.click_check.setChecked(False)
             self.click_check.blockSignals(False)
-        settings.hotkey = self.hotkey_edit.text().strip()
-        settings.ptt_hotkey = self.ptt_hotkey_edit.text().strip()
         if self.mic_combo.currentData():
             settings.microphone_id = str(self.mic_combo.currentData())
         for key, check in self.glossary_checks.items():
@@ -1781,8 +1847,6 @@ class MainWindow(QMainWindow):
                     self.overlay.show()
             else:
                 self.overlay.apply_settings()
-            if old_hotkey != (settings.hotkey, settings.ptt_hotkey):
-                self._start_hotkey()
             self._refresh_model_status()
         if self.pipeline and (old_device != settings.device_id or old_fast != settings.fast_mode
                               or old_model != settings.whisper_model or old_compute != settings.compute_device):
@@ -2999,14 +3063,12 @@ class MainWindow(QMainWindow):
         try:
             from pynput import keyboard
             try:
-                toggle_keys = set(keyboard.HotKey.parse(self.settings.hotkey))
+                toggle_keys = _parse_hotkey(keyboard.HotKey.parse, self.settings.hotkey)
             except ValueError:
-                toggle_keys = set(keyboard.HotKey.parse("<ctrl>+<shift>+t"))
+                toggle_keys = _parse_hotkey(keyboard.HotKey.parse, HOTKEY_PRESETS[0][1][0])
                 self._talk_status(tr("app.0309"))
             try:
-                talk_keys = set(keyboard.HotKey.parse(self.settings.ptt_hotkey))
-                if not talk_keys or talk_keys <= toggle_keys or toggle_keys <= talk_keys:
-                    raise ValueError("conflict")
+                talk_keys = _parse_talk_hotkey(keyboard.HotKey.parse, self.settings.ptt_hotkey, toggle_keys)
             except ValueError:
                 talk_keys = set()
                 self._talk_status(tr("app.0310"))

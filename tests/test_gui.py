@@ -1396,3 +1396,137 @@ def test_caption_appearance_backup_round_trip_and_legacy(qapp, monkeypatch, tmp_
         assert b"private-data" not in path.read_bytes()
     finally:
         window.close()
+
+
+def test_hotkey_presets_and_manual_validation(qapp, monkeypatch, tmp_path):
+    from valorant_translator import config
+    from valorant_translator.ui.texts import tr
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    persisted = []
+    restarts = []
+    save = Settings.save
+
+    def track_save(settings):
+        save(settings)
+        persisted.append((settings.hotkey, settings.ptt_hotkey))
+
+    monkeypatch.setattr(Settings, "save", track_save)
+    monkeypatch.setattr(window, "_start_hotkey", lambda: restarts.append(
+        (window.settings.hotkey, window.settings.ptt_hotkey)
+    ))
+    presets = [
+        ("<ctrl>+<shift>+t", "<ctrl>+<shift>+z"),
+        ("<alt>+t", "<alt>+z"),
+        ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z"),
+    ]
+
+    def assert_pair(pair, index):
+        assert (window.hotkey_edit.text(), window.ptt_hotkey_edit.text()) == pair
+        assert (window.settings.hotkey, window.settings.ptt_hotkey) == pair
+        saved = Settings.load()
+        assert (saved.hotkey, saved.ptt_hotkey) == pair
+        assert window.hotkey_preset.currentIndex() == index
+
+    try:
+        assert_pair(presets[0], 0)
+        window.hotkey_preset.setCurrentIndex(1)
+        assert not persisted and not restarts
+        assert (window.settings.hotkey, window.settings.ptt_hotkey) == presets[0]
+        for index in (1, 2, 0):
+            count = len(persisted)
+            window.hotkey_preset.setCurrentIndex(index)
+            window.hotkey_preset.activated.emit(index)
+            assert persisted[count:] == restarts[count:] == [presets[index]]
+            assert_pair(presets[index], index)
+
+        window.hotkey_edit.setText(" <alt>+r ")
+        window.hotkey_edit.editingFinished.emit()
+        custom = ("<alt>+r", presets[0][1])
+        assert_pair(custom, 3)
+        assert window.hotkey_preset.currentText() == tr("app.hotkey_custom")
+        assert persisted[-1] == restarts[-1] == custom
+        window.ptt_hotkey_edit.setText("<alt>+v")
+        window.ptt_hotkey_edit.editingFinished.emit()
+        custom = ("<alt>+r", "<alt>+v")
+        assert_pair(custom, 3)
+        assert persisted[-1] == restarts[-1] == custom
+
+        original_bytes = config.CONFIG_FILE.read_bytes()
+        count = len(persisted)
+        for bad_toggle, bad_talk in (
+            ("<unknown>+r", custom[1]),
+            (custom[0], "  "),
+            (custom[0], "r+<alt>"),
+            (custom[0], "<ctrl>+<alt>+r"),
+            ("<ctrl>+<alt>+v", custom[1]),
+        ):
+            window.hotkey_edit.setText(bad_toggle)
+            window.ptt_hotkey_edit.setText(bad_talk)
+            window.hotkey_edit.editingFinished.emit()
+            assert_pair(custom, 3)
+            assert config.CONFIG_FILE.read_bytes() == original_bytes
+            assert len(persisted) == len(restarts) == count
+            assert window.statusBar().currentMessage() == tr("app.hotkey_invalid")
+
+        def failed_save(_):
+            raise OSError("simulated failed write")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(Settings, "save", failed_save)
+            window.hotkey_preset.setCurrentIndex(1)
+            window.hotkey_preset.activated.emit(1)
+        assert_pair(custom, 3)
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        assert len(persisted) == len(restarts) == count
+        assert window.statusBar().currentMessage() == tr("app.hotkey_save_error")
+    finally:
+        window.close()
+
+
+def test_legacy_invalid_hotkeys_keep_fallback_and_allow_other_saves(qapp, monkeypatch, tmp_path):
+    from pynput import keyboard
+
+    from valorant_translator.ui import app as ui
+    from valorant_translator.ui.texts import tr
+
+    start_hotkey = ui.MainWindow._start_hotkey
+    legacy = (" <invalid> ", "")
+    (tmp_path / "settings.json").write_text(
+        '{"hotkey": " <invalid> ", "ptt_hotkey": ""}', encoding="utf-8",
+    )
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    listener = SimpleNamespace(start=lambda: None, stop=lambda: None)
+    statuses = []
+    toggles = []
+    hotkey = keyboard.HotKey
+
+    def track_hotkey(keys, callback):
+        toggles.append(keys)
+        return hotkey(keys, callback)
+
+    track_hotkey.parse = hotkey.parse
+    monkeypatch.setattr(keyboard, "HotKey", track_hotkey)
+    monkeypatch.setattr(keyboard, "Listener", lambda **_: listener)
+    monkeypatch.setattr(window, "_talk_status", statuses.append)
+    try:
+        start_hotkey(window)
+        assert window.hotkey_listener is listener
+        assert toggles == [set(hotkey.parse("<ctrl>+<shift>+t"))]
+        assert statuses == [tr("app.0309"), tr("app.0310")]
+        assert window.hotkey_preset.currentText() == tr("app.hotkey_custom")
+
+        def unexpected_parse(_):
+            pytest.fail("Unchanged legacy shortcuts must not be revalidated")
+
+        monkeypatch.setattr(track_hotkey, "parse", unexpected_parse)
+        window.hotkey_edit.editingFinished.emit()
+        window.ptt_hotkey_edit.editingFinished.emit()
+        window.ptt_hotkey_edit.setText("<staged-unsaved>")
+        window.font_spin.setValue(37)
+        saved = Settings.load()
+        assert saved.font_size == 37
+        assert (saved.hotkey, saved.ptt_hotkey) == (window.settings.hotkey, window.settings.ptt_hotkey) == legacy
+        assert window.hotkey_listener is listener
+    finally:
+        window.close()

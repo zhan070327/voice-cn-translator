@@ -1,4 +1,9 @@
 {
+  "app.hotkey_preset": "Hotkey preset",
+  "app.hotkey_custom": "Custom",
+  "app.hotkey_invalid": "Enter two valid, non-empty shortcuts. Neither can contain all the keys of the other.",
+  "app.hotkey_validation_unavailable": "Shortcut validation is unavailable. The previous shortcuts were restored.",
+  "app.hotkey_save_error": "Could not save the shortcuts. The previous shortcuts were restored.",
   "app.export_caption_appearance": "Export caption appearance",
   "app.import_caption_appearance": "Import caption appearance",
   "app.caption_appearance_json": "JSON files (*.json)",

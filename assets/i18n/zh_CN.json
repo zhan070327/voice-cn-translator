@@ -1,4 +1,9 @@
 {
+  "app.hotkey_preset": "快捷键预设",
+  "app.hotkey_custom": "自定义",
+  "app.hotkey_invalid": "快捷键不能为空、格式无效或组合冲突，请检查两组快捷键。",
+  "app.hotkey_validation_unavailable": "当前无法校验快捷键，已恢复原设置。",
+  "app.hotkey_save_error": "无法保存快捷键，已恢复原设置。",
   "app.export_caption_appearance": "导出字幕外观",
   "app.import_caption_appearance": "导入字幕外观",
   "app.caption_appearance_json": "JSON 文件 (*.json)",
