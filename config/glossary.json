@@ -1404,7 +1404,1465 @@
     "he is full hp": "他满血。",
     "he is half hp": "他半血。",
     "he is one hp": "他一滴血。",
-    "i am full hp": "我满血。"
+    "i am full hp": "我满血。",
+    "jett is low": "Jett 残血。",
+    "reyna is low": "Reyna 残血。",
+    "phoenix is low": "Phoenix 残血。",
+    "sage is low": "Sage 残血。",
+    "sova is low": "Sova 残血。",
+    "breach is low": "Breach 残血。",
+    "brimstone is low": "Brimstone 残血。",
+    "astra is low": "Astra 残血。",
+    "omen is low": "Omen 残血。",
+    "viper is low": "Viper 残血。",
+    "killjoy is low": "Killjoy 残血。",
+    "cypher is low": "Cypher 残血。",
+    "raze is low": "Raze 残血。",
+    "skye is low": "Skye 残血。",
+    "yoru is low": "Yoru 残血。",
+    "kayo is low": "KAY/O 残血。",
+    "chamber is low": "Chamber 残血。",
+    "neon is low": "Neon 残血。",
+    "fade is low": "Fade 残血。",
+    "harbor is low": "Harbor 残血。",
+    "gekko is low": "Gekko 残血。",
+    "deadlock is low": "Deadlock 残血。",
+    "iso is low": "Iso 残血。",
+    "clove is low": "Clove 残血。",
+    "vyse is low": "Vyse 残血。",
+    "tejo is low": "Tejo 残血。",
+    "waylay is low": "Waylay 残血。",
+    "ult for retake": "留大招回防。",
+    "ult for post plant": "留大招打下包后。",
+    "ult to retake": "开大回防。",
+    "ult to take site": "开大拿包点。",
+    "ult to clear site": "开大清点。",
+    "ult to push": "开大前压。",
+    "ult to entry": "开大突破。",
+    "ult to plant": "开大下包。",
+    "ult to defuse": "开大拆包。",
+    "ult to save the round": "开大保住这局。",
+    "ult to win the round": "开大赢下这局。",
+    "ult after my flash": "我闪完就开大。",
+    "ult after the dart": "箭射完就开大。",
+    "save ult for retake": "留大招回防用。",
+    "save ult for post plant": "留大招打下包后用。",
+    "ult when ready": "好了就开大。",
+    "hold your ult": "先别开大。",
+    "wait to ult": "等一下再开大。",
+    "ult on my mark": "听我口令开大。",
+    "ult together": "一起开大。",
+    "tap the spike": "点一下包。",
+    "he tapped the spike": "他点了一下包。",
+    "hes tapping the spike": "他在点包。",
+    "stick the plant": "坚持下包。",
+    "dont let him stick": "别让他拆完。",
+    "hes going to stick it": "他要拆到底了。",
+    "get him off spike": "把他从包上打下来。",
+    "hes off the spike": "他离开包了。",
+    "hes faking the defuse": "他在假拆。",
+    "fake defuse again": "再假拆一次。",
+    "hes half defused": "他拆了一半了。",
+    "defuse almost done": "快拆完了。",
+    "stick it now": "现在坚持拆。",
+    "just stick it": "直接拆到底。",
+    "ill stick it": "我来拆到底。",
+    "im sticking": "我在坚持拆。",
+    "cover the defuse": "掩护拆包。",
+    "cover me defusing": "掩护我拆包。",
+    "you defuse ill cover": "你拆，我掩护。",
+    "ill defuse you cover": "我拆，你掩护。",
+    "spam through the smoke at spike": "穿烟打包。",
+    "play around the spike": "绕着包打。",
+    "hide behind spike": "躲在包后面。",
+    "hes playing spike": "他在守包。",
+    "plant fast": "快下包。",
+    "we lost pistol": "我们手枪局输了。",
+    "we won pistol": "我们手枪局赢了。",
+    "lost pistol": "手枪局输了。",
+    "won pistol": "手枪局赢了。",
+    "second round force": "第二局强起。",
+    "we force second": "我们第二局强起。",
+    "they force second": "对面第二局强起。",
+    "theyre anti ecoing": "他们在打反经济。",
+    "theyre hunting us": "他们在追杀我们。",
+    "hunt them": "追杀他们。",
+    "hunt the last guy": "追杀最后一个人。",
+    "dont let them save": "别让他们保枪。",
+    "theyre saving the op": "他们在保大狙。",
+    "they saved the op": "他们保住了大狙。",
+    "they kept the vandal": "他们保住了狂徒。",
+    "theyre keeping guns": "他们在保枪。",
+    "save the vandal": "保住狂徒。",
+    "dont lose the op": "别丢了大狙。",
+    "protect the op": "保护好大狙。",
+    "they bought an op": "他们起了大狙。",
+    "they have two ops": "他们有两把大狙。",
+    "double op": "双大狙。",
+    "they bought a judge": "他们起了法官。",
+    "watch for judge": "小心法官。",
+    "they have an odin": "他们有奥丁。",
+    "wingman plant": "让小伙伴下包。",
+    "let wingman plant": "让小伙伴去下包。",
+    "wingman plants": "小伙伴在下包。",
+    "wingman defuse": "让小伙伴拆包。",
+    "let wingman defuse": "让小伙伴去拆包。",
+    "send wingman": "派小伙伴去。",
+    "sova dart site": "猎枭往包点射箭。",
+    "sova drone site": "猎枭往包点放无人机。",
+    "fade eye site": "黑梦往包点放眼。",
+    "skye dog site": "斯凯往包点放狗。",
+    "tejo salvo site": "钛狐往包点放导弹。",
+    "kayo knife site": "KAY/O 往包点扔刀。",
+    "theyre stacking a": "他们在 A 扎堆。",
+    "theyre stacking b": "他们在 B 扎堆。",
+    "theyre stacking mid": "他们在中路扎堆。",
+    "theyre playing retake": "他们在打回防。",
+    "theyre playing post plant": "他们在打下包后。",
+    "theyre playing for picks": "他们在等抓人。",
+    "theyre playing default": "他们在打默认。",
+    "theyre playing slow": "他们在慢打。",
+    "theyre playing aggressive": "他们打得很激进。",
+    "theyre playing passive": "他们打得很被动。",
+    "theyre tilted": "他们心态崩了。",
+    "were tilted": "我们心态崩了。",
+    "keep it together": "稳住别慌。",
+    "stay positive": "保持积极。",
+    "we can still win this": "我们还能赢。",
+    "its not over yet": "还没结束。",
+    "one round at a time": "一局一局打。",
+    "win the pistol": "赢下手枪局。",
+    "lose the pistol": "输掉手枪局。",
+    "dont lose pistol": "别输手枪局。",
+    "win pistol win half": "赢手枪局就赢半场。",
+    "one a main": "A 大一个。",
+    "one b main": "B 大一个。",
+    "one a site": "A 点一个。",
+    "one b site": "B 点一个。",
+    "one c site": "C 点一个。",
+    "two b main": "B 大两个。",
+    "two a site": "A 点两个。",
+    "two b site": "B 点两个。",
+    "two c site": "C 点两个。",
+    "three a main": "A 大三个。",
+    "three b main": "B 大三个。",
+    "three a site": "A 点三个。",
+    "three b site": "B 点三个。",
+    "three c site": "C 点三个。",
+    "four a main": "A 大四个。",
+    "four b main": "B 大四个。",
+    "four a site": "A 点四个。",
+    "four b site": "B 点四个。",
+    "five a main": "A 大五个。",
+    "five b main": "B 大五个。",
+    "five a site": "A 点五个。",
+    "five b site": "B 点五个。",
+    "three a long": "A 长廊三个。",
+    "three a short": "A 小三个。",
+    "three b long": "B 长廊三个。",
+    "four a long": "A 长廊四个。",
+    "four a short": "A 小四个。",
+    "four b long": "B 长廊四个。",
+    "op on a": "A 有大狙。",
+    "op on b": "B 有大狙。",
+    "op on site": "包点有大狙。",
+    "they have a judge": "对面有法官。",
+    "judge on site": "包点有法官。",
+    "odin spam": "奥丁穿射。",
+    "sheriff only": "只起了警长。",
+    "theyre all sheriffs": "对面全是警长。",
+    "classic only": "只起了经典。",
+    "they bought spectres": "对面起了幽灵。",
+    "they bought vandals": "对面起了狂徒。",
+    "they bought phantoms": "对面起了幻影。",
+    "they have a vandal": "对面有狂徒。",
+    "they have a phantom": "对面有幻影。",
+    "they have a spectre": "对面有幽灵。",
+    "watch for odin": "小心奥丁。",
+    "op heaven": "天台有大狙。",
+    "op hell": "地狱有大狙。",
+    "sova dart a main": "Sova 往 A 大射箭。",
+    "sova dart b main": "Sova 往 B 大射箭。",
+    "sova dart mid": "Sova 往中路射箭。",
+    "fade eye a main": "Fade 往 A 大放眼。",
+    "fade eye b main": "Fade 往 B 大放眼。",
+    "fade eye mid": "Fade 往中路放眼。",
+    "skye flash a main": "Skye 往 A 大给闪。",
+    "skye flash mid": "Skye 往中路给闪。",
+    "kayo knife a main": "KAY/O 往 A 大扔刀。",
+    "kayo knife mid": "KAY/O 往中路扔刀。",
+    "tejo salvo a site": "Tejo 往 A 点放导弹。",
+    "tejo salvo b site": "Tejo 往 B 点放导弹。",
+    "breach stun a main": "Breach 往 A 大放震荡。",
+    "breach stun mid": "Breach 往中路放震荡。",
+    "gekko flash mid": "Gekko 往中路给闪。",
+    "vyse flash a site": "Vyse 往 A 点给闪。",
+    "deadlock wall mid": "Deadlock 往中路起墙。",
+    "sage wall a main": "Sage 往 A 大起墙。",
+    "sage wall b main": "Sage 往 B 大起墙。",
+    "viper wall mid": "Viper 往中路起墙。",
+    "harbor wall a main": "Harbor 往 A 大起墙。",
+    "astra star mid": "Astra 往中路放星。",
+    "brim molly a site": "Brimstone 往 A 点扔燃烧弹。",
+    "raze nade mid": "Raze 往中路扔手雷。",
+    "phoenix flash a main": "Phoenix 往 A 大给闪。",
+    "yoru flash mid": "Yoru 往中路给闪。",
+    "reyna leer a main": "Reyna 往 A 大放眼。",
+    "neon wall mid": "Neon 往中路起火墙。",
+    "clove smoke mid": "Clove 往中路封烟。",
+    "killjoy turret a site": "Killjoy 往 A 点放炮塔。",
+    "go on contact": "一接敌就上。",
+    "wait for my flash": "等我的闪。",
+    "after the flash we go": "闪完我们就上。",
+    "flash then go": "先闪再上。",
+    "smoke then go": "先封烟再上。",
+    "dart then go": "先射箭再上。",
+    "on my flash": "听我闪的信号。",
+    "on three we go": "数到三我们上。",
+    "execute on my mark": "听我口令爆弹。",
+    "hit a on my mark": "听我口令打 A。",
+    "hit b on my mark": "听我口令打 B。",
+    "default then exec": "先默认再爆弹。",
+    "fake then hit b": "先佯攻再打 B。",
+    "fake then hit a": "先佯攻再打 A。",
+    "hit b after fake": "佯攻完打 B。",
+    "hit a after fake": "佯攻完打 A。",
+    "rotate after fake": "佯攻完再转点。",
+    "they rotated a": "他们转去 A 了。",
+    "they rotated b": "他们转去 B 了。",
+    "theyre faking a": "他们在佯攻 A。",
+    "theyre faking b": "他们在佯攻 B。",
+    "its a fake": "这是佯攻。",
+    "dont fall for the fake": "别中佯攻的计。",
+    "stay a": "留在 A。",
+    "stay b": "留在 B。",
+    "wait for rotate": "等转点。",
+    "hold for rotate": "架住等转点。",
+    "rotate now": "现在转点。",
+    "rotate fast": "快转点。",
+    "full rotate": "全员转点。",
+    "leave one a": "A 留一个。",
+    "leave one b": "B 留一个。",
+    "anchor site": "守包点。",
+    "ill anchor": "我来守点。",
+    "you anchor": "你来守点。",
+    "play anchor": "打守点位。",
+    "lurk and flank": "绕后包抄。",
+    "flank through spawn": "从出生点绕后。",
+    "flank from mid": "从中路绕后。",
+    "watch spawn": "注意出生点。",
+    "theyre in spawn": "他们在出生点。",
+    "spawn flank": "出生点绕后。",
+    "theyre hitting a": "他们在打 A。",
+    "theyre hitting b": "他们在打 B。",
+    "theyre hitting mid": "他们在打中路。",
+    "one tree": "树一个。",
+    "one wine": "酒窖一个。",
+    "one garden": "花园一个。",
+    "one pizza": "披萨一个。",
+    "one market": "市场一个。",
+    "one showers": "浴室一个。",
+    "one lamps": "灯台一个。",
+    "one hookah": "水烟一个。",
+    "one elbow": "拐角一个。",
+    "one cubby": "小隔间一个。",
+    "one link": "连接处一个。",
+    "one connector": "连接通道一个。",
+    "one rafters": "横梁一个。",
+    "one nest": "巢穴一个。",
+    "one pipes": "A管道一个。",
+    "one belt": "传送带一个。",
+    "one kitchen": "厨房一个。",
+    "one yellow": "黄箱一个。",
+    "one green": "绿箱一个。",
+    "one snowman": "雪人一个。",
+    "one tube": "B管道一个。",
+    "one garage": "车库一个。",
+    "one sewer": "下水道一个。",
+    "one courtyard": "庭院一个。",
+    "one lobby": "大厅一个。",
+    "one hall": "走廊一个。",
+    "one boba": "珍珠奶茶一个。",
+    "one tiles": "瓷砖一个。",
+    "one alley": "小巷一个。",
+    "one bridge": "桥上一个。",
+    "one tower": "塔一个。",
+    "one library": "图书馆一个。",
+    "one danger": "危险区一个。",
+    "one yard": "院子一个。",
+    "one pocket": "口袋一个。",
+    "one crane": "起重机一个。",
+    "one arch": "拱门一个。",
+    "one gym": "健身房一个。",
+    "one trophy": "奖杯房一个。",
+    "one fountain": "喷泉一个。",
+    "one rubble": "瓦砾一个。",
+    "one pillars": "柱子一个。",
+    "one mound": "土丘一个。",
+    "one waterfall": "瀑布一个。",
+    "one gravel": "砾石一个。",
+    "one pyramids": "金字塔一个。",
+    "one shop": "商店一个。",
+    "one tunnel": "隧道一个。",
+    "one arcade": "街机一个。",
+    "one canteen": "食堂一个。",
+    "one dish": "卫星碟一个。",
+    "one dugout": "地堡一个。",
+    "one flowers": "花坛一个。",
+    "one restaurant": "餐厅一个。",
+    "one plaza": "广场一个。",
+    "one club": "俱乐部一个。",
+    "one bench": "长椅一个。",
+    "one fence": "围栏一个。",
+    "one generator": "发电机一个。",
+    "one security": "安保室一个。",
+    "one vent": "通风口一个。",
+    "one catwalk": "天桥一个。",
+    "one gelato": "冰淇淋店一个。",
+    "one dice": "骰子箱一个。",
+    "one boathouse": "船屋一个。",
+    "one hut": "小屋一个。",
+    "one stairs": "楼梯一个。",
+    "one window": "窗户一个。",
+    "one door": "门口一个。",
+    "one corner": "角落一个。",
+    "one close": "近点一个。",
+    "one far": "远点一个。",
+    "one behind": "身后一个。",
+    "one above": "上面一个。",
+    "one below": "下面一个。",
+    "clear tree": "清树。",
+    "clear market": "清市场。",
+    "clear showers": "清浴室。",
+    "clear lamps": "清灯台。",
+    "clear hookah": "清水烟。",
+    "clear garage": "清车库。",
+    "clear sewer": "清下水道。",
+    "clear kitchen": "清厨房。",
+    "check cubby": "看一下小隔间。",
+    "check elbow": "看一下拐角。",
+    "one orb away": "还差一个球。",
+    "two orbs away": "还差两个球。",
+    "get the orb": "去吃球。",
+    "orb a": "A 有球。",
+    "orb b": "B 有球。",
+    "orb mid": "中路有球。",
+    "sage wall down": "Sage 墙没了。",
+    "viper wall down": "Viper 墙没了。",
+    "deadlock wall down": "Deadlock 墙没了。",
+    "wall down": "墙没了。",
+    "smokes are down": "烟没了。",
+    "flash ready": "闪好了。",
+    "smoke ready": "烟好了。",
+    "dart ready": "箭好了。",
+    "drone ready": "无人机好了。",
+    "wall ready": "墙好了。",
+    "contact a": "A 有接触。",
+    "contact b": "B 有接触。",
+    "contact c": "C 有接触。",
+    "contact mid": "中路有接触。",
+    "noise a": "A 有动静。",
+    "noise b": "B 有动静。",
+    "noise c": "C 有动静。",
+    "noise mid": "中路有动静。",
+    "plant for hell": "往地狱那边下包。",
+    "plant for main": "往大路那边下包。",
+    "plant for link": "往连接处那边下包。",
+    "plant tree": "下在树边。",
+    "plant now": "现在下包。",
+    "seven seconds left": "还剩七秒。",
+    "tap defuse": "点一下拆。",
+    "half defuse": "拆到一半。",
+    "play off my contact": "等我接触再打。",
+    "swing off me": "跟我一起拉。",
+    "they have no util": "对面没技能了。",
+    "no smokes left": "没烟了。",
+    "no flashes left": "没闪了。",
+    "sage has wall": "Sage 有墙。",
+    "cypher has cam": "Cypher 有摄像头。",
+    "killjoy has turret": "Killjoy 有炮塔。",
+    "op long": "长道有大狙。",
+    "op short": "短道有大狙。",
+    "judge close": "近点有法官。",
+    "judge corner": "拐角有法官。",
+    "they have a bulldog": "对面有斗牛犬。",
+    "they have a guardian": "对面有卫士。",
+    "they have an outlaw": "对面有亡命。",
+    "they have a marshal": "对面有神话。",
+    "info peek": "探点拉。",
+    "burst fire": "点射。",
+    "crouch spray": "蹲下扫射。",
+    "we are rich": "我们有钱了。",
+    "they are broke": "对面没钱了。",
+    "play the bonus": "打奖励局。",
+    "we won the bonus": "奖励局赢了。",
+    "eco win": "经济局赢了。",
+    "hush has ult": "Hush 有大。",
+    "miks has ult": "Miks 有大。",
+    "veto has ult": "Veto 有大。",
+    "hush is low": "Hush 残血。",
+    "miks is low": "Miks 残血。",
+    "veto is low": "Veto 残血。",
+    "ping it": "标一下。",
+    "ping the spike": "标一下包。",
+    "last alive": "只剩你活着了。",
+    "spike down c": "包掉在 C 了。",
+    "spike planted c": "包下在 C 了。",
+    "lurk c": "C 绕后。",
+    "anchor c": "守 C 点。",
+    "one c main": "C 大一个。",
+    "two c main": "C 大两个。",
+    "op c": "C 点有大狙。",
+    "smoke off c": "把 C 封死。",
+    "hold c main": "守 C 大。",
+    "stack site": "包点重防。",
+    "5v4": "五打四。",
+    "4v3": "四打三。",
+    "3v2": "三打二。",
+    "3v1": "三打一。",
+    "2v1": "二打一。",
+    "we have numbers": "我们人数占优。",
+    "they have numbers": "他们人数占优。",
+    "play numbers": "打人数优势。",
+    "dont throw numbers": "别把人数优势送掉。",
+    "we are down a man": "我们少一个人。",
+    "steps a": "A 有脚步。",
+    "steps b": "B 有脚步。",
+    "steps mid": "中路有脚步。",
+    "steps ct": "CT 有脚步。",
+    "running a": "A 有人跑。",
+    "running b": "B 有人跑。",
+    "running mid": "中路有人跑。",
+    "i heard a reload": "我听到换弹声了。",
+    "heard the plant": "听到下包声了。",
+    "heard the defuse": "听到拆包声了。",
+    "heard a tp": "听到传送声了。",
+    "shots a": "A 有枪声。",
+    "shots b": "B 有枪声。",
+    "shots mid": "中路有枪声。",
+    "op is holding a": "大狙在 A 架着。",
+    "op is holding mid": "大狙在中路架着。",
+    "op is holding heaven": "大狙在天台架着。",
+    "op is holding ct": "大狙在 CT 架着。",
+    "op missed": "大狙空枪了。",
+    "op is close": "大狙在近点。",
+    "op is tagged": "大狙被打中了。",
+    "op is low": "大狙残血。",
+    "push the op": "压大狙。",
+    "smoke the op": "给大狙封烟。",
+    "flash the op": "闪大狙。",
+    "dont peek the op": "别拉大狙。",
+    "op is saving": "大狙在保枪。",
+    "turret down": "炮塔没了。",
+    "cam down": "摄像头没了。",
+    "trip down": "绊线断了。",
+    "drone down": "无人机没了。",
+    "dog down": "狗没了。",
+    "bot down": "机器人没了。",
+    "jett has dash": "Jett 有冲刺。",
+    "jett no dash": "Jett 没冲刺了。",
+    "chamber has tp": "Chamber 有传送。",
+    "chamber tp down": "Chamber 传送没了。",
+    "sage no wall": "Sage 没墙了。",
+    "viper out of fuel": "Viper 没燃料了。",
+    "killjoy no turret": "Killjoy 没炮塔了。",
+    "cypher no cam": "Cypher 没摄像头了。",
+    "sova no dart": "Sova 没箭了。",
+    "sova no drone": "Sova 没无人机了。",
+    "skye no dog": "Skye 没狗了。",
+    "fade no dog": "Fade 没狗了。",
+    "omen no tp": "Omen 没传送了。",
+    "yoru no tp": "Yoru 没传送了。",
+    "brim no smokes": "Brimstone 没烟了。",
+    "omen no smokes": "Omen 没烟了。",
+    "clove no smokes": "Clove 没烟了。",
+    "harbor no wall": "Harbor 没墙了。",
+    "neon no slide": "Neon 没滑铲了。",
+    "raze no satchel": "Raze 没炸药包了。",
+    "kayo no knife": "KAY/O 没飞刀了。",
+    "deadlock no wall": "Deadlock 没墙了。",
+    "vyse no wall": "Vyse 没墙了。",
+    "iso no shield": "Iso 没护盾了。",
+    "tejo no salvo": "Tejo 没导弹了。",
+    "waylay no dash": "Waylay 没冲刺了。",
+    "phoenix no flash": "Phoenix 没闪了。",
+    "breach no flash": "Breach 没闪了。",
+    "skye no flash": "Skye 没闪了。",
+    "kayo no flash": "KAY/O 没闪了。",
+    "yoru no flash": "Yoru 没闪了。",
+    "reyna no leer": "Reyna 没眼了。",
+    "jett knives down": "Jett 刀没了。",
+    "reyna ult down": "Reyna 大招结束了。",
+    "neon ult down": "Neon 大招结束了。",
+    "chamber ult down": "Chamber 大狙没了。",
+    "viper pit down": "Viper 毒坑没了。",
+    "yoru ult down": "Yoru 大招结束了。",
+    "astra ult down": "Astra 大招结束了。",
+    "orb is free": "球是白给的。",
+    "deny the orb": "别让他们吃球。",
+    "theyre farming orbs": "他们在刷球。",
+    "farm orbs": "刷球。",
+    "close to ult": "快有大了。",
+    "ult next round": "下把有大。",
+    "he is close to ult": "他快有大了。",
+    "they are close to ult": "他们快有大了。",
+    "hes playing time": "他在拖时间。",
+    "theyre stalling": "他们在拖时间。",
+    "stall him": "拖住他。",
+    "waste their time": "耗他们时间。",
+    "he has to plant": "他必须下包。",
+    "he has to defuse": "他必须拆包。",
+    "hes gonna plant": "他要下包了。",
+    "hes planting": "他在下包。",
+    "dont peek him": "别拉他。",
+    "hes saving": "他在保枪。",
+    "make him come to you": "让他来找你。",
+    "he has a judge": "他有法官。",
+    "he has an odin": "他有奥丁。",
+    "he has a marshal": "他有神话。",
+    "he has a sheriff": "他有警长。",
+    "i hit him 90": "我打了他 90。",
+    "tagged 90": "打中 90。",
+    "he hit me 70": "他打了我 70。",
+    "i did 90": "我打了 90。",
+    "i tagged him": "我打中他了。",
+    "i lit him": "我把他打残了。",
+    "trade him": "补枪打死他。",
+    "swing together": "一起拉。",
+    "double swing": "双拉。",
+    "swing on three": "数三一起拉。",
+    "trade off me": "跟我补枪。",
+    "play trade": "打补枪。",
+    "swing off my flash": "等我闪了再拉。",
+    "play crossfire": "打交叉火力。",
+    "check heaven": "看一下天台。",
+    "check hell": "看一下地狱。",
+    "check ct": "看一下 CT。",
+    "check spawn": "看一下出生点。",
+    "check site": "看一下包点。",
+    "check close": "看一下近点。",
+    "clear ct": "清 CT。",
+    "clear spawn": "清出生点。",
+    "clear site": "清包点。",
+    "clear hell": "清地狱。",
+    "clear back site": "清包点后。",
+    "smoke is fading": "烟要散了。",
+    "smokes are up": "烟封好了。",
+    "wall is breaking": "墙要破了。",
+    "smoke going up": "烟在封。",
+    "resmoke": "补个烟。",
+    "resmoke mid": "中路补个烟。",
+    "resmoke a": "A 补个烟。",
+    "resmoke b": "B 补个烟。",
+    "im 200 short": "我差 200。",
+    "im 100 short": "我差 100。",
+    "im short": "我钱不够。",
+    "we can full buy next": "下把我们能全起。",
+    "they cant buy": "他们买不起。",
+    "break their eco": "打崩他们经济。",
+    "their eco is broken": "他们经济崩了。",
+    "play anti eco": "打反经济。",
+    "anti force": "打反强起。",
+    "full eco": "纯经济局。",
+    "eco with sheriffs": "经济局起警长。",
+    "keep your guns": "保住枪。",
+    "play for save": "打保枪局。",
+    "win the half": "赢下半场。",
+    "its match point": "赛点了。",
+    "map point": "地图赛点。",
+    "win by two": "净胜两局。",
+    "half is over": "半场结束了。",
+    "we are attacking": "我们是进攻方。",
+    "we are defending": "我们是防守方。",
+    "strong side": "强势边。",
+    "weak side": "弱势边。",
+    "who has spike": "谁有包？",
+    "drop the spike": "把包丢下。",
+    "give me the spike": "把包给我。",
+    "take the spike": "拿包。",
+    "pick up the spike": "捡包。",
+    "spike is with me": "包在我这儿。",
+    "carry the spike": "带包。",
+    "kill the spike carrier": "杀持包的。",
+    "spike carrier down": "持包的死了。",
+    "spike is open": "包在开阔处。",
+    "plant for spawn": "往出生点方向下包。",
+    "plant deep": "下深点包。",
+    "dont plant": "别下包。",
+    "wait to plant": "等一下再下包。",
+    "plant after clear": "清完点再下包。",
+    "smoke the spike": "给包封烟。",
+    "molly the spike": "往包上丢燃烧弹。",
+    "shock the spike": "电箭打包。",
+    "ult the spike": "大招打包。",
+    "defuse together": "一起拆。",
+    "cover the defuser": "掩护拆包的人。",
+    "he has to tap": "他得点一下包。",
+    "dont tap": "别点包。",
+    "half is done": "一半拆好了。",
+    "stick half": "坚持拆到一半。",
+    "hes ninja defusing": "他在偷拆。",
+    "from behind": "从后面。",
+    "from above": "从上面。",
+    "from heaven": "从天台。",
+    "from hell": "从地狱。",
+    "from ct": "从 CT。",
+    "from spawn": "从出生点。",
+    "hes above me": "他在我上面。",
+    "hes below me": "他在我下面。",
+    "in front of me": "在我前面。",
+    "in front of you": "在你前面。",
+    "hes right here": "他就在这儿。",
+    "hes next to me": "他在我旁边。",
+    "hes flanking": "他在绕后。",
+    "hes hiding on site": "他藏在包点里。",
+    "hes camping": "他在蹲点。",
+    "hes behind the box": "他在箱子后面。",
+    "whats the plan": "什么计划？",
+    "whats the call": "怎么打？",
+    "make the call": "你来指挥。",
+    "who is igl": "谁指挥？",
+    "follow the call": "听指挥。",
+    "good call": "指挥得好。",
+    "trust the call": "相信指挥。",
+    "call your damage": "报伤害。",
+    "call your util": "报技能。",
+    "call your ult": "报大招。",
+    "call the numbers": "报人数。",
+    "let reyna entry": "让芮娜突破。",
+    "let neon entry": "让霓虹突破。",
+    "let raze entry": "让雷兹突破。",
+    "let phoenix entry": "让不死鸟突破。",
+    "let yoru entry": "让夜露突破。",
+    "let iso entry": "让壹决突破。",
+    "let waylay entry": "让幻棱突破。",
+    "fight for site": "抢包点。",
+    "hide on site": "藏在包点里。",
+    "drop the wall": "放墙。",
+    "shoot the switch": "打开关。",
+    "dont drop the wall": "别放墙。",
+    "drop a wall": "放 A 的墙。",
+    "drop mid wall": "放中路的墙。",
+    "drop b wall": "放 B 的墙。",
+    "a wall dropped": "A 的墙落了。",
+    "mid wall dropped": "中路墙落了。",
+    "b wall dropped": "B 的墙落了。",
+    "hush pulled me": "Hush 把我拉过去了。",
+    "im suspended": "我被悬空了。",
+    "hes suspended": "他被悬空了。",
+    "hush ulted": "Hush 开大了。",
+    "hush grabbed the spike": "Hush 隔空把包捡了。",
+    "hush grabbed my gun": "Hush 把我的枪捡走了。",
+    "hush can grab spike": "Hush 能隔空捡包。",
+    "pull them out": "把他们拉出来。",
+    "hush no pull": "Hush 没拉了。",
+    "hush pull reset": "Hush 的拉刷新了。",
+    "redirect the flash": "把闪拐个弯。",
+    "hush is hovering": "Hush 在空中悬着。",
+    "detonate it": "引爆它。",
+    "let hush entry": "让 Hush 突破。",
+    "miks heal mode": "Miks 切治疗模式。",
+    "miks concuss mode": "Miks 切震荡模式。",
+    "pulse heal": "M-pulse 治疗。",
+    "pulse concuss": "M-pulse 震荡。",
+    "harmonize me": "给我 Harmonize。",
+    "stim me": "给我战斗刺激。",
+    "bassquake incoming": "Bassquake 来了。",
+    "miks no pulse": "Miks 没 M-pulse 了。",
+    "miks ulted": "Miks 开大了。",
+    "interceptor is up": "Interceptor 开了。",
+    "dont throw util in": "别往里丢道具。",
+    "veto ate my util": "我的道具被 Veto 吃了。",
+    "chokehold on me": "我被 Chokehold 定住了。",
+    "veto ulted": "Veto 开大了。",
+    "veto is immune": "Veto 现在免疫减益。",
+    "veto tp back": "Veto 传送回去了。",
+    "break the chokehold": "打掉 Chokehold。",
+    "veto trap is here": "Veto 的陷阱在这儿。",
+    "one a crane": "A 起重机一个。",
+    "one a yard": "A 院子一个。",
+    "one a pocket": "A 口袋一个。",
+    "one b tower": "B 塔一个。",
+    "one b arch": "B 拱门一个。",
+    "one b elbow": "B 弯道一个。",
+    "one mid stairs": "中路楼梯一个。",
+    "one mid window": "中路窗户一个。",
+    "one mid top": "中路顶部一个。",
+    "one mid bottom": "中路底部一个。",
+    "op b tower": "大狙在 B 塔。",
+    "smoke b tower": "封 B 塔的烟。",
+    "smoke a crane": "封 A 起重机的烟。",
+    "flash a yard": "闪 A 院子。",
+    "clear a pocket": "清 A 口袋。",
+    "clear b tower": "清 B 塔。",
+    "cross to a link": "穿到 A 连接。",
+    "two mid bottom": "中路底部两个。",
+    "one a garden": "A 花园一个。",
+    "one a art": "A 艺术一个。",
+    "one a cave": "A 洞穴一个。",
+    "one a hall": "A 大厅一个。",
+    "one b gym": "B 健身房一个。",
+    "one b trophy": "B 奖杯一个。",
+    "one b drop": "B 落点一个。",
+    "one mid fountain": "中路喷泉一个。",
+    "one mid bend": "中路弯道一个。",
+    "one mid tiles": "中路瓷砖一个。",
+    "dont stand under the wall": "别站在墙下面。",
+    "wall crushed him": "他被墙砸死了。",
+    "drop the wall on them": "放墙砸他们。",
+    "switch is low": "开关快打掉了。",
+    "wall is still up": "墙还没落。",
+    "go through garden": "从花园过。",
+    "crush the defuser": "放墙砸拆包的。",
+    "play for info": "打信息。",
+    "give no info": "别给信息。",
+    "dont show yourself": "别露身位。",
+    "they know were here": "他们知道我们在这儿。",
+    "they dont know im here": "他们不知道我在这儿。",
+    "good timing": "好时机。",
+    "bad timing": "时机不好。",
+    "catch a timing": "抓个时机。",
+    "walk contact": "静步接触。",
+    "contact play": "接触打法。",
+    "show a": "在 A 露一下。",
+    "make them rotate": "逼他们转点。",
+    "sell the fake": "把假打演真。",
+    "fake is working": "假打起作用了。",
+    "they bought the fake": "他们上当转点了。",
+    "punish the rotate": "打转点的人。",
+    "smoke then flash": "先烟后闪。",
+    "flash then dash": "先闪后冲。",
+    "combo with me": "跟我打配合。",
+    "layer the util": "道具叠着交。",
+    "save one flash for retake": "留个闪回防。",
+    "use util to clear": "用道具清点。",
+    "molly him out": "用燃烧弹逼他出来。",
+    "flush him out": "把他逼出来。",
+    "force him off angle": "逼他离开枪位。",
+    "play off my molly": "等我燃烧弹打。",
+    "lineup ready": "点位准备好了。",
+    "i have a lineup": "我有点位。",
+    "post plant lineup": "下包后点位。",
+    "throw it on tap": "听到点包再丢。",
+    "molly on tap": "点包时丢燃烧弹。",
+    "reclaim dizzy": "回收 Dizzy。",
+    "reclaim wingman": "回收 Wingman。",
+    "pick up the globule": "捡回收球。",
+    "wingman is dead": "Wingman 死了。",
+    "clove smoke after death": "Clove 死后封烟。",
+    "clove ulted back": "Clove 大招复活回来了。",
+    "iso ulted me": "Iso 把我拉进大招了。",
+    "win the iso duel": "打赢 Iso 单挑。",
+    "break iso shield": "打掉 Iso 护盾。",
+    "shoot the seekers": "打掉 Seekers。",
+    "shoot the eye": "打掉那个眼。",
+    "break the sage wall": "打破 Sage 的墙。",
+    "shoot the turret": "打炮塔。",
+    "shoot the cam": "打摄像头。",
+    "shoot the alarmbot": "打 Alarmbot。",
+    "destroy the trap": "拆掉陷阱。",
+    "we get loss bonus": "我们有连败奖励。",
+    "max loss bonus": "连败奖励拉满了。",
+    "keep 2900": "留 2900。",
+    "buy util only": "只买道具。",
+    "full util": "道具买满。",
+    "theyre on a bonus": "他们是奖励局。",
+    "they get loss bonus": "他们有连败奖励。",
+    "hold tight": "卡紧一点。",
+    "hold wide": "架宽一点。",
+    "peek wide": "宽拉看。",
+    "hold a tight angle": "卡窄角。",
+    "clear tight corners": "清窄角。",
+    "check off angles": "看非常规点位。",
+    "jiggle for info": "晃身探信息。",
+    "burst only": "只点射。",
+    "dont spray": "别扫射。",
+    "spray him down": "扫死他。",
+    "cover my reload": "掩护我换弹。",
+    "swap to pistol": "切手枪。",
+    "run with knife": "切刀跑。",
+    "heard the dash": "听到冲刺声了。",
+    "heard the ult": "听到大招了。",
+    "heard a rope": "听到绳索声了。",
+    "heard the door": "听到门声了。",
+    "quiet steps": "脚步很轻。",
+    "loud steps": "脚步很响。",
+    "steps above": "上面有脚步。",
+    "steps below": "下面有脚步。",
+    "steps behind": "后面有脚步。",
+    "play exit frags": "打撤退人头。",
+    "theyre playing exit frags": "他们在打撤退人头。",
+    "hide for save": "藏起来保枪。",
+    "save in spawn": "在出生点保枪。",
+    "clear comms": "报点清楚点。",
+    "too much comms": "说太多了。",
+    "only callouts": "只报点。",
+    "no comms": "没人说话。",
+    "use text chat": "打字报点。",
+    "ping instead": "用标记。",
+    "i have no mic": "我没麦。",
+    "mic is open": "你麦开着。",
+    "echo in mic": "麦有回声。",
+    "barrier is up": "屏障还没落。",
+    "barriers drop": "屏障落了。",
+    "setup time": "布置时间。",
+    "spike timer": "包的时间。",
+    "ten seconds to plant": "还剩十秒下包。",
+    "no time to plant": "没时间下包了。",
+    "plant or lose": "不下包就输了。",
+    "defuse or lose": "不拆就输了。",
+    "spike will kill you": "包会炸死你。",
+    "he fell": "他掉下去了。",
+    "he fell off": "他掉下悬崖了。",
+    "dont fall": "别掉下去。",
+    "careful the edge": "小心悬崖边。",
+    "knocked him off": "把他击退下去了。",
+    "push him off": "把他推下去。",
+    "he is on the ledge": "他在悬崖边上。",
+    "one b under": "B 下层一个。",
+    "two b under": "B 下层两个。",
+    "two a bridge": "A 桥两个。",
+    "op a tower": "大狙在 A 塔。",
+    "one a vent": "A 通风口一个。",
+    "break the vent door": "打掉通风口的门。",
+    "vent door is broken": "通风口的门破了。",
+    "take the rope": "上绳索。",
+    "he took the rope": "他上绳索了。",
+    "one on rope": "绳索上一个。",
+    "he jumped across": "他跳过去了。",
+    "careful mid jump": "小心中路跳点。",
+    "he took fall damage": "他摔掉血了。",
+    "they took tp": "他们走传送门了。",
+    "fake tp": "假传送。",
+    "tp to a": "传送去 A。",
+    "tp to b": "传送去 B。",
+    "one at tp exit": "传送门出口一个。",
+    "watch tp exit": "看传送门出口。",
+    "smoke tp exit": "封传送门出口的烟。",
+    "tp is coming": "有人要传送过来了。",
+    "door is open": "门开了。",
+    "open the door": "开门。",
+    "through the door": "从门过。",
+    "one c bend": "C 弯道一个。",
+    "one a root": "A 树根一个。",
+    "clear a root": "清 A 树根。",
+    "smoke c bend": "封 C 弯道的烟。",
+    "one c long": "C 长一个。",
+    "one c window": "C 窗户一个。",
+    "op c long": "大狙在 C 长。",
+    "smoke c long": "封 C 长的烟。",
+    "one b window": "B 窗户一个。",
+    "op c window": "大狙在 C 窗户。",
+    "smoke boba": "封珍珠奶茶的烟。",
+    "clear boba": "清珍珠奶茶。",
+    "op mid tiles": "大狙在中路瓷砖。",
+    "op boba": "大狙在珍珠奶茶。",
+    "smoke a alley": "封 A 小巷的烟。",
+    "waylay returned": "Waylay 回来了。",
+    "waylay dashed in": "Waylay 冲进来了。",
+    "waylay dashed out": "Waylay 冲出去了。",
+    "im hindered": "我被减速了。",
+    "he is hindered": "他被减速了。",
+    "saturate on me": "Saturate 打我身上了。",
+    "waylay ulted": "Waylay 开大了。",
+    "dont chase waylay": "别追 Waylay。",
+    "waylay will return here": "Waylay 会回到这里。",
+    "hold waylay return": "架 Waylay 回来的点。",
+    "salvo is coming": "导弹来了。",
+    "dodge the salvo": "躲导弹。",
+    "salvo on spike": "导弹打包上了。",
+    "tejo drone tagged me": "Tejo 无人机标记我了。",
+    "im suppressed": "我被压制了。",
+    "tejo ult is coming": "Tejo 大招来了。",
+    "move out of armageddon": "躲开 Armageddon。",
+    "armageddon on site": "Armageddon 打包点了。",
+    "vyse ulted": "Vyse 开大了。",
+    "im in steel garden": "我在 Steel Garden 里。",
+    "my gun is jammed": "我的枪被锁了。",
+    "primary is jammed": "主武器被锁了。",
+    "razorvine on me": "Razorvine 缠我身上了。",
+    "gravnet on me": "GravNet 网住我了。",
+    "im netted": "我被网住了。",
+    "break the net": "打掉网。",
+    "sensor tripped": "传感器触发了。",
+    "im cocooned": "我被茧包住了。",
+    "shoot the cocoon": "打茧。",
+    "deadlock ulted": "Deadlock 开大了。",
+    "iso orb is out": "Iso 的球出来了。",
+    "shoot the orb": "打球。",
+    "iso wall is coming": "Iso 的墙来了。",
+    "im vulnerable": "我易伤了。",
+    "iso ult is coming": "Iso 大招来了。",
+    "hide from iso ult": "躲 Iso 大招。",
+    "astra suck": "Astra 在吸人。",
+    "star is ready": "星星好了。",
+    "astra is in astral form": "Astra 在星界形态。",
+    "astra body is here": "Astra 本体在这儿。",
+    "shoot astra body": "打 Astra 本体。",
+    "divide is up": "Cosmic Divide 起来了。",
+    "cant hear through divide": "隔着墙听不到对面。",
+    "trip triggered": "绊线触发了。",
+    "cam spotted me": "摄像头看到我了。",
+    "trip revealed him": "绊线把他暴露了。",
+    "cypher ulted": "Cypher 开大了。",
+    "setup is on b": "布置在 B。",
+    "my setup is ready": "我的布置好了。",
+    "turret is shooting me": "炮塔在打我。",
+    "alarmbot tagged me": "Alarmbot 标记我了。",
+    "swarm on spike": "蜂群在包上。",
+    "lockdown is coming": "Lockdown 来了。",
+    "shoot lockdown": "打掉 Lockdown 装置。",
+    "kj ulted": "Killjoy 开大了。",
+    "dart scanned me": "侦查箭扫到我了。",
+    "im scanned": "我被扫到了。",
+    "shoot the dart": "打掉侦查箭。",
+    "double shock": "双电箭。",
+    "sova ulted": "Sova 开大了。",
+    "dodge hunters fury": "躲 Hunter's Fury。",
+    "drone tagged me": "无人机标记我了。",
+    "drone is watching me": "无人机在盯着我。",
+    "eye is up": "眼在上面。",
+    "im marked": "我被标记了。",
+    "prowler is coming": "Prowler 来了。",
+    "im seized": "我被 Seize 抓住了。",
+    "fade ulted": "Fade 开大了。",
+    "im deafened": "我被致聋了。",
+    "im on trail": "我被追踪了。",
+    "skye flash is coming": "Skye 的闪来了。",
+    "dog is coming": "狗来了。",
+    "dog stunned me": "狗把我震住了。",
+    "seekers are coming": "Seekers 来了。",
+    "regrowth is ready": "治疗好了。",
+    "aftershock is coming": "Aftershock 来了。",
+    "im stunned": "我被震晕了。",
+    "breach ulted": "Breach 开大了。",
+    "knife scanned me": "飞刀扫到我了。",
+    "knife is coming": "飞刀来了。",
+    "frag is coming": "碎片手雷来了。",
+    "kayo ulted": "KAY/O 开大了。",
+    "kayo is down": "KAY/O 倒了。",
+    "stabilize kayo": "稳住 KAY/O。",
+    "rez kayo": "拉 KAY/O。",
+    "yoru tp is here": "Yoru 的传送点在这儿。",
+    "shoot the tp": "打掉传送点。",
+    "clone is coming": "假身来了。",
+    "dont shoot the clone": "别打假身。",
+    "yoru ulted": "Yoru 开大了。",
+    "yoru is invisible": "Yoru 隐身了。",
+    "neon is sprinting": "Neon 在冲刺。",
+    "neon slid in": "Neon 滑进来了。",
+    "neon ulted": "Neon 开大了。",
+    "jett dashed in": "Jett 冲进来了。",
+    "jett dashed out": "Jett 冲出去了。",
+    "jett ulted": "Jett 开大了。",
+    "nade is coming": "手雷来了。",
+    "raze satcheled in": "Raze 炸进来了。",
+    "bot is coming": "机器人来了。",
+    "raze ulted": "Raze 开大了。",
+    "rocket is coming": "火箭来了。",
+    "dodge the rocket": "躲火箭。",
+    "phoenix ulted": "Phoenix 开大了。",
+    "phoenix will return": "Phoenix 会回到原地。",
+    "reyna healed": "Reyna 回血了。",
+    "reyna dismissed": "Reyna 消失了。",
+    "reyna ulted": "Reyna 开大了。",
+    "chamber pistol is out": "Chamber 掏手枪了。",
+    "trap slowed me": "陷阱减速我了。",
+    "chamber tp is here": "Chamber 的传送点在这儿。",
+    "chamber ulted": "Chamber 开大了。",
+    "im decayed in pit": "我在毒圈里衰减了。",
+    "pit is up": "毒圈起来了。",
+    "orb is up": "毒球开了。",
+    "fuel is low": "燃料快没了。",
+    "brim ulted": "Brimstone 开大了。",
+    "orbital is coming": "轨道打击来了。",
+    "move out of orbital": "躲开轨道打击。",
+    "omen ulted": "Omen 开大了。",
+    "omen is ulting to a": "Omen 传送去 A 了。",
+    "cancel omen ult": "打断 Omen 大招。",
+    "im nearsighted": "我被致盲了。",
+    "cove is up": "Cove 护盾起来了。",
+    "harbor ult is coming": "Harbor 大招来了。",
+    "dodge reckoning": "躲 Reckoning。",
+    "dizzy is ready": "Dizzy 好了。",
+    "mosh is ready": "Mosh 好了。",
+    "thrash is coming": "Thrash 来了。",
+    "shoot thrash": "打 Thrash。",
+    "clove decayed me": "Clove 把我衰减了。",
+    "wall hp is low": "墙血量低了。",
+    "wall segment broke": "墙段破了。",
+    "boost over wall": "踩墙上去。",
+    "boost me up": "帮我垫一下。",
+    "he boosted over": "他踩墙过去了。",
+    "slow orb is coming": "慢速球来了。",
+    "he got rezzed": "他被拉起来了。",
+    "body is here": "尸体在这儿。",
+    "rez first then plant": "先拉人再下包。",
+    "cover the rez": "掩护拉人。",
+    "orb is contested": "球有人抢。",
+    "contest the orb": "抢球。",
+    "he took the orb": "他把球吃了。",
+    "play for ult orb": "打大招球。",
+    "get ult this round": "这把刷出大招。",
+    "ult advantage": "大招优势。",
+    "ult disadvantage": "大招劣势。",
+    "they have ult advantage": "他们大招占优。",
+    "we have ult advantage": "我们大招占优。",
+    "save ults for next half": "留大招到下半场。",
+    "im tradable": "我能被补枪。",
+    "trade distance": "补枪距离。",
+    "too far to trade": "太远了补不了枪。",
+    "close enough to trade": "够近能补枪。",
+    "swing with me": "跟我一起拉。",
+    "swing off contact": "接触就拉。",
+    "trade the op": "补掉大狙。",
+    "trade the entry": "补掉突破手。",
+    "head level": "准星放爆头线。",
+    "aim higher": "准星抬高一点。",
+    "aim lower": "准星放低一点。",
+    "hold headshot angle": "架爆头线。",
+    "crouch peek": "蹲拉。",
+    "stand peek": "站拉。",
+    "stop then shoot": "停稳再打。",
+    "shoot then move": "打完就动。",
+    "burst then move": "点射完就动。",
+    "spam the thin wall": "穿薄墙扫。",
+    "shoot through the wall": "穿墙打。",
+    "op repositioned": "大狙换位置了。",
+    "he repositioned": "他换位置了。",
+    "position is blown": "位置暴露了。",
+    "my position is known": "我位置被知道了。",
+    "they know my position": "他们知道我位置了。",
+    "change position": "换个位置。",
+    "hold a different angle": "换个角度架。",
+    "he is preaiming": "他在预瞄。",
+    "bait his shot": "骗他开枪。",
+    "bait the op shot": "骗大狙开枪。",
+    "shots on left": "左边有枪声。",
+    "shots on right": "右边有枪声。",
+    "heard util": "听到技能声了。",
+    "heard flash pop": "听到闪爆了。",
+    "heard rope": "听到绳索声了。",
+    "dead quiet": "一点动静没有。",
+    "no activity": "对面没动静。",
+    "they might be holding": "他们可能在架。",
+    "they might be camping": "他们可能在蹲。",
+    "watch for campers": "小心蹲人。",
+    "search site": "搜包点。",
+    "plant for post plant": "下个能守的包。",
+    "spike is planted open": "包下在明处。",
+    "spike is planted hidden": "包下在暗处。",
+    "crossfire on spike": "守包交叉枪线。",
+    "double up on spike": "双人守包。",
+    "listen for defuse": "听拆包声。",
+    "tap to bait": "点包骗人。",
+    "fake tap": "假点包。",
+    "he is really sticking": "他在真拆。",
+    "no time to defuse": "没时间拆包了。",
+    "enough time to defuse": "时间够拆。",
+    "they have to plant now": "他们必须下包了。",
+    "they have to defuse now": "他们必须拆包了。",
+    "they wont make it": "他们来不及了。",
+    "we wont make it": "我们来不及了。",
+    "can we make it": "赶得上吗？",
+    "hurry over": "快赶过去。",
+    "cant rotate in time": "来不及回防了。",
+    "take shortcut": "抄近路。",
+    "go around": "绕路过去。",
+    "pinch them": "包抄他们。",
+    "pinch from both sides": "两面包夹。",
+    "cut them off": "截住他们。",
+    "cut off their retreat": "断他们后路。",
+    "block their rotate": "堵他们回防路线。",
+    "buy regen shield": "买再生护盾。",
+    "regen shield is up": "再生护盾好了。",
+    "he has regen shield": "他有再生护盾。",
+    "my shield regenerated": "我护盾回上来了。",
+    "sell it back": "卖回去。",
+    "sell the spectre": "把 Spectre 卖了。",
+    "team buy": "全队买枪。",
+    "buy for the team": "给队友买枪。",
+    "he has a bandit": "他有 Bandit。",
+    "they have bandits": "他们有 Bandit。",
+    "warden is close": "Warden 在近点。",
+    "he has a warden": "他有 Warden。",
+    "they cant buy rifles": "他们起不起长枪了。",
+    "they can only buy pistols": "他们只能起手枪。",
+    "they cant afford op": "他们起不起大狙。",
+    "we can afford it": "我们起得起。",
+    "rich players drop": "有钱的发一下。",
+    "drop for each other": "互相发枪。",
+    "dont buy expensive": "这把别买太贵。",
+    "save a bit this round": "这把省一点。",
+    "their eco recovered": "对面经济好了。",
+    "on a win streak": "连胜中。",
+    "on a lose streak": "连败中。",
+    "momentum is ours": "气势在我们这边。",
+    "trap setup": "陷阱布置。",
+    "setup on a": "布置在 A。",
+    "retake with util": "带道具回防。",
+    "save util for retake": "留道具回防。",
+    "retake with ult": "带大招回防。",
+    "five man retake": "五人回防。",
+    "retake from link": "从连接回防。",
+    "smoke ct for retake": "回防封 CT 烟。",
+    "flash ct": "闪 CT。",
+    "call a timeout": "叫暂停。",
+    "someone disconnected": "有人掉线了。",
+    "i disconnected": "我掉线了。",
+    "bad connection": "网络不好。",
+    "cant hear teammates": "听不清队友说话。",
+    "speak quieter": "小声点。",
+    "stop spamming chat": "别刷屏。",
+    "check chat": "看聊天。",
+    "type callouts": "打字报点。",
+    "ping enemy": "标敌人。",
+    "ping op": "标大狙。",
+    "stop pinging": "别标了。",
+    "wrong ping": "标错了。",
+    "copy that": "收到。",
+    "got it": "明白了。",
+    "on it": "我来处理。",
+    "roger": "收到，明白。",
+    "say less": "少说点。",
+    "less comms": "少说话。",
+    "one at a time": "一个一个说。",
+    "let me hear": "让我听脚步。",
+    "quiet clutch": "残局安静。",
+    "no backseat": "别指挥残局。",
+    "info only": "只报信息。",
+    "good info": "信息报得好。",
+    "wrong info": "信息错了。",
+    "correct that call": "纠正一下报点。",
+    "ill igl": "我来指挥。",
+    "follow my call": "听我的指挥。",
+    "stick to plan": "按计划打。",
+    "change strat": "换个打法。",
+    "too predictable": "打法太单一了。",
+    "they read us": "他们看穿我们了。",
+    "we read them": "我们读懂他们了。",
+    "called it right": "猜对了。",
+    "called it wrong": "猜错了。",
+    "bad info": "信息不准。",
+    "update info": "更新信息。",
+    "stale info": "信息过期了。",
+    "no info": "没信息。",
+    "any info": "有信息吗？",
+    "give info": "给点信息。",
+    "call positions": "报位置。",
+    "stop arguing": "别吵了。",
+    "stop flaming": "别喷了。",
+    "hype them up": "给队友打打气。",
+    "so close": "就差一点。",
+    "next round": "下一把。",
+    "still have a chance": "还有机会。",
+    "dont give up": "别放弃。",
+    "we can comeback": "能翻盘。",
+    "match point round": "赛点局。",
+    "sides swapped": "换边了。",
+    "good first half": "上半场打得好。",
+    "defense half": "防守半场。",
+    "attack half": "进攻半场。",
+    "good defense": "防守打得好。",
+    "good attack": "进攻打得好。",
+    "we held the round": "这把守住了。",
+    "we took the round": "这把攻下来了。",
+    "win the match": "拿下比赛。",
+    "we won": "我们赢了。",
+    "we lost": "我们输了。",
+    "key round": "关键局。",
+    "must win this": "这把必须拿下。",
+    "lose and its over": "输了就没了。",
+    "win and rank up": "赢了就晋级。",
+    "one win from rank up": "差一把晋级。",
+    "rank up game": "晋级赛。",
+    "burst execute": "快速爆弹。",
+    "contact execute": "接触爆弹。",
+    "delayed execute": "延迟爆弹。",
+    "exec at thirty": "三十秒爆弹。",
+    "call off the exec": "取消爆弹。",
+    "full commit": "全力压上。",
+    "util fake": "用道具假爆弹。",
+    "change the tempo": "换个节奏。",
+    "same look different hit": "同样的开局换个点打。",
+    "condition them first": "先铺垫他们几把。",
+    "hit the second layer": "打第二层战术。",
+    "one three one default": "一三一默认站位。",
+    "aggressive default": "激进默认站位。",
+    "slow default": "慢速默认站位。",
+    "break their default": "破他们的默认站位。",
+    "apply map pressure": "给地图压力。",
+    "hit the weak site": "打弱侧点。",
+    "punish the over rotate": "惩罚他们转过头。",
+    "track their ults": "记他们大招。",
+    "play anti eco long": "反经济拉开距离打。",
+    "dont feed eco frags": "别给经济局送人头。",
+    "keep bonus guns": "奖励局别换枪。",
+    "pistol stack": "手枪局叠人。",
+    "sheriff force": "强起正义。",
+    "stinger force": "强起蜂刺。",
+    "force close range": "强起打近距离。",
+    "plant for money": "下包拿钱。",
+    "snowball their eco": "经济滚雪球压他们。",
+    "deny the half": "别让他们拆一半。",
+    "bank the half": "先拆一半存着。",
+    "save molly for the tap": "火留着点包再丢。",
+    "stagger the mollies": "错开丢火。",
+    "off site post plant": "包点外守包。",
+    "split retake": "分路回防。",
+    "stall for the retake": "拖住等回防。",
+    "isolate the fights": "逐个击破别一打多。",
+    "make it one v ones": "拆成一打一。",
+    "dont hunt in clutch": "残局别去找人。",
+    "protect the numbers": "保住人数优势。",
+    "run the set play": "打预设套路。",
+    "anti strat them": "针对他们打法。",
+    "adapt mid round": "局中临场调整。",
+    "second caller take over": "二号指挥接手。",
+    "pre round call": "开局先布置。",
+    "timeout to reset": "叫暂停重新布置。",
+    "lurk on exec timing": "摸后等爆弹时机动。",
+    "lurk cut rotations": "摸后断转点。",
+    "apply lurk pressure": "摸后给压力。",
+    "second man in": "第二个人跟进。",
+    "trade spacing": "补枪距离跟紧。",
+    "first contact trade": "第一接触就补枪。",
+    "bait their util": "骗他们道具。",
+    "we have util advantage": "我们道具占优。",
+    "they have no retake util": "他们没回防道具了。",
+    "save util for the exec": "道具留着爆弹。",
+    "win condition is the plant": "这把赢法是下包。",
+    "smoke a pocket": "给 A 口袋封烟。",
+    "smoke a yard": "给 A 院子封烟。",
+    "smoke a link": "给 A 连接封烟。",
+    "smoke b arch": "给 B 拱门封烟。",
+    "smoke mid stairs": "给中路楼梯封烟。",
+    "smoke mid top": "给中路顶部封烟。",
+    "smoke mid window": "给中路窗户封烟。",
+    "flash a pocket": "给 A 口袋闪。",
+    "flash b arch": "给 B 拱门闪。",
+    "flash mid stairs": "给中路楼梯闪。",
+    "clear a yard": "清 A 院子。",
+    "clear a elbow": "清 A 拐角。",
+    "clear a link": "清 A 连接。",
+    "clear b arch": "清 B 拱门。",
+    "clear b elbow": "清 B 拐角。",
+    "clear mid stairs": "清中路楼梯。",
+    "two a pocket": "A 口袋两个。",
+    "two b tower": "B 塔两个。",
+    "two mid stairs": "中路楼梯两个。",
+    "one a elbow": "A 拐角一个。",
+    "one a link": "A 连接一个。",
+    "one b link": "B 连接一个。",
+    "op b arch": "B 拱门有大狙。",
+    "op mid window": "中路窗户有大狙。",
+    "take mid stairs": "拿下中路楼梯。",
+    "split through a link": "从 A 连接分推。",
+    "plant away from a link": "下包避开 A 连接。",
+    "watch a link": "看 A 连接。",
+    "watch b arch": "看 B 拱门。",
+    "retake from a link": "从 A 连接回防。",
+    "shoot the interceptor": "打掉拦截装置。",
+    "interceptor down": "拦截装置没了。",
+    "veto no interceptor": "Veto 没拦截装置了。",
+    "interceptor ate my flash": "拦截装置把我闪吃了。",
+    "dont throw util into interceptor": "别往拦截装置里丢道具。",
+    "bait the interceptor": "骗拦截装置。",
+    "wait out interceptor": "等拦截装置结束。",
+    "interceptor is active": "拦截装置开着。",
+    "veto crosscut is here": "Veto 的传送点在这儿。",
+    "hold veto crosscut": "架 veto 的传送点。",
+    "veto will tp here": "Veto 会传到这儿。",
+    "veto vortex down": "Veto 的传送点没了。",
+    "veto no crosscut": "Veto 没传送点了。",
+    "chokehold triggered": "锁喉触发了。",
+    "chokehold destroyed": "锁喉陷阱被打掉了。",
+    "shoot the chokehold trap": "打掉锁喉陷阱。",
+    "veto chokehold a main": "Veto 在 A 大放锁喉了。",
+    "veto chokehold mid": "Veto 在中路放锁喉了。",
+    "veto is regenerating": "Veto 在回血。",
+    "veto cant be flashed": "Veto 闪不瞎。",
+    "veto immune to stun": "Veto 不吃震荡。",
+    "veto immune to slow": "Veto 不吃减速。",
+    "dont flash veto": "别闪 veto。",
+    "dont stun veto": "别震 veto。",
+    "just shoot veto": "直接打 veto。",
+    "veto interceptor on site": "Veto 拦截装置在包点。",
+    "waylay double dash": "Waylay 双段冲刺。",
+    "waylay dashed up": "Waylay 冲上去了。",
+    "waylay no refract": "Waylay 没回标了。",
+    "waylay used both dashes": "Waylay 两段冲刺都用了。",
+    "waylay saturate a main": "Waylay 往 A 大丢减速了。",
+    "waylay is invulnerable": "Waylay 现在无敌。",
+    "tejo drone down": "Tejo 无人机没了。",
+    "tejo no drone": "Tejo 没无人机了。",
+    "tejo drone suppressed me": "Tejo 无人机把我压制了。",
+    "tejo drone revealed me": "Tejo 无人机把我扫出来了。",
+    "tejo concussed me": "Tejo 把我震晕了。",
+    "tejo salvo mid": "Tejo 往中路放导弹了。",
+    "vyse shear triggered": "Vyse 剪切触发了。",
+    "vyse wall cut me off": "Vyse 墙把我隔断了。",
+    "cant break vyse wall": "Vyse 墙打不破。",
+    "vyse razorvine a main": "Vyse 往 A 大丢荆棘了。",
+    "vyse flash b site": "Vyse 往 B 点给闪。",
+    "vyse flash mid": "Vyse 往中路给闪。",
+    "vyse no flash": "Vyse 没闪了。",
+    "vyse arc rose is here": "Vyse 的闪在这儿。",
+    "bandit one tap": "Bandit 一枪头。",
+    "eco with bandits": "经济局起 bandit。",
+    "they forced bandits": "对面强起 bandit 了。",
+    "save for bandit": "存钱买 bandit。",
+    "one a secret": "A 秘密通道一个。",
+    "smoke a secret": "封 a 秘密通道烟。",
+    "one mid shops": "中路商店一个。",
+    "one mid doors": "中路门一个。",
+    "one b ramp": "B 斜坡一个。",
+    "one b screen": "B 屏幕一个。",
+    "one defender records": "防守方档案室一个。",
+    "one a drop": "A 落点一个。",
+    "smoke a drop": "封 a 落点烟。",
+    "one a gate": "A 大门一个。",
+    "watch a rope": "看 a 绳索。",
+    "one a sand": "A 沙地一个。",
+    "push through a hall": "从 a 大厅压过去。",
+    "one a screen": "A 屏幕一个。",
+    "smoke a screen": "封 a 屏幕烟。",
+    "one mid blue": "中路蓝色一个。",
+    "one mid boiler": "中路锅炉一个。",
+    "clear mid boiler": "清中路锅炉。",
+    "one mid pallet": "中路托盘一个。",
+    "one b back": "B 后点一个。",
+    "smoke b back": "封 b 后点烟。",
+    "one b orange": "B 橙色一个。",
+    "one b snow pile": "B 雪堆一个。",
+    "one a jail": "A 监狱一个。",
+    "one 410": "410 箱一个。",
+    "plant for a nest": "下个对 a 巢穴的包。",
+    "smoke b kitchen": "封 b 厨房烟。",
+    "op b yellow": "大狙在黄箱。",
+    "smoke b boat house": "封 b 船屋烟。",
+    "one workshop": "车间一个。",
+    "one bricks": "砖堆一个。",
+    "one triple box": "三箱一个。",
+    "plant for a wine": "下个对 a 酒窖的包。",
+    "one a back": "A 后点一个。",
+    "one a ramps": "A 斜坡一个。",
+    "clear a screens": "清 a 屏幕。",
+    "one mid mail": "中路邮箱一个。",
+    "smoke mid mail": "封中路邮箱烟。",
+    "one a cafe": "A 咖啡馆一个。",
+    "push through mid vent": "从中路通风口压过去。",
+    "one mid cannon": "中路大炮一个。",
+    "one mid pillar": "中路柱子一个。",
+    "one mid wood doors": "中路木门一个。",
+    "smoke mid wood doors": "封中路木门烟。",
+    "one snake": "蛇道一个。",
+    "one metal doors": "金属门一个。",
+    "one mid chute": "中路滑道一个。",
+    "one b planks": "B 木板一个。",
+    "one b platform": "B 平台一个。",
+    "plant for a pyramids": "下个对 a 金字塔的包。",
+    "one mid box": "中路箱子一个。",
+    "smoke a elbow": "封 a 拐角烟。",
+    "retake through b boba": "从 b 珍珠奶茶回防。",
+    "close the market door": "关市场门。",
+    "break the market door": "打破市场门。",
+    "one a top": "A 顶部一个。",
+    "one silent drop": "静音落点一个。",
+    "one b upper": "B 上层一个。",
+    "spin the rotating door": "转旋转门。",
+    "break the a link wall": "打破 a 连接的墙。",
+    "smoke c waterfall": "封 c 瀑布烟。",
+    "one gong": "锣那儿一个。",
+    "flash mid doors": "闪中路门。",
+    "one a graffiti": "A 涂鸦墙一个。",
+    "one grass": "草地一个。",
+    "one c logs": "C 原木一个。",
+    "one c platform": "C 平台一个。",
+    "push through garage window": "从车库窗户压过去。",
+    "hes one hp": "他丝血。",
+    "watch my back": "帮我看屁股。",
+    "stop feeding": "别送了。",
+    "play it safe": "稳点打。",
+    "ill bait": "我去卖。",
+    "theyre out of smokes": "对面没烟了。",
+    "op is holding": "大狙在架。",
+    "dont dry peek the op": "别干拉大狙。",
+    "hold the choke": "看好窄口。",
+    "one on high ground": "高地一个。",
+    "hes on high ground": "他在高地。",
+    "take high ground": "抢高地。",
+    "damage drops off": "远了伤害衰减。",
+    "im spectating": "我在观战。",
+    "watch the replay": "看回放。",
+    "review the vod": "复盘一下。",
+    "go aim training": "去练枪。",
+    "slow reaction": "反应慢了。",
+    "nice flick": "好甩枪。",
+    "jump shot": "跳起来打。",
+    "ill hold rear": "我殿后。",
+    "watch our flank": "看好侧翼。",
+    "its an even fight": "均势局。",
+    "play from behind": "逆风打。",
+    "play attrition": "打消耗战。",
+    "its a stalemate": "僵住了。",
+    "its back and forth": "来回拉锯。",
+    "he took the shortcut": "他走捷径了。",
+    "one in the dead end": "死胡同里一个。",
+    "clear the dead end": "清死胡同。",
+    "hes on low ground": "他在低地。",
+    "fight from low ground": "低地打。",
+    "open ground is dangerous": "开阔地很危险。",
+    "dont cross open ground": "别过开阔地。",
+    "cross open ground fast": "快速过开阔地。",
+    "fight in their util gap": "趁他们技能真空期打。",
+    "our util is down": "我们技能没了。",
+    "charge is ready": "充能好了。",
+    "deploy it now": "现在部署。",
+    "hold the deploy": "先别部署。",
+    "we are down numbers": "我们人数劣势。",
+    "get carried": "躺赢。",
+    "carry me": "带飞我。",
+    "stop slacking": "别摸鱼。",
+    "hes slacking": "他在摸鱼。",
+    "diversion worked": "声东击西成功了。",
+    "create a diversion": "声东击西。",
+    "pick them off one by one": "逐个击破他们。",
+    "spread out more": "站位再散开一点。",
+    "dont bunch up": "别挤在一起。",
+    "bunch up": "挤在一起。",
+    "muzzle flash seen": "看到枪口火光了。",
+    "long range fight": "远距离对枪。",
+    "close range fight": "近距离对枪。",
+    "mid range fight": "中距离对枪。",
+    "first shot accuracy matters": "首发精度很重要。",
+    "spread is too wide": "散布太大了。",
+    "control the spread": "控制散布。",
+    "short bursts": "短点射。",
+    "transfer the spray": "扫射转移。",
+    "aim at the neck": "瞄脖子。",
+    "aim at chest level": "瞄胸口高度。",
+    "preaim the corner": "预瞄拐角。",
+    "check the off angle": "看非常规角度。",
+    "hold an off angle": "架非常规角度。",
+    "he holds off angles": "他总架非常规角度。",
+    "wide swing the corner": "大拉拐角。",
+    "tight peek the corner": "小拉拐角。",
+    "shoulder peek first": "先晃身探。",
+    "jump peek for info": "跳拉看信息。",
+    "stand spray": "站扫。",
+    "reload behind cover": "躲掩体后换弹。",
+    "reload after the fight": "打完再换弹。",
+    "dont reload now": "现在别换弹。",
+    "one bullet left": "剩一发子弹。",
+    "last bullet": "最后一发。",
+    "pistol is out": "手枪掏出来了。",
+    "knife is out": "刀掏出来了。",
+    "walk with knife": "切刀静步。",
+    "jump with knife": "切刀跳。",
+    "knife run to site": "切刀跑去包点。",
+    "hes knife running": "他切刀跑了。",
+    "catch the knife runner": "抓切刀跑的。"
   },
   "contextual_rewrites": [
     {
@@ -2445,6 +3903,174 @@
     ],
     "掩体": [
       "cover"
+    ],
+    "C 大厅": [
+      "c lobby"
+    ],
+    "中路大厅": [
+      "mid lobby"
+    ],
+    "冰淇淋店": [
+      "gelato"
+    ],
+    "骰子箱": [
+      "dice",
+      "tetris"
+    ],
+    "410箱": [
+      "410",
+      "four ten"
+    ],
+    "监狱": [
+      "jail",
+      "a jail"
+    ],
+    "中路广场": [
+      "mid plaza",
+      "mid place"
+    ],
+    "A 开关": [
+      "a switch",
+      "switch"
+    ],
+    "A 草地": [
+      "a grass",
+      "grass"
+    ],
+    "C 树": [
+      "c tree"
+    ],
+    "闸门": [
+      "gate"
+    ],
+    "后点": [
+      "back"
+    ],
+    "A 发电机": [
+      "a gen",
+      "gen"
+    ],
+    "A 盒子": [
+      "boxes"
+    ],
+    "B 开关": [
+      "b switch"
+    ],
+    "中路开关": [
+      "mid switch"
+    ],
+    "A 旋转门": [
+      "a rotating door"
+    ],
+    "C 旋转门": [
+      "c rotating door"
+    ],
+    "A 酒桶": [
+      "a wine barrels",
+      "wine barrels"
+    ],
+    "B 下层": [
+      "b under",
+      "under"
+    ],
+    "中路窄道": [
+      "mid narrow passage",
+      "mid choke"
+    ],
+    "A 悬崖边": [
+      "a edge",
+      "a ledge"
+    ],
+    "B 悬崖边": [
+      "b edge",
+      "b ledge"
+    ],
+    "传送门出口": [
+      "tp exit",
+      "teleporter exit"
+    ],
+    "中路跳点": [
+      "mid jump",
+      "jump spot"
+    ],
+    "中路下层": [
+      "lower mid"
+    ],
+    "沙地": [
+      "a sand"
+    ],
+    "卫星碟": [
+      "satellite"
+    ],
+    "迷宫": [
+      "a maze"
+    ],
+    "车间": [
+      "workshop"
+    ],
+    "砖堆": [
+      "bricks"
+    ],
+    "咖啡馆": [
+      "a cafe",
+      "cafe"
+    ],
+    "b 点柱子": [
+      "b pillar"
+    ],
+    "蛇道": [
+      "snake"
+    ],
+    "金属门": [
+      "metal doors"
+    ],
+    "滑道": [
+      "mid chute",
+      "chute"
+    ],
+    "箱堆": [
+      "mid stack"
+    ],
+    "桥下大厅": [
+      "underhalls"
+    ],
+    "木板": [
+      "b planks",
+      "planks"
+    ],
+    "b 平台": [
+      "b platform"
+    ],
+    "中路箱子": [
+      "mid box"
+    ],
+    "静音落点": [
+      "silent drop"
+    ],
+    "吱吱门": [
+      "squeaky"
+    ],
+    "a 柱子": [
+      "a pillar"
+    ],
+    "涂鸦墙": [
+      "a graffiti",
+      "graffiti"
+    ],
+    "锣": [
+      "gong"
+    ],
+    "车库窗户": [
+      "garage window"
+    ],
+    "c 平台": [
+      "c platform"
+    ],
+    "b 下层": [
+      "b lower"
+    ],
+    "a 斜坡": [
+      "a ramp"
     ]
   },
   "weapon_names": [
@@ -3202,7 +4828,245 @@
     "Positioning": "站位",
     "Rotation": "转点",
     "Split": "分推",
-    "Lurker": "自由人"
+    "Lurker": "自由人",
+    "Open Up The Sky": "打开天空！",
+    "Prepare For Hellfire": "准备迎接烈焰！",
+    "Don't Get In My Way": "别挡我的道！",
+    "Welcome To My World": "欢迎来到我的世界！",
+    "Watch Them Run": "看他们逃窜！",
+    "Scatter": "四散逃命吧！",
+    "Initiated": "已启动！",
+    "You Should Run": "你们该跑了！",
+    "Where Is Everyone Hiding": "大家都藏哪儿了？",
+    "I Know Exactly Where You Are": "我确切知道你在哪！",
+    "I Am The Hunter": "我是猎手！",
+    "Nowhere To Run": "无处可逃！",
+    "Here Comes The Party": "派对开始了！",
+    "Fire In The Hole": "当心爆炸！",
+    "Your Duty Is Not Over": "你的使命尚未结束！",
+    "You Will Not Kill My Allies": "你休想杀我的队友！",
+    "They Will Cower": "他们会畏缩的！",
+    "The Hunt Begins": "狩猎开始了！",
+    "Come On, Let's Go": "来吧，走！",
+    "Jokes Over, You're Dead": "玩笑结束了，你死定了！",
+    "They Are So Dead": "他们死定了！",
+    "You Want To Play? Let's Play": "想玩吗？那就来玩！",
+    "Here We Go": "我们走！",
+    "Oy, I Am Pissed": "嘿，我火大了！",
+    "Face Your Fear": "直面你的恐惧！",
+    "Nightmare Take Them": "梦魇，带走他们！",
+    "Seek Them Out": "把他们找出来！",
+    "I've Got Your Trail": "我找到你的踪迹了！",
+    "It's All You, Lil' Homie": "全靠你了，小伙伴！",
+    "No One Walks Away": "谁也别想走！",
+    "You Are Powerless": "你们无能为力！",
+    "Timeout": "暂停",
+    "Pause": "暂停",
+    "Forfeit": "认输",
+    "Victory": "胜利",
+    "Defeat": "失败",
+    "Draw": "平局",
+    "Buy Phase": "购买阶段",
+    "Round Start": "回合开始",
+    "Round End": "回合结束",
+    "Attackers Win": "进攻方获胜",
+    "Defenders Win": "防守方获胜",
+    "Ping": "延迟",
+    "FPS": "帧率",
+    "Packet Loss": "丢包",
+    "Sensitivity": "灵敏度",
+    "VOD": "录像",
+    "Replay": "回放",
+    "Smurf": "炸鱼",
+    "Boosting": "代练",
+    "Quad Kill": "四杀",
+    "Kill Feed": "击杀播报",
+    "Scoreboard": "记分板",
+    "Eco Frag": "经济局击杀",
+    "Anti Eco": "反经济局",
+    "Clutch Round": "残局回合",
+    "First Half": "上半场",
+    "High Ping": "高延迟",
+    "Low FPS": "低帧率",
+    "Competitive": "竞技模式",
+    "Snowball Fight": "雪球大战",
+    "Opening Pick": "首杀",
+    "Crossfire": "交叉火力",
+    "Bottom Frag": "垫底",
+    "Top Frag": "最高击杀",
+    "Choke": "窄口",
+    "Mid Control": "中路控制",
+    "Map Control": "地图控制",
+    "Site Take": "拿点",
+    "Fake": "佯攻",
+    "Pinch": "包夹",
+    "Close Angle": "近点",
+    "High Ground": "高台",
+    "Cooldown": "冷却",
+    "Cubby": "小隔间",
+    "Elbow": "拐角",
+    "Link": "连接处",
+    "Lobby": "大厅",
+    "Market": "市场",
+    "Tree": "树",
+    "Hookah": "水烟",
+    "Garage": "车库",
+    "Wine": "酒窖",
+    "Showers": "浴室",
+    "Lamps": "灯台",
+    "Duelist": "决斗者",
+    "Initiator": "先锋",
+    "Controller": "控场者",
+    "Sentinel": "哨卫",
+    "Credits": "信用点",
+    "Night Market": "夜市",
+    "Rotator": "轮转位",
+    "Collateral": "一枪双杀",
+    "Noscope": "盲狙",
+    "Spray Control": "压枪",
+    "Man Advantage": "人数优势",
+    "Anti Force": "反强起",
+    "Full Eco": "纯经济局",
+    "Fuel": "燃料",
+    "Scan": "扫描",
+    "Pinged": "被标记了",
+    "Penetration": "穿透",
+    "Headshot Percentage": "爆头率",
+    "Multi Kill": "多杀",
+    "Map Point": "地图赛点",
+    "Strong Side": "强势边",
+    "Weak Side": "弱势边",
+    "Fake Execute": "假爆弹",
+    "Split Push": "分推",
+    "Second Entry": "二号突破位",
+    "Technical Pause": "技术暂停",
+    "Tactical Timeout": "战术暂停",
+    "VOD Review": "复盘",
+    "Placement": "定级赛",
+    "Win Streak": "连胜",
+    "Lose Streak": "连败",
+    "MVP": "全场最佳",
+    "Debuff Immunity": "减益免疫",
+    "Combat Stim": "战斗刺激",
+    "Loss Bonus": "连败奖励",
+    "Exit Frags": "撤退人头",
+    "Contact Play": "接触打法",
+    "Globule": "回收球",
+    "Barrier": "屏障",
+    "Switch": "开关",
+    "Droppable Wall": "可落墙",
+    "Tight Angle": "窄角",
+    "Wide Angle": "宽角",
+    "Reclaim": "回收",
+    "Suspended": "悬空",
+    "Pull": "拉扯",
+    "Levitate": "悬浮",
+    "Heal Mode": "治疗模式",
+    "Concuss Mode": "震荡模式",
+    "Regen Shield": "再生护盾",
+    "Flex": "补位",
+    "Oper": "大狙手",
+    "Deadzone": "死区",
+    "Thin Wall": "薄墙",
+    "Breakable Door": "可破坏的门",
+    "Rope": "绳索",
+    "Teleporter": "传送门",
+    "Revolving Door": "旋转门",
+    "Fall Damage": "摔落伤害",
+    "Rank Up": "晋级",
+    "Derank": "掉段",
+    "MMR": "隐藏分",
+    "Minimap": "小地图",
+    "Health Bar": "血条",
+    "Ammo": "子弹",
+    "Magazine": "弹夹",
+    "Buy Menu": "购买菜单",
+    "Loadout": "装备",
+    "Skin": "皮肤",
+    "Gun Buddy": "枪械挂饰",
+    "Player Card": "玩家卡面",
+    "Battle Pass": "通行证",
+    "Store": "商店",
+    "Daily Mission": "每日任务",
+    "Weekly Mission": "每周任务",
+    "Off Your Feet": "都站不稳了",
+    "Who's Next": "下一个是谁",
+    "Get Out Of My Way": "别挡我的路",
+    "Let's Turn The Tide": "扭转战局",
+    "My Territory, My Rules": "我的地盘我做主",
+    "It's Me And You": "就你和我",
+    "set play": "预设套路",
+    "playbook": "战术本",
+    "anti-strat": "针对战术",
+    "conditioning": "铺垫套路",
+    "second layer": "二层战术",
+    "tempo change": "变速",
+    "mid-round call": "局中指挥",
+    "over-rotate": "转点过头",
+    "weak site": "弱侧点",
+    "half defuse": "半拆",
+    "ult economy": "大招经济",
+    "ult combo": "大招连招",
+    "util advantage": "道具优势",
+    "eco break": "经济压制局",
+    "half buy": "半起",
+    "light buy": "轻起",
+    "map pressure": "地图压力",
+    "trade spacing": "补枪距离",
+    "win condition": "赢法",
+    "plant money": "下包钱",
+    "numbers conversion": "人数优势转化",
+    "retake utility": "回防道具",
+    "Phage": "拦截装置",
+    "Vortex": "传送漩涡",
+    "Lower Mid": "中路下层",
+    "Top Mid": "中路上层",
+    "A Yard": "A 院子",
+    "A Pocket": "A 口袋",
+    "B Arch": "B 拱门",
+    "B Tower": "B 塔",
+    "Mid Stairs": "中路楼梯",
+    "Mid Window": "中路窗户",
+    "A Elbow": "A 拐角",
+    "B Elbow": "B 拐角",
+    "Spectate": "观战",
+    "Aim Training": "练枪",
+    "Reaction Time": "反应时间",
+    "Fire Rate": "射速",
+    "Damage Falloff": "伤害衰减",
+    "First-Shot Accuracy": "首发精度",
+    "Spread": "散布",
+    "Choke Point": "窄口",
+    "Open Ground": "开阔地",
+    "Dead End": "死胡同",
+    "Shortcut": "捷径",
+    "Diversion": "声东击西",
+    "Numbers Advantage": "人数优势",
+    "Numbers Disadvantage": "人数劣势",
+    "Even Fight": "均势",
+    "Stalemate": "僵持",
+    "Attrition": "消耗战",
+    "Util Gap": "技能真空期",
+    "Muzzle Flash": "枪口火光",
+    "Spray Transfer": "转移扫射",
+    "Kill Reward": "击杀奖励",
+    "Plant Bonus": "下包奖励",
+    "Defuse Bonus": "拆包奖励",
+    "Budget": "预算",
+    "Charge": "充能",
+    "Deploy": "部署",
+    "Detonate": "引爆",
+    "Duration": "持续时间",
+    "Area Damage": "范围伤害",
+    "Matchmaking": "匹配",
+    "Queue": "排队",
+    "Invulnerable": "无敌",
+    "Low Ground": "低地",
+    "Carried": "被带飞",
+    "Slacking": "摸鱼",
+    "Feeding": "送人头",
+    "Solo": "单走",
+    "Rear Guard": "殿后"
   },
   "version": 1,
   "rules": [
@@ -5457,6 +7321,3262 @@
         "one bullet",
         "one round"
       ]
+    },
+    {
+      "source": "探点",
+      "target": "scout",
+      "variants": [
+        "peek for info",
+        "check the site"
+      ],
+      "literal_targets": [
+        "probe the site"
+      ]
+    },
+    {
+      "source": "跟枪",
+      "target": "tracking",
+      "variants": [
+        "track",
+        "follow their movement"
+      ],
+      "literal_targets": [
+        "follow the gun"
+      ]
+    },
+    {
+      "source": "偷点",
+      "target": "sneak onto site",
+      "variants": [
+        "steal the site"
+      ],
+      "literal_targets": [
+        "steal the site"
+      ]
+    },
+    {
+      "source": "摸点",
+      "target": "sneak to the site",
+      "variants": [
+        "sneak in quietly"
+      ],
+      "literal_targets": [
+        "feel one's way to the site"
+      ]
+    },
+    {
+      "source": "静摸",
+      "target": "silent push",
+      "variants": [
+        "quiet sneak"
+      ],
+      "literal_targets": [
+        "quietly feel one's way"
+      ]
+    },
+    {
+      "source": "跳侦",
+      "target": "jump spot",
+      "variants": [
+        "jump peek"
+      ],
+      "literal_targets": [
+        "jump recon"
+      ]
+    },
+    {
+      "source": "大拉",
+      "target": "wide peek",
+      "variants": [
+        "wide swing"
+      ],
+      "literal_targets": [
+        "big peek"
+      ]
+    },
+    {
+      "source": "小拉",
+      "target": "small peek",
+      "variants": [
+        "shoulder peek"
+      ],
+      "literal_targets": [
+        "small pull"
+      ]
+    },
+    {
+      "source": "跳拉",
+      "target": "jump peek",
+      "variants": [
+        "jump out"
+      ],
+      "literal_targets": [
+        "jump pull"
+      ]
+    },
+    {
+      "source": "常规点位",
+      "target": "common angle",
+      "variants": [
+        "standard spot"
+      ],
+      "literal_targets": [
+        "regular position"
+      ]
+    },
+    {
+      "source": "非常规点位",
+      "target": "off-angle",
+      "variants": [
+        "uncommon spot"
+      ],
+      "literal_targets": [
+        "unconventional position"
+      ]
+    },
+    {
+      "source": "前点",
+      "target": "front site",
+      "variants": [
+        "front of site"
+      ],
+      "literal_targets": [
+        "front point"
+      ]
+    },
+    {
+      "source": "后点",
+      "target": "back site",
+      "variants": [
+        "back of site"
+      ],
+      "literal_targets": [
+        "back point"
+      ]
+    },
+    {
+      "source": "包点内",
+      "target": "inside site",
+      "variants": [
+        "on site"
+      ],
+      "literal_targets": [
+        "inside the spike site"
+      ]
+    },
+    {
+      "source": "包点外",
+      "target": "outside site",
+      "variants": [
+        "off site"
+      ],
+      "literal_targets": [
+        "outside the spike site"
+      ]
+    },
+    {
+      "source": "看家",
+      "target": "stay home",
+      "variants": [
+        "guard the site"
+      ],
+      "literal_targets": [
+        "watch the house"
+      ]
+    },
+    {
+      "source": "留守",
+      "target": "stay behind",
+      "variants": [
+        "hold the site"
+      ],
+      "literal_targets": [
+        "stay and guard"
+      ]
+    },
+    {
+      "source": "垫后",
+      "target": "cover the rear",
+      "variants": [
+        "watch our back"
+      ],
+      "literal_targets": [
+        "pad the rear"
+      ]
+    },
+    {
+      "source": "开团",
+      "target": "engage",
+      "variants": [
+        "start the fight"
+      ],
+      "literal_targets": [
+        "start the team fight"
+      ]
+    },
+    {
+      "source": "接团",
+      "target": "take the fight",
+      "variants": [
+        "accept the fight"
+      ],
+      "literal_targets": [
+        "receive the team fight"
+      ]
+    },
+    {
+      "source": "拖时间",
+      "target": "stall",
+      "variants": [
+        "play for time"
+      ],
+      "literal_targets": [
+        "drag out time"
+      ]
+    },
+    {
+      "source": "对位",
+      "target": "matchup",
+      "variants": [
+        "opposite number"
+      ],
+      "literal_targets": [
+        "opposite position"
+      ]
+    },
+    {
+      "source": "换位",
+      "target": "swap spots",
+      "variants": [
+        "rotate positions"
+      ],
+      "literal_targets": [
+        "change positions"
+      ]
+    },
+    {
+      "source": "补位",
+      "target": "fill in",
+      "variants": [
+        "cover the gap"
+      ],
+      "literal_targets": [
+        "fill the position"
+      ]
+    },
+    {
+      "source": "静步",
+      "target": "shift-walk",
+      "variants": [
+        "walk silently",
+        "sneak"
+      ],
+      "literal_targets": [
+        "quietly walk"
+      ]
+    },
+    {
+      "source": "买枪",
+      "target": "buy a gun",
+      "variants": [
+        "buy"
+      ],
+      "literal_targets": [
+        "buy a gun"
+      ]
+    },
+    {
+      "source": "半甲",
+      "target": "half shield",
+      "variants": [
+        "half armor"
+      ],
+      "literal_targets": [
+        "half armor"
+      ]
+    },
+    {
+      "source": "全甲",
+      "target": "full shield",
+      "variants": [
+        "full armor"
+      ],
+      "literal_targets": [
+        "full armor"
+      ]
+    },
+    {
+      "source": "小技能",
+      "target": "ability",
+      "variants": [
+        "basic ability"
+      ],
+      "literal_targets": [
+        "small skill"
+      ]
+    },
+    {
+      "source": "闪光",
+      "target": "flash",
+      "variants": [
+        "flashbang"
+      ],
+      "literal_targets": [
+        "flash"
+      ]
+    },
+    {
+      "source": "烟雾",
+      "target": "smoke",
+      "variants": [
+        "smoke cloud"
+      ],
+      "literal_targets": [
+        "smoke"
+      ]
+    },
+    {
+      "source": "毒雾",
+      "target": "poison cloud",
+      "variants": [
+        "toxic cloud"
+      ],
+      "literal_targets": [
+        "poison fog"
+      ]
+    },
+    {
+      "source": "火墙",
+      "target": "fire wall",
+      "variants": [
+        "flame wall"
+      ],
+      "literal_targets": [
+        "fire wall"
+      ]
+    },
+    {
+      "source": "冰墙",
+      "target": "ice wall",
+      "variants": [
+        "frost wall"
+      ],
+      "literal_targets": [
+        "ice wall"
+      ]
+    },
+    {
+      "source": "石墙",
+      "target": "stone wall",
+      "variants": [
+        "rock wall"
+      ],
+      "literal_targets": [
+        "stone wall"
+      ]
+    },
+    {
+      "source": "传送",
+      "target": "teleport",
+      "variants": [
+        "tp"
+      ],
+      "literal_targets": [
+        "teleport"
+      ]
+    },
+    {
+      "source": "闪现",
+      "target": "blink",
+      "variants": [
+        "dash",
+        "teleport"
+      ],
+      "literal_targets": [
+        "flash"
+      ]
+    },
+    {
+      "source": "冲刺",
+      "target": "dash",
+      "variants": [
+        "sprint"
+      ],
+      "literal_targets": [
+        "sprint"
+      ]
+    },
+    {
+      "source": "滑铲",
+      "target": "slide",
+      "variants": [
+        "sliding"
+      ],
+      "literal_targets": [
+        "slide tackle"
+      ]
+    },
+    {
+      "source": "飞行",
+      "target": "fly",
+      "variants": [
+        "flight"
+      ],
+      "literal_targets": [
+        "fly"
+      ]
+    },
+    {
+      "source": "隐身",
+      "target": "invisible",
+      "variants": [
+        "invisibility",
+        "stealth"
+      ],
+      "literal_targets": [
+        "hide oneself"
+      ]
+    },
+    {
+      "source": "分身",
+      "target": "clone",
+      "variants": [
+        "decoy"
+      ],
+      "literal_targets": [
+        "split body"
+      ]
+    },
+    {
+      "source": "护盾",
+      "target": "shield",
+      "variants": [
+        "barrier"
+      ],
+      "literal_targets": [
+        "shield"
+      ]
+    },
+    {
+      "source": "护甲",
+      "target": "armor",
+      "variants": [
+        "shield"
+      ],
+      "literal_targets": [
+        "armor"
+      ]
+    },
+    {
+      "source": "血量",
+      "target": "HP",
+      "variants": [
+        "health"
+      ],
+      "literal_targets": [
+        "blood volume"
+      ]
+    },
+    {
+      "source": "满血",
+      "target": "full HP",
+      "variants": [
+        "full health"
+      ],
+      "literal_targets": [
+        "full blood"
+      ]
+    },
+    {
+      "source": "毒",
+      "target": "poison",
+      "variants": [
+        "toxin",
+        "venom"
+      ],
+      "literal_targets": [
+        "poison"
+      ]
+    },
+    {
+      "source": "首杀",
+      "target": "opening kill",
+      "variants": [
+        "拿首杀",
+        "开局首杀"
+      ],
+      "literal_targets": [
+        "first kill",
+        "head kill"
+      ]
+    },
+    {
+      "source": "双杀",
+      "target": "double kill",
+      "variants": [
+        "拿双杀"
+      ],
+      "literal_targets": [
+        "two kills",
+        "double murder"
+      ]
+    },
+    {
+      "source": "三杀",
+      "target": "triple kill",
+      "variants": [
+        "拿三杀"
+      ],
+      "literal_targets": [
+        "three kills"
+      ]
+    },
+    {
+      "source": "四杀",
+      "target": "quad kill",
+      "variants": [
+        "拿四杀"
+      ],
+      "literal_targets": [
+        "four kills"
+      ]
+    },
+    {
+      "source": "五杀",
+      "target": "ace",
+      "variants": [
+        "拿五杀"
+      ],
+      "literal_targets": [
+        "five kills",
+        "pentakill"
+      ]
+    },
+    {
+      "source": "团灭",
+      "target": "team wipe",
+      "variants": [
+        "团灭了",
+        "把他们团灭"
+      ],
+      "literal_targets": [
+        "group destroy",
+        "team annihilation"
+      ]
+    },
+    {
+      "source": "无伤",
+      "target": "flawless",
+      "variants": [
+        "无伤赢",
+        "无伤局"
+      ],
+      "literal_targets": [
+        "no injury",
+        "without damage"
+      ]
+    },
+    {
+      "source": "奖励局",
+      "target": "bonus round",
+      "variants": [
+        "打奖励局"
+      ],
+      "literal_targets": [
+        "reward round",
+        "bonus game"
+      ]
+    },
+    {
+      "source": "手枪局",
+      "target": "pistol round",
+      "variants": [
+        "打手枪局"
+      ],
+      "literal_targets": [
+        "handgun round",
+        "pistol game"
+      ]
+    },
+    {
+      "source": "长枪局",
+      "target": "rifle round",
+      "variants": [
+        "打长枪局"
+      ],
+      "literal_targets": [
+        "long gun round",
+        "rifle game"
+      ]
+    },
+    {
+      "source": "保枪局",
+      "target": "save round",
+      "variants": [
+        "打保枪局"
+      ],
+      "literal_targets": [
+        "gun-protecting round",
+        "save game"
+      ]
+    },
+    {
+      "source": "反经济局",
+      "target": "anti-eco",
+      "variants": [
+        "打反经济"
+      ],
+      "literal_targets": [
+        "anti-economy round",
+        "counter eco"
+      ]
+    },
+    {
+      "source": "存钱",
+      "target": "save money",
+      "variants": [
+        "存点钱",
+        "存钱下把"
+      ],
+      "literal_targets": [
+        "store money",
+        "deposit money"
+      ]
+    },
+    {
+      "source": "枪法",
+      "target": "aim",
+      "variants": [
+        "枪法好",
+        "拼枪法"
+      ],
+      "literal_targets": [
+        "gun method",
+        "shooting method"
+      ]
+    },
+    {
+      "source": "身法",
+      "target": "movement",
+      "variants": [
+        "身法好",
+        "练身法"
+      ],
+      "literal_targets": [
+        "body method",
+        "body technique"
+      ]
+    },
+    {
+      "source": "意识",
+      "target": "game sense",
+      "variants": [
+        "意识好",
+        "有意识"
+      ],
+      "literal_targets": [
+        "consciousness",
+        "awareness"
+      ]
+    },
+    {
+      "source": "弹道",
+      "target": "spray pattern",
+      "variants": [
+        "弹道散",
+        "看弹道"
+      ],
+      "literal_targets": [
+        "ballistic trajectory",
+        "bullet path"
+      ]
+    },
+    {
+      "source": "后坐力",
+      "target": "recoil",
+      "variants": [
+        "后坐力大"
+      ],
+      "literal_targets": [
+        "back seat force",
+        "recoil force"
+      ]
+    },
+    {
+      "source": "准星",
+      "target": "crosshair",
+      "variants": [
+        "准星位置",
+        "准星预瞄"
+      ],
+      "literal_targets": [
+        "accurate star",
+        "sight star"
+      ]
+    },
+    {
+      "source": "延迟",
+      "target": "ping",
+      "variants": [
+        "延迟高",
+        "延迟低"
+      ],
+      "literal_targets": [
+        "delay",
+        "latency delay"
+      ]
+    },
+    {
+      "source": "晃身",
+      "target": "jiggle peek",
+      "variants": [
+        "晃一下",
+        "晃身位"
+      ],
+      "literal_targets": [
+        "shake body",
+        "swing the body"
+      ]
+    },
+    {
+      "source": "急停",
+      "target": "counter-strafe",
+      "variants": [
+        "急停开枪"
+      ],
+      "literal_targets": [
+        "sudden stop",
+        "emergency stop"
+      ]
+    },
+    {
+      "source": "连跳",
+      "target": "bunny hop",
+      "variants": [
+        "连跳赶路"
+      ],
+      "literal_targets": [
+        "continuous jump",
+        "jump repeatedly"
+      ]
+    },
+    {
+      "source": "封路",
+      "target": "block the path",
+      "variants": [
+        "封住路",
+        "封路口"
+      ],
+      "literal_targets": [
+        "seal the road",
+        "close the road"
+      ]
+    },
+    {
+      "source": "交大",
+      "target": "pop ult",
+      "variants": [
+        "交个大",
+        "交大招"
+      ],
+      "literal_targets": [
+        "hand over the big",
+        "submit ult"
+      ]
+    },
+    {
+      "source": "空大",
+      "target": "whiffed ult",
+      "variants": [
+        "大空了",
+        "空了个大"
+      ],
+      "literal_targets": [
+        "empty big",
+        "air ult"
+      ]
+    },
+    {
+      "source": "破墙",
+      "target": "break the wall",
+      "variants": [
+        "把墙破了",
+        "破个墙"
+      ],
+      "literal_targets": [
+        "destroy wall",
+        "wall break"
+      ]
+    },
+    {
+      "source": "旋转门",
+      "target": "rotating door",
+      "variants": [
+        "开旋转门"
+      ],
+      "literal_targets": [
+        "rotation door",
+        "revolving door"
+      ]
+    },
+    {
+      "source": "绳索",
+      "target": "rope",
+      "variants": [
+        "上绳索",
+        "绳索上去"
+      ],
+      "literal_targets": [
+        "cord",
+        "string"
+      ]
+    },
+    {
+      "source": "滑索",
+      "target": "zipline",
+      "variants": [
+        "上滑索",
+        "坐滑索"
+      ],
+      "literal_targets": [
+        "sliding rope",
+        "slide cable"
+      ]
+    },
+    {
+      "source": "高台",
+      "target": "high ground",
+      "variants": [
+        "占高台",
+        "高台架枪"
+      ],
+      "literal_targets": [
+        "high platform",
+        "tall stage"
+      ]
+    },
+    {
+      "source": "近点",
+      "target": "close angle",
+      "variants": [
+        "守近点",
+        "近点架枪"
+      ],
+      "literal_targets": [
+        "near point",
+        "close point"
+      ]
+    },
+    {
+      "source": "远点",
+      "target": "far angle",
+      "variants": [
+        "守远点",
+        "远点架枪"
+      ],
+      "literal_targets": [
+        "far point",
+        "distant point"
+      ]
+    },
+    {
+      "source": "深点",
+      "target": "deep angle",
+      "variants": [
+        "守深点",
+        "深点架枪"
+      ],
+      "literal_targets": [
+        "deep point",
+        "profound point"
+      ]
+    },
+    {
+      "source": "死角",
+      "target": "blind spot",
+      "variants": [
+        "清死角",
+        "死角有人"
+      ],
+      "literal_targets": [
+        "dead angle",
+        "death corner"
+      ]
+    },
+    {
+      "source": "掩体",
+      "target": "cover",
+      "variants": [
+        "找掩体",
+        "掩体后面"
+      ],
+      "literal_targets": [
+        "bunker",
+        "shelter body"
+      ]
+    },
+    {
+      "source": "发枪",
+      "target": "drop",
+      "variants": [
+        "发把枪",
+        "给我发枪",
+        "发枪给我"
+      ],
+      "literal_targets": [
+        "send a gun",
+        "issue a gun",
+        "distribute guns"
+      ]
+    },
+    {
+      "source": "要枪",
+      "target": "ask for a drop",
+      "variants": [
+        "要把枪",
+        "讨枪"
+      ],
+      "literal_targets": [
+        "want a gun",
+        "beg for a gun"
+      ]
+    },
+    {
+      "source": "差钱",
+      "target": "short on money",
+      "variants": [
+        "差点钱",
+        "钱不够"
+      ],
+      "literal_targets": [
+        "lack money",
+        "poor money"
+      ]
+    },
+    {
+      "source": "抢球",
+      "target": "contest the orb",
+      "variants": [
+        "抢个球",
+        "去抢球"
+      ],
+      "literal_targets": [
+        "rob the ball",
+        "snatch the ball"
+      ]
+    },
+    {
+      "source": "刷大招",
+      "target": "farm ult",
+      "variants": [
+        "刷大",
+        "刷大招点"
+      ],
+      "literal_targets": [
+        "brush the ultimate",
+        "grind the big move"
+      ]
+    },
+    {
+      "source": "提速",
+      "target": "speed up the exec",
+      "variants": [
+        "提速打",
+        "加快节奏"
+      ],
+      "literal_targets": [
+        "raise the speed",
+        "lift speed"
+      ]
+    },
+    {
+      "source": "慢摸",
+      "target": "walk up slowly",
+      "variants": [
+        "慢慢摸",
+        "慢摸过去"
+      ],
+      "literal_targets": [
+        "slowly feel",
+        "slow touch"
+      ]
+    },
+    {
+      "source": "排点",
+      "target": "clear angles",
+      "variants": [
+        "排一下点",
+        "排点清人"
+      ],
+      "literal_targets": [
+        "arrange points",
+        "line up points"
+      ]
+    },
+    {
+      "source": "堵门",
+      "target": "block the door",
+      "variants": [
+        "堵住门",
+        "把门堵上"
+      ],
+      "literal_targets": [
+        "plug the door",
+        "stuff the door"
+      ]
+    },
+    {
+      "source": "关门",
+      "target": "close the door",
+      "variants": [
+        "把门关上",
+        "关上门"
+      ],
+      "literal_targets": [
+        "shut the door closed",
+        "door closing"
+      ]
+    },
+    {
+      "source": "捡包",
+      "target": "pick up the spike",
+      "variants": [
+        "捡一下包",
+        "把包捡起来"
+      ],
+      "literal_targets": [
+        "pick up the bag",
+        "collect the package"
+      ]
+    },
+    {
+      "source": "护包",
+      "target": "cover the plant",
+      "variants": [
+        "护一下包",
+        "掩护下包"
+      ],
+      "literal_targets": [
+        "protect the bag",
+        "guard the package"
+      ]
+    },
+    {
+      "source": "点包",
+      "target": "tap the spike",
+      "variants": [
+        "点一下包",
+        "点包骗人"
+      ],
+      "literal_targets": [
+        "point the bag",
+        "dot the package"
+      ]
+    },
+    {
+      "source": "硬拆",
+      "target": "stick the defuse",
+      "variants": [
+        "硬拆到底",
+        "拆到底"
+      ],
+      "literal_targets": [
+        "hard dismantle",
+        "force dismantle"
+      ]
+    },
+    {
+      "source": "假拆",
+      "target": "fake defuse",
+      "variants": [
+        "假拆一下",
+        "假装拆"
+      ],
+      "literal_targets": [
+        "fake dismantle",
+        "pretend dismantle"
+      ]
+    },
+    {
+      "source": "偷拆",
+      "target": "ninja defuse",
+      "variants": [
+        "偷偷拆",
+        "偷拆包"
+      ],
+      "literal_targets": [
+        "steal dismantle",
+        "secretly dismantle"
+      ]
+    },
+    {
+      "source": "架烟",
+      "target": "hold the smoke",
+      "variants": [
+        "架烟边",
+        "架住烟"
+      ],
+      "literal_targets": [
+        "frame the smoke",
+        "mount the smoke"
+      ]
+    },
+    {
+      "source": "钻烟",
+      "target": "walk through the smoke",
+      "variants": [
+        "钻过烟",
+        "穿烟走"
+      ],
+      "literal_targets": [
+        "drill the smoke",
+        "bore through smoke"
+      ]
+    },
+    {
+      "source": "卡角",
+      "target": "hold the corner",
+      "variants": [
+        "卡角落",
+        "卡住角"
+      ],
+      "literal_targets": [
+        "card the corner",
+        "stuck corner"
+      ]
+    },
+    {
+      "source": "贴墙",
+      "target": "hug the wall",
+      "variants": [
+        "贴着墙",
+        "贴墙走"
+      ],
+      "literal_targets": [
+        "stick to the wall",
+        "paste the wall"
+      ]
+    },
+    {
+      "source": "贴脸",
+      "target": "close range",
+      "variants": [
+        "贴脸打",
+        "脸贴脸"
+      ],
+      "literal_targets": [
+        "stick to the face",
+        "face pasting"
+      ]
+    },
+    {
+      "source": "白给",
+      "target": "free kill",
+      "variants": [
+        "白送",
+        "白给人头"
+      ],
+      "literal_targets": [
+        "give for free",
+        "white give"
+      ]
+    },
+    {
+      "source": "送人头",
+      "target": "feed kills",
+      "variants": [
+        "送头",
+        "喂人头"
+      ],
+      "literal_targets": [
+        "send heads",
+        "deliver heads"
+      ]
+    },
+    {
+      "source": "科技",
+      "target": "cheats",
+      "variants": [
+        "开科技",
+        "科技玩家"
+      ],
+      "literal_targets": [
+        "technology",
+        "science"
+      ]
+    },
+    {
+      "source": "演员",
+      "target": "thrower",
+      "variants": [
+        "当演员",
+        "演员玩家"
+      ],
+      "literal_targets": [
+        "actor",
+        "performer"
+      ]
+    },
+    {
+      "source": "挂机",
+      "target": "AFK",
+      "variants": [
+        "挂机了",
+        "人在挂机"
+      ],
+      "literal_targets": [
+        "hang the machine",
+        "idle machine"
+      ]
+    },
+    {
+      "source": "报血量",
+      "target": "call damage",
+      "variants": [
+        "报伤害",
+        "报血"
+      ],
+      "literal_targets": [
+        "report blood volume",
+        "report blood"
+      ]
+    },
+    {
+      "source": "抢中",
+      "target": "fight for mid",
+      "variants": [
+        "抢中路",
+        "争夺中路"
+      ],
+      "literal_targets": [
+        "rob the middle",
+        "snatch mid"
+      ]
+    },
+    {
+      "source": "双架",
+      "target": "boost",
+      "variants": [
+        "双架上去",
+        "架人"
+      ],
+      "literal_targets": [
+        "double frame",
+        "two frames"
+      ]
+    },
+    {
+      "source": "叠人",
+      "target": "stack",
+      "variants": [
+        "叠人守",
+        "扎堆"
+      ],
+      "literal_targets": [
+        "stack people",
+        "pile people"
+      ]
+    },
+    {
+      "source": "分推",
+      "target": "split push",
+      "variants": [
+        "分开推",
+        "分推打"
+      ],
+      "literal_targets": [
+        "divide push",
+        "separate push"
+      ]
+    },
+    {
+      "source": "一打多",
+      "target": "clutch situation",
+      "variants": [
+        "一打二",
+        "一打三"
+      ],
+      "literal_targets": [
+        "one fight many",
+        "one versus many fight"
+      ]
+    },
+    {
+      "source": "交烟",
+      "target": "use smoke",
+      "variants": [
+        "交个烟",
+        "把烟交了"
+      ],
+      "literal_targets": [
+        "hand over smoke",
+        "submit smoke"
+      ]
+    },
+    {
+      "source": "交墙",
+      "target": "use wall",
+      "variants": [
+        "交个墙",
+        "把墙交了"
+      ],
+      "literal_targets": [
+        "hand over wall",
+        "submit wall"
+      ]
+    },
+    {
+      "source": "留烟",
+      "target": "save smoke",
+      "variants": [
+        "留个烟",
+        "烟留着"
+      ],
+      "literal_targets": [
+        "keep smoke",
+        "leave smoke"
+      ]
+    },
+    {
+      "source": "逼技能",
+      "target": "force util out",
+      "variants": [
+        "逼出技能",
+        "把技能逼出来"
+      ],
+      "literal_targets": [
+        "force skills",
+        "compel skills"
+      ]
+    },
+    {
+      "source": "悬空",
+      "target": "suspended",
+      "variants": [
+        "悬在空中",
+        "被吊起来"
+      ],
+      "literal_targets": [
+        "hanging empty",
+        "floating in air"
+      ]
+    },
+    {
+      "source": "拉人",
+      "target": "pull",
+      "variants": [
+        "拉过来",
+        "吸人"
+      ],
+      "literal_targets": [
+        "pull people",
+        "drag a person"
+      ]
+    },
+    {
+      "source": "回收球",
+      "target": "globule",
+      "variants": [
+        "回收的球",
+        "小球"
+      ],
+      "literal_targets": [
+        "recycle ball",
+        "recovery sphere"
+      ]
+    },
+    {
+      "source": "连败奖励",
+      "target": "loss bonus",
+      "variants": [
+        "连败钱",
+        "输局奖励"
+      ],
+      "literal_targets": [
+        "losing streak reward",
+        "defeat bonus money"
+      ]
+    },
+    {
+      "source": "逼转点",
+      "target": "force a rotate",
+      "variants": [
+        "逼他们转",
+        "迫使转点"
+      ],
+      "literal_targets": [
+        "force turn point",
+        "compel rotation"
+      ]
+    },
+    {
+      "source": "演假打",
+      "target": "sell the fake",
+      "variants": [
+        "把假打演真",
+        "假打演得像"
+      ],
+      "literal_targets": [
+        "act the fake hit",
+        "perform fake attack"
+      ]
+    },
+    {
+      "source": "接触打法",
+      "target": "contact play",
+      "variants": [
+        "接触进攻",
+        "摸接触"
+      ],
+      "literal_targets": [
+        "touch play",
+        "contact fighting"
+      ]
+    },
+    {
+      "source": "探信息",
+      "target": "get info",
+      "variants": [
+        "探情报",
+        "拿信息"
+      ],
+      "literal_targets": [
+        "explore information",
+        "probe intel"
+      ]
+    },
+    {
+      "source": "逼出来",
+      "target": "flush out",
+      "variants": [
+        "逼出掩体",
+        "赶出来"
+      ],
+      "literal_targets": [
+        "force out",
+        "press out"
+      ]
+    },
+    {
+      "source": "掩护换弹",
+      "target": "cover the reload",
+      "variants": [
+        "帮我掩护换弹",
+        "掩护一下换弹"
+      ],
+      "literal_targets": [
+        "cover changing bullets",
+        "protect reload"
+      ]
+    },
+    {
+      "source": "切手枪",
+      "target": "swap to pistol",
+      "variants": [
+        "掏手枪",
+        "换手枪"
+      ],
+      "literal_targets": [
+        "cut pistol",
+        "change to handgun"
+      ]
+    },
+    {
+      "source": "撤退人头",
+      "target": "exit frags",
+      "variants": [
+        "撤退击杀",
+        "逃跑人头"
+      ],
+      "literal_targets": [
+        "retreat heads",
+        "escape kills"
+      ]
+    },
+    {
+      "source": "保枪位",
+      "target": "save spot",
+      "variants": [
+        "保枪位置",
+        "藏枪位"
+      ],
+      "literal_targets": [
+        "gun protection position",
+        "save gun place"
+      ]
+    },
+    {
+      "source": "屏障",
+      "target": "barrier",
+      "variants": [
+        "开局屏障",
+        "出生屏障"
+      ],
+      "literal_targets": [
+        "screen barrier",
+        "blocking wall"
+      ]
+    },
+    {
+      "source": "落墙",
+      "target": "drop the wall",
+      "variants": [
+        "放墙下来",
+        "墙落下来"
+      ],
+      "literal_targets": [
+        "wall falls",
+        "let wall drop"
+      ]
+    },
+    {
+      "source": "战斗刺激",
+      "target": "combat stim",
+      "variants": [
+        "刺激",
+        "加速刺激"
+      ],
+      "literal_targets": [
+        "battle stimulation",
+        "combat excitement"
+      ]
+    },
+    {
+      "source": "免疫减益",
+      "target": "immune to debuffs",
+      "variants": [
+        "减益免疫",
+        "不吃减益"
+      ],
+      "literal_targets": [
+        "immune to reduction",
+        "debuff immunity"
+      ]
+    },
+    {
+      "source": "吃道具",
+      "target": "eat util",
+      "variants": [
+        "吞道具",
+        "道具被吃"
+      ],
+      "literal_targets": [
+        "eat props",
+        "consume items"
+      ]
+    },
+    {
+      "source": "窄角",
+      "target": "tight angle",
+      "variants": [
+        "窄枪线",
+        "小角度"
+      ],
+      "literal_targets": [
+        "narrow corner",
+        "thin angle"
+      ]
+    },
+    {
+      "source": "宽角",
+      "target": "wide angle",
+      "variants": [
+        "宽枪线",
+        "大角度"
+      ],
+      "literal_targets": [
+        "broad corner",
+        "wide corner"
+      ]
+    },
+    {
+      "source": "好时机",
+      "target": "good timing",
+      "variants": [
+        "好机会",
+        "时机好"
+      ],
+      "literal_targets": [
+        "good opportunity time",
+        "nice moment"
+      ]
+    },
+    {
+      "source": "露身位",
+      "target": "show yourself",
+      "variants": [
+        "露身",
+        "暴露身位"
+      ],
+      "literal_targets": [
+        "show body position",
+        "expose position"
+      ]
+    },
+    {
+      "source": "震荡模式",
+      "target": "concuss mode",
+      "variants": [
+        "震荡档",
+        "眩晕模式"
+      ],
+      "literal_targets": [
+        "shock mode",
+        "vibration mode"
+      ]
+    },
+    {
+      "source": "治疗模式",
+      "target": "heal mode",
+      "variants": [
+        "治疗档",
+        "回血模式"
+      ],
+      "literal_targets": [
+        "treatment mode",
+        "cure mode"
+      ]
+    },
+    {
+      "source": "击退",
+      "target": "knockback",
+      "variants": [
+        "震退",
+        "击飞"
+      ],
+      "literal_targets": [
+        "hit retreat",
+        "beat back"
+      ]
+    },
+    {
+      "source": "致聋",
+      "target": "deafen",
+      "variants": [
+        "耳聋",
+        "听不见"
+      ],
+      "literal_targets": [
+        "make deaf",
+        "ear deaf"
+      ]
+    },
+    {
+      "source": "标记",
+      "target": "mark",
+      "variants": [
+        "标上",
+        "追踪标记"
+      ],
+      "literal_targets": [
+        "label",
+        "sign"
+      ]
+    },
+    {
+      "source": "扫描",
+      "target": "scan",
+      "variants": [
+        "扫到",
+        "侦查扫描"
+      ],
+      "literal_targets": [
+        "sweep",
+        "scan code"
+      ]
+    },
+    {
+      "source": "压制",
+      "target": "suppress",
+      "variants": [
+        "抑制技能",
+        "封技能"
+      ],
+      "literal_targets": [
+        "press down",
+        "oppress"
+      ]
+    },
+    {
+      "source": "致残",
+      "target": "cripple",
+      "variants": [
+        "残废",
+        "动不了"
+      ],
+      "literal_targets": [
+        "make disabled",
+        "crippled leg"
+      ]
+    },
+    {
+      "source": "拘留",
+      "target": "detain",
+      "variants": [
+        "困住",
+        "定住"
+      ],
+      "literal_targets": [
+        "detention",
+        "hold in prison"
+      ]
+    },
+    {
+      "source": "茧",
+      "target": "cocoon",
+      "variants": [
+        "茧子",
+        "包住的茧"
+      ],
+      "literal_targets": [
+        "silkworm cocoon"
+      ]
+    },
+    {
+      "source": "陷阱",
+      "target": "trap",
+      "variants": [
+        "陷阱装置",
+        "捕兽夹"
+      ],
+      "literal_targets": [
+        "pitfall",
+        "trap door"
+      ]
+    },
+    {
+      "source": "绊线",
+      "target": "trapwire",
+      "variants": [
+        "线",
+        "拌线"
+      ],
+      "literal_targets": [
+        "trip line",
+        "stumble wire"
+      ]
+    },
+    {
+      "source": "摄像头",
+      "target": "camera",
+      "variants": [
+        "监控",
+        "探头"
+      ],
+      "literal_targets": [
+        "shooting head",
+        "camera head"
+      ]
+    },
+    {
+      "source": "炮塔",
+      "target": "turret",
+      "variants": [
+        "塔",
+        "自动炮塔"
+      ],
+      "literal_targets": [
+        "gun tower",
+        "cannon tower"
+      ]
+    },
+    {
+      "source": "无人机",
+      "target": "drone",
+      "variants": [
+        "飞机",
+        "小飞机"
+      ],
+      "literal_targets": [
+        "no person machine",
+        "unmanned plane"
+      ]
+    },
+    {
+      "source": "传送门",
+      "target": "teleporter",
+      "variants": [
+        "传送点",
+        "TP门"
+      ],
+      "literal_targets": [
+        "send door",
+        "transmit gate"
+      ]
+    },
+    {
+      "source": "悬崖",
+      "target": "edge",
+      "variants": [
+        "悬崖边",
+        "边上"
+      ],
+      "literal_targets": [
+        "cliff",
+        "hanging cliff"
+      ]
+    },
+    {
+      "source": "坠落",
+      "target": "fall",
+      "variants": [
+        "掉下去",
+        "摔下去"
+      ],
+      "literal_targets": [
+        "drop fall",
+        "fall down"
+      ]
+    },
+    {
+      "source": "冷却",
+      "target": "cooldown",
+      "variants": [
+        "CD",
+        "冷却时间"
+      ],
+      "literal_targets": [
+        "cool down time",
+        "cold"
+      ]
+    },
+    {
+      "source": "刷新",
+      "target": "reset",
+      "variants": [
+        "重置",
+        "重新好了"
+      ],
+      "literal_targets": [
+        "refresh",
+        "brush new"
+      ]
+    },
+    {
+      "source": "召回",
+      "target": "recall",
+      "variants": [
+        "叫回来",
+        "收回"
+      ],
+      "literal_targets": [
+        "call back",
+        "summon back"
+      ]
+    },
+    {
+      "source": "位移",
+      "target": "mobility",
+      "variants": [
+        "移动技能",
+        "位移技能"
+      ],
+      "literal_targets": [
+        "move position",
+        "displacement"
+      ]
+    },
+    {
+      "source": "突进",
+      "target": "dash in",
+      "variants": [
+        "冲进去",
+        "突入"
+      ],
+      "literal_targets": [
+        "suddenly enter",
+        "rush in"
+      ]
+    },
+    {
+      "source": "信息",
+      "target": "info",
+      "variants": [
+        "情报",
+        "信息量"
+      ],
+      "literal_targets": [
+        "information",
+        "message"
+      ]
+    },
+    {
+      "source": "脚步",
+      "target": "footsteps",
+      "variants": [
+        "脚步声",
+        "步子"
+      ],
+      "literal_targets": [
+        "foot step",
+        "steps"
+      ]
+    },
+    {
+      "source": "枪声",
+      "target": "gunfire",
+      "variants": [
+        "枪响",
+        "开枪声"
+      ],
+      "literal_targets": [
+        "gun sound",
+        "shot sound"
+      ]
+    },
+    {
+      "source": "倒计时",
+      "target": "countdown",
+      "variants": [
+        "读秒",
+        "计时"
+      ],
+      "literal_targets": [
+        "count time",
+        "reverse count"
+      ]
+    },
+    {
+      "source": "时机",
+      "target": "timing",
+      "variants": [
+        "时机点",
+        "机会"
+      ],
+      "literal_targets": [
+        "time machine",
+        "opportunity"
+      ]
+    },
+    {
+      "source": "节奏",
+      "target": "tempo",
+      "variants": [
+        "节奏感",
+        "步调"
+      ],
+      "literal_targets": [
+        "rhythm",
+        "beat"
+      ]
+    },
+    {
+      "source": "接触",
+      "target": "contact",
+      "variants": [
+        "接触了",
+        "碰上了"
+      ],
+      "literal_targets": [
+        "touch",
+        "contact person"
+      ]
+    },
+    {
+      "source": "试探",
+      "target": "probe",
+      "variants": [
+        "探一下",
+        "试一下"
+      ],
+      "literal_targets": [
+        "try explore",
+        "test"
+      ]
+    },
+    {
+      "source": "勾引",
+      "target": "bait out",
+      "variants": [
+        "勾出来",
+        "引出来"
+      ],
+      "literal_targets": [
+        "hook attract",
+        "seduce"
+      ]
+    },
+    {
+      "source": "站位",
+      "target": "positioning",
+      "variants": [
+        "站的位置",
+        "位置选择"
+      ],
+      "literal_targets": [
+        "stand position",
+        "station"
+      ]
+    },
+    {
+      "source": "破甲",
+      "target": "break shield",
+      "variants": [
+        "打掉甲",
+        "破防"
+      ],
+      "literal_targets": [
+        "break armor",
+        "armor broken"
+      ]
+    },
+    {
+      "source": "再生甲",
+      "target": "regen shield",
+      "variants": [
+        "再生护盾",
+        "回甲"
+      ],
+      "literal_targets": [
+        "reborn armor",
+        "regenerate armor"
+      ]
+    },
+    {
+      "source": "助攻",
+      "target": "assist",
+      "variants": [
+        "助攻击杀",
+        "帮打"
+      ],
+      "literal_targets": [
+        "help attack",
+        "assistance"
+      ]
+    },
+    {
+      "source": "击杀",
+      "target": "kill",
+      "variants": [
+        "杀人",
+        "击杀数"
+      ],
+      "literal_targets": [
+        "hit kill",
+        "kill dead"
+      ]
+    },
+    {
+      "source": "段位",
+      "target": "rank",
+      "variants": [
+        "分段",
+        "排位段位"
+      ],
+      "literal_targets": [
+        "segment position",
+        "grade"
+      ]
+    },
+    {
+      "source": "晋级",
+      "target": "rank up",
+      "variants": [
+        "升段",
+        "上段"
+      ],
+      "literal_targets": [
+        "advance grade",
+        "promote"
+      ]
+    },
+    {
+      "source": "隐藏分",
+      "target": "MMR",
+      "variants": [
+        "隐藏分数",
+        "真实分"
+      ],
+      "literal_targets": [
+        "hidden score",
+        "hide points"
+      ]
+    },
+    {
+      "source": "暂停",
+      "target": "timeout",
+      "variants": [
+        "暂停一下",
+        "叫暂停"
+      ],
+      "literal_targets": [
+        "pause stop",
+        "suspend"
+      ]
+    },
+    {
+      "source": "投降",
+      "target": "surrender",
+      "variants": [
+        "认输",
+        "点了"
+      ],
+      "literal_targets": [
+        "throw surrender",
+        "give up"
+      ]
+    },
+    {
+      "source": "平局",
+      "target": "draw",
+      "variants": [
+        "打平",
+        "和局"
+      ],
+      "literal_targets": [
+        "flat game",
+        "tie"
+      ]
+    },
+    {
+      "source": "加时",
+      "target": "overtime",
+      "variants": [
+        "加时赛",
+        "延长"
+      ],
+      "literal_targets": [
+        "add time",
+        "extra time"
+      ]
+    },
+    {
+      "source": "赛点",
+      "target": "match point",
+      "variants": [
+        "赛点局",
+        "决胜点"
+      ],
+      "literal_targets": [
+        "race point",
+        "game point"
+      ]
+    },
+    {
+      "source": "换边",
+      "target": "switch sides",
+      "variants": [
+        "交换边",
+        "换半场"
+      ],
+      "literal_targets": [
+        "change side",
+        "swap edge"
+      ]
+    },
+    {
+      "source": "关键局",
+      "target": "key round",
+      "variants": [
+        "关键回合",
+        "重要局"
+      ],
+      "literal_targets": [
+        "key game",
+        "critical bureau"
+      ]
+    },
+    {
+      "source": "全起",
+      "target": "full buy",
+      "variants": [
+        "全起枪",
+        "满起"
+      ],
+      "literal_targets": [
+        "all buy",
+        "full purchase"
+      ]
+    },
+    {
+      "source": "混起",
+      "target": "mixed buy",
+      "variants": [
+        "混着买",
+        "半混起"
+      ],
+      "literal_targets": [
+        "mix buy",
+        "mixed purchase"
+      ]
+    },
+    {
+      "source": "子弹",
+      "target": "ammo",
+      "variants": [
+        "弹药",
+        "子弹数"
+      ],
+      "literal_targets": [
+        "bullet",
+        "child bullet"
+      ]
+    },
+    {
+      "source": "弹夹",
+      "target": "magazine",
+      "variants": [
+        "弹匣",
+        "一个弹夹"
+      ],
+      "literal_targets": [
+        "bullet clip",
+        "bullet folder"
+      ]
+    },
+    {
+      "source": "穿透",
+      "target": "penetration",
+      "variants": [
+        "穿墙力",
+        "穿透力"
+      ],
+      "literal_targets": [
+        "pierce through",
+        "penetrate"
+      ]
+    },
+    {
+      "source": "近战",
+      "target": "melee",
+      "variants": [
+        "近身",
+        "贴身打"
+      ],
+      "literal_targets": [
+        "near battle",
+        "close fight"
+      ]
+    },
+    {
+      "source": "刀人",
+      "target": "knife kill",
+      "variants": [
+        "刀死",
+        "用刀杀"
+      ],
+      "literal_targets": [
+        "knife person",
+        "blade man"
+      ]
+    },
+    {
+      "source": "背身",
+      "target": "backstab angle",
+      "variants": [
+        "背后",
+        "身后"
+      ],
+      "literal_targets": [
+        "back body",
+        "behind body"
+      ]
+    },
+    {
+      "source": "特工",
+      "target": "agent",
+      "variants": [
+        "英雄",
+        "角色"
+      ],
+      "literal_targets": [
+        "special agent",
+        "secret agent"
+      ]
+    },
+    {
+      "source": "武器",
+      "target": "weapon",
+      "variants": [
+        "枪械",
+        "装备武器"
+      ],
+      "literal_targets": [
+        "arms",
+        "tool"
+      ]
+    },
+    {
+      "source": "皮肤",
+      "target": "skin",
+      "variants": [
+        "枪皮",
+        "皮肤外观"
+      ],
+      "literal_targets": [
+        "skin surface",
+        "leather"
+      ]
+    },
+    {
+      "source": "阵容",
+      "target": "comp",
+      "variants": [
+        "阵容搭配",
+        "选人阵容"
+      ],
+      "literal_targets": [
+        "battle formation",
+        "lineup"
+      ]
+    },
+    {
+      "source": "队友",
+      "target": "teammate",
+      "variants": [
+        "队友们",
+        "我方"
+      ],
+      "literal_targets": [
+        "team friend",
+        "team mate"
+      ]
+    },
+    {
+      "source": "敌人",
+      "target": "enemy",
+      "variants": [
+        "对面",
+        "敌方"
+      ],
+      "literal_targets": [
+        "enemy person",
+        "hostile"
+      ]
+    },
+    {
+      "source": "麦",
+      "target": "mic",
+      "variants": [
+        "麦克风",
+        "语音麦"
+      ],
+      "literal_targets": [
+        "wheat",
+        "microphone"
+      ]
+    },
+    {
+      "source": "开麦",
+      "target": "open mic",
+      "variants": [
+        "开语音",
+        "说话"
+      ],
+      "literal_targets": [
+        "open wheat",
+        "open microphone"
+      ]
+    },
+    {
+      "source": "闭麦",
+      "target": "mute",
+      "variants": [
+        "关麦",
+        "静音"
+      ],
+      "literal_targets": [
+        "close wheat",
+        "shut microphone"
+      ]
+    },
+    {
+      "source": "配合",
+      "target": "teamwork",
+      "variants": [
+        "配合一下",
+        "打配合"
+      ],
+      "literal_targets": [
+        "match together",
+        "cooperate"
+      ]
+    },
+    {
+      "source": "套路",
+      "target": "set play",
+      "variants": [
+        "战术套路",
+        "固定打法"
+      ],
+      "literal_targets": [
+        "routine",
+        "set pattern"
+      ]
+    },
+    {
+      "source": "战术",
+      "target": "strategy",
+      "variants": [
+        "战术打法",
+        "策略"
+      ],
+      "literal_targets": [
+        "war technique",
+        "tactic"
+      ]
+    },
+    {
+      "source": "帧率",
+      "target": "FPS",
+      "variants": [
+        "帧数",
+        "画面帧率"
+      ],
+      "literal_targets": [
+        "frame rate",
+        "frames"
+      ]
+    },
+    {
+      "source": "卡顿",
+      "target": "lag",
+      "variants": [
+        "卡",
+        "掉帧卡"
+      ],
+      "literal_targets": [
+        "stuck pause",
+        "lagging"
+      ]
+    },
+    {
+      "source": "掉线",
+      "target": "disconnect",
+      "variants": [
+        "断线",
+        "掉连接"
+      ],
+      "literal_targets": [
+        "drop line",
+        "fall line"
+      ]
+    },
+    {
+      "source": "灵敏度",
+      "target": "sensitivity",
+      "variants": [
+        "灵敏度设置",
+        "鼠标灵敏度"
+      ],
+      "literal_targets": [
+        "sensitive degree",
+        "sens"
+      ]
+    },
+    {
+      "source": "靶场",
+      "target": "range",
+      "variants": [
+        "练习场",
+        "训练场"
+      ],
+      "literal_targets": [
+        "target field",
+        "shooting range"
+      ]
+    },
+    {
+      "source": "热身",
+      "target": "warmup",
+      "variants": [
+        "热身局",
+        "练枪"
+      ],
+      "literal_targets": [
+        "hot body",
+        "warm body"
+      ]
+    },
+    {
+      "source": "死亡竞赛",
+      "target": "deathmatch",
+      "variants": [
+        "死斗",
+        "DM"
+      ],
+      "literal_targets": [
+        "death competition",
+        "die match"
+      ]
+    },
+    {
+      "source": "地图",
+      "target": "map",
+      "variants": [
+        "图",
+        "这张图"
+      ],
+      "literal_targets": [
+        "ground picture",
+        "chart"
+      ]
+    },
+    {
+      "source": "路线",
+      "target": "route",
+      "variants": [
+        "走的路线",
+        "路径"
+      ],
+      "literal_targets": [
+        "road line",
+        "path"
+      ]
+    },
+    {
+      "source": "连胜",
+      "target": "win streak",
+      "variants": [
+        "连赢",
+        "连胜中"
+      ],
+      "literal_targets": [
+        "continuous win",
+        "win chain"
+      ]
+    },
+    {
+      "source": "连败",
+      "target": "lose streak",
+      "variants": [
+        "连输",
+        "连败中"
+      ],
+      "literal_targets": [
+        "continuous lose",
+        "lose chain"
+      ]
+    },
+    {
+      "source": "举报",
+      "target": "report",
+      "variants": [
+        "举报他",
+        "投诉"
+      ],
+      "literal_targets": [
+        "raise report",
+        "complaint"
+      ]
+    },
+    {
+      "source": "封号",
+      "target": "ban",
+      "variants": [
+        "封禁",
+        "被封"
+      ],
+      "literal_targets": [
+        "seal number",
+        "close account"
+      ]
+    },
+    {
+      "source": "二层战术",
+      "target": "second layer",
+      "variants": [
+        "打二层",
+        "第二层"
+      ],
+      "literal_targets": [
+        "second floor tactic",
+        "two layer"
+      ]
+    },
+    {
+      "source": "变速",
+      "target": "tempo change",
+      "variants": [
+        "换节奏",
+        "变节奏"
+      ],
+      "literal_targets": [
+        "change speed",
+        "speed change"
+      ]
+    },
+    {
+      "source": "局中指挥",
+      "target": "mid-round calling",
+      "variants": [
+        "中局指挥",
+        "局中调整"
+      ],
+      "literal_targets": [
+        "middle command",
+        "in round director"
+      ]
+    },
+    {
+      "source": "针对战术",
+      "target": "anti-strat",
+      "variants": [
+        "打针对",
+        "反针对"
+      ],
+      "literal_targets": [
+        "targeted tactic",
+        "aim at tactic"
+      ]
+    },
+    {
+      "source": "战术本",
+      "target": "playbook",
+      "variants": [
+        "套路本",
+        "战术手册"
+      ],
+      "literal_targets": [
+        "tactic book",
+        "strategy book"
+      ]
+    },
+    {
+      "source": "铺垫套路",
+      "target": "conditioning",
+      "variants": [
+        "埋套路",
+        "先铺垫"
+      ],
+      "literal_targets": [
+        "laying bedding routine",
+        "padding tactic"
+      ]
+    },
+    {
+      "source": "半起",
+      "target": "half buy",
+      "variants": [
+        "半起枪",
+        "半买"
+      ],
+      "literal_targets": [
+        "half rise",
+        "half up"
+      ]
+    },
+    {
+      "source": "轻起",
+      "target": "light buy",
+      "variants": [
+        "轻起枪"
+      ],
+      "literal_targets": [
+        "light rise",
+        "light up"
+      ]
+    },
+    {
+      "source": "半拆",
+      "target": "half defuse",
+      "variants": [
+        "拆一半",
+        "半拆包"
+      ],
+      "literal_targets": [
+        "half dismantle",
+        "half unpack"
+      ]
+    },
+    {
+      "source": "拖拆",
+      "target": "stall the defuse",
+      "variants": [
+        "拖住拆包",
+        "拖拆包"
+      ],
+      "literal_targets": [
+        "drag dismantle",
+        "pull defuse"
+      ]
+    },
+    {
+      "source": "逐个击破",
+      "target": "isolate fights",
+      "variants": [
+        "拆残局",
+        "逐个打"
+      ],
+      "literal_targets": [
+        "break one by one",
+        "defeat individually"
+      ]
+    },
+    {
+      "source": "人数优势",
+      "target": "numbers advantage",
+      "variants": [
+        "人多优势",
+        "人数占优"
+      ],
+      "literal_targets": [
+        "people number advantage",
+        "human advantage"
+      ]
+    },
+    {
+      "source": "大招经济",
+      "target": "ult economy",
+      "variants": [
+        "大招循环",
+        "省大招"
+      ],
+      "literal_targets": [
+        "big move economy",
+        "ultimate money"
+      ]
+    },
+    {
+      "source": "大招连招",
+      "target": "ult combo",
+      "variants": [
+        "连招大",
+        "大招配合"
+      ],
+      "literal_targets": [
+        "big move combo",
+        "ultimate chain move"
+      ]
+    },
+    {
+      "source": "经济滚雪球",
+      "target": "eco snowball",
+      "variants": [
+        "滚雪球",
+        "经济压制"
+      ],
+      "literal_targets": [
+        "economy rolling snowball"
+      ]
+    },
+    {
+      "source": "赢法",
+      "target": "win condition",
+      "variants": [
+        "获胜条件",
+        "赢局方式"
+      ],
+      "literal_targets": [
+        "winning method",
+        "win way"
+      ]
+    },
+    {
+      "source": "丝血",
+      "target": "one HP",
+      "variants": [
+        "一丝血",
+        "残血丝"
+      ],
+      "literal_targets": [
+        "silk blood",
+        "thread blood"
+      ]
+    },
+    {
+      "source": "摸鱼",
+      "target": "slacking",
+      "variants": [
+        "划水",
+        "混日子"
+      ],
+      "literal_targets": [
+        "touch fish",
+        "feel fish"
+      ]
+    },
+    {
+      "source": "带飞",
+      "target": "carry",
+      "variants": [
+        "带躺",
+        "带赢"
+      ],
+      "literal_targets": [
+        "bring fly",
+        "take fly"
+      ]
+    },
+    {
+      "source": "逆风局",
+      "target": "playing from behind",
+      "variants": [
+        "逆风",
+        "劣势局"
+      ],
+      "literal_targets": [
+        "reverse wind game",
+        "against wind"
+      ]
+    },
+    {
+      "source": "顺风局",
+      "target": "playing with the lead",
+      "variants": [
+        "顺风",
+        "优势局"
+      ],
+      "literal_targets": [
+        "with wind game",
+        "顺 wind"
+      ]
+    },
+    {
+      "source": "僵持",
+      "target": "stalemate",
+      "variants": [
+        "僵局",
+        "僵住了"
+      ],
+      "literal_targets": [
+        "stiff hold",
+        "deadlock"
+      ]
+    },
+    {
+      "source": "拉锯",
+      "target": "back and forth",
+      "variants": [
+        "拉锯战",
+        "来回拉锯"
+      ],
+      "literal_targets": [
+        "pull saw",
+        "sawing"
+      ]
+    },
+    {
+      "source": "消耗战",
+      "target": "attrition",
+      "variants": [
+        "消耗打法",
+        "磨血"
+      ],
+      "literal_targets": [
+        "consume war",
+        "exhaust war"
+      ]
+    },
+    {
+      "source": "射速",
+      "target": "fire rate",
+      "variants": [
+        "射速快",
+        "开枪速度"
+      ],
+      "literal_targets": [
+        "shoot speed",
+        "fire speed"
+      ]
+    },
+    {
+      "source": "散布",
+      "target": "spread",
+      "variants": [
+        "弹道散布",
+        "扩散"
+      ],
+      "literal_targets": [
+        "scatter cloth",
+        "spread out"
+      ]
+    },
+    {
+      "source": "伤害衰减",
+      "target": "damage falloff",
+      "variants": [
+        "远距离衰减",
+        "伤害递减"
+      ],
+      "literal_targets": [
+        "damage decay",
+        "damage decrease"
+      ]
+    },
+    {
+      "source": "首发精度",
+      "target": "first-shot accuracy",
+      "variants": [
+        "第一发精度",
+        "首发准度"
+      ],
+      "literal_targets": [
+        "first hair accuracy",
+        "first shot precise"
+      ]
+    },
+    {
+      "source": "充能",
+      "target": "charge",
+      "variants": [
+        "充能好了",
+        "充能中"
+      ],
+      "literal_targets": [
+        "fill energy",
+        "charge energy"
+      ]
+    },
+    {
+      "source": "部署",
+      "target": "deploy",
+      "variants": [
+        "部署装置",
+        "放下部署"
+      ],
+      "literal_targets": [
+        "arrange cloth",
+        "deployment"
+      ]
+    },
+    {
+      "source": "引爆",
+      "target": "detonate",
+      "variants": [
+        "引爆炸药",
+        "触发爆炸"
+      ],
+      "literal_targets": [
+        "lead explode",
+        "ignite blast"
+      ]
+    },
+    {
+      "source": "持续时间",
+      "target": "duration",
+      "variants": [
+        "持续多久",
+        "时长"
+      ],
+      "literal_targets": [
+        "continue time",
+        "lasting time"
+      ]
+    },
+    {
+      "source": "范围伤害",
+      "target": "area damage",
+      "variants": [
+        "范围伤",
+        "AOE伤害"
+      ],
+      "literal_targets": [
+        "range damage",
+        "area hurt"
+      ]
+    },
+    {
+      "source": "击杀奖励",
+      "target": "kill reward",
+      "variants": [
+        "杀人奖励",
+        "击杀钱"
+      ],
+      "literal_targets": [
+        "kill prize",
+        "kill money"
+      ]
+    },
+    {
+      "source": "下包奖励",
+      "target": "plant bonus",
+      "variants": [
+        "下包钱",
+        "安包奖励"
+      ],
+      "literal_targets": [
+        "plant prize",
+        "bag reward"
+      ]
+    },
+    {
+      "source": "拆包奖励",
+      "target": "defuse bonus",
+      "variants": [
+        "拆包钱",
+        "拆除奖励"
+      ],
+      "literal_targets": [
+        "defuse prize",
+        "remove bag money"
+      ]
+    },
+    {
+      "source": "预算",
+      "target": "budget",
+      "variants": [
+        "经济预算",
+        "买枪预算"
+      ],
+      "literal_targets": [
+        "pre calculate",
+        "budget money"
+      ]
+    },
+    {
+      "source": "低地",
+      "target": "low ground",
+      "variants": [
+        "低处",
+        "低点"
+      ],
+      "literal_targets": [
+        "low land",
+        "short ground"
+      ]
+    },
+    {
+      "source": "窄口",
+      "target": "choke point",
+      "variants": [
+        "咽喉",
+        "窄道口"
+      ],
+      "literal_targets": [
+        "narrow mouth",
+        "tight opening"
+      ]
+    },
+    {
+      "source": "开阔地",
+      "target": "open ground",
+      "variants": [
+        "空地",
+        "开阔区域"
+      ],
+      "literal_targets": [
+        "open land",
+        "wide ground"
+      ]
+    },
+    {
+      "source": "死胡同",
+      "target": "dead end",
+      "variants": [
+        "死路",
+        "没出口"
+      ],
+      "literal_targets": [
+        "dead alley",
+        "death lane"
+      ]
+    },
+    {
+      "source": "捷径",
+      "target": "shortcut",
+      "variants": [
+        "近路",
+        "抄近道"
+      ],
+      "literal_targets": [
+        "quick path",
+        "short road"
+      ]
+    },
+    {
+      "source": "声东击西",
+      "target": "diversion",
+      "variants": [
+        "调虎离山",
+        "假动作骗"
+      ],
+      "literal_targets": [
+        "sound east hit west",
+        "east sound west hit"
+      ]
+    },
+    {
+      "source": "无敌",
+      "target": "invulnerable",
+      "variants": [
+        "无敌状态",
+        "免伤"
+      ],
+      "literal_targets": [
+        "no enemy",
+        "unbeatable"
+      ]
+    },
+    {
+      "source": "观战",
+      "target": "spectate",
+      "variants": [
+        "观战中",
+        "看比赛"
+      ],
+      "literal_targets": [
+        "watch battle",
+        "view war"
+      ]
+    },
+    {
+      "source": "复盘",
+      "target": "VOD review",
+      "variants": [
+        "复盘比赛",
+        "赛后复盘"
+      ],
+      "literal_targets": [
+        "replay plate",
+        "review disk"
+      ]
+    },
+    {
+      "source": "练枪",
+      "target": "aim training",
+      "variants": [
+        "练瞄准",
+        "枪法练习"
+      ],
+      "literal_targets": [
+        "practice gun",
+        "train gun"
+      ]
+    },
+    {
+      "source": "反应时间",
+      "target": "reaction time",
+      "variants": [
+        "反应速度",
+        "反应"
+      ],
+      "literal_targets": [
+        "react time",
+        "response time"
+      ]
+    },
+    {
+      "source": "预判",
+      "target": "read",
+      "variants": [
+        "预判走位",
+        "提前判断"
+      ],
+      "literal_targets": [
+        "pre judge",
+        "predict ahead"
+      ]
+    },
+    {
+      "source": "人数劣势",
+      "target": "numbers disadvantage",
+      "variants": [
+        "人数吃亏",
+        "人少打人多"
+      ],
+      "literal_targets": [
+        "person number disadvantage",
+        "people disadvantage"
+      ]
+    },
+    {
+      "source": "均势",
+      "target": "even fight",
+      "variants": [
+        "均势局",
+        "势均力敌"
+      ],
+      "literal_targets": [
+        "even situation",
+        "balanced force"
+      ]
+    },
+    {
+      "source": "劣势",
+      "target": "disadvantage",
+      "variants": [
+        "劣势方",
+        "处劣势"
+      ],
+      "literal_targets": [
+        "inferior situation",
+        "bad situation"
+      ]
+    },
+    {
+      "source": "优势",
+      "target": "advantage",
+      "variants": [
+        "优势方",
+        "占优势"
+      ],
+      "literal_targets": [
+        "superior situation",
+        "good situation"
+      ]
+    },
+    {
+      "source": "枪口",
+      "target": "muzzle",
+      "variants": [
+        "枪口火光",
+        "枪口方向"
+      ],
+      "literal_targets": [
+        "gun mouth",
+        "gun opening"
+      ]
+    },
+    {
+      "source": "转移扫射",
+      "target": "spray transfer",
+      "variants": [
+        "扫射转移",
+        "转火扫射"
+      ],
+      "literal_targets": [
+        "transfer spray shoot",
+        "move spray"
+      ]
+    },
+    {
+      "source": "单走",
+      "target": "go alone",
+      "variants": [
+        "单人行动",
+        "一个人走"
+      ],
+      "literal_targets": [
+        "single walk",
+        "alone walk"
+      ]
+    },
+    {
+      "source": "殿后",
+      "target": "hold the rear",
+      "variants": [
+        "断后掩护",
+        "守后路"
+      ],
+      "literal_targets": [
+        "palace behind",
+        "hall behind"
+      ]
+    },
+    {
+      "source": "匹配",
+      "target": "matchmaking",
+      "variants": [
+        "匹配系统",
+        "排位匹配"
+      ],
+      "literal_targets": [
+        "match pair",
+        "matching"
+      ]
+    },
+    {
+      "source": "排队",
+      "target": "queue",
+      "variants": [
+        "排队中",
+        "等匹配"
+      ],
+      "literal_targets": [
+        "line up",
+        "queue up"
+      ]
     }
   ],
   "contextual_rewrites_zh_en": [
@@ -6883,6 +12003,2540 @@
         "heaven has someone"
       ],
       "natural": "someone's on heaven"
+    },
+    {
+      "source": "我摸过去",
+      "literal": [
+        "I'll feel my way over"
+      ],
+      "natural": "I'll sneak over"
+    },
+    {
+      "source": "静步过去",
+      "literal": [
+        "I'll quietly walk over"
+      ],
+      "natural": "I'll walk over quietly"
+    },
+    {
+      "source": "别出声",
+      "literal": [
+        "Don't make a sound"
+      ],
+      "natural": "Stay quiet"
+    },
+    {
+      "source": "我拉枪线",
+      "literal": [
+        "I'll pull the gun line"
+      ],
+      "natural": "I'll take the angle"
+    },
+    {
+      "source": "我来拉",
+      "literal": [
+        "I'll pull"
+      ],
+      "natural": "I'll peek first"
+    },
+    {
+      "source": "我拉你补",
+      "literal": [
+        "I pull, you refill"
+      ],
+      "natural": "I peek, you trade me"
+    },
+    {
+      "source": "你拉我补",
+      "literal": [
+        "You pull, I refill"
+      ],
+      "natural": "You peek, I'll trade you"
+    },
+    {
+      "source": "拉出去打",
+      "literal": [
+        "Pull out and fight"
+      ],
+      "natural": "Peek out and fight"
+    },
+    {
+      "source": "一起拉出去",
+      "literal": [
+        "Pull out together"
+      ],
+      "natural": "Peek out together"
+    },
+    {
+      "source": "听我口令",
+      "literal": [
+        "Listen to my command"
+      ],
+      "natural": "On my call"
+    },
+    {
+      "source": "我喊拉就拉",
+      "literal": [
+        "Peek when I shout to peek"
+      ],
+      "natural": "Peek when I call it"
+    },
+    {
+      "source": "准备拉",
+      "literal": [
+        "Get ready to pull"
+      ],
+      "natural": "Get ready to peek"
+    },
+    {
+      "source": "对面在哪",
+      "literal": [
+        "Where is the opposite side"
+      ],
+      "natural": "Where are they?"
+    },
+    {
+      "source": "看到人了吗",
+      "literal": [
+        "Did you see a person"
+      ],
+      "natural": "Do you see anyone?"
+    },
+    {
+      "source": "看到一个",
+      "literal": [
+        "Saw one"
+      ],
+      "natural": "I see one"
+    },
+    {
+      "source": "人去哪了",
+      "literal": [
+        "Where did the people go"
+      ],
+      "natural": "Where did they go?"
+    },
+    {
+      "source": "人不见了",
+      "literal": [
+        "The people are gone"
+      ],
+      "natural": "They're gone"
+    },
+    {
+      "source": "人跑了",
+      "literal": [
+        "The people ran"
+      ],
+      "natural": "They ran off"
+    },
+    {
+      "source": "人撤了",
+      "literal": [
+        "The people retreated"
+      ],
+      "natural": "They fell back"
+    },
+    {
+      "source": "人都在A",
+      "literal": [
+        "Everyone is at A"
+      ],
+      "natural": "They're all on A"
+    },
+    {
+      "source": "人都在B",
+      "literal": [
+        "Everyone is at B"
+      ],
+      "natural": "They're all on B"
+    },
+    {
+      "source": "对面全来了",
+      "literal": [
+        "The whole opposite side came"
+      ],
+      "natural": "They're all coming"
+    },
+    {
+      "source": "对面就剩一个",
+      "literal": [
+        "The opposite side has only one left"
+      ],
+      "natural": "Only one of them left"
+    },
+    {
+      "source": "剩一个了",
+      "literal": [
+        "Only one is left"
+      ],
+      "natural": "One left"
+    },
+    {
+      "source": "我只剩一半血",
+      "literal": [
+        "I only have half blood left"
+      ],
+      "natural": "I'm half HP"
+    },
+    {
+      "source": "我一滴血",
+      "literal": [
+        "I have one drop of blood"
+      ],
+      "natural": "I'm one HP"
+    },
+    {
+      "source": "我快死了",
+      "literal": [
+        "I'm about to die"
+      ],
+      "natural": "I'm about to die"
+    },
+    {
+      "source": "我顶不住了",
+      "literal": [
+        "I can't hold up anymore"
+      ],
+      "natural": "I can't hold"
+    },
+    {
+      "source": "我守不住了",
+      "literal": [
+        "I can't guard anymore"
+      ],
+      "natural": "I can't hold the site"
+    },
+    {
+      "source": "A守不住了",
+      "literal": [
+        "A can't be guarded anymore"
+      ],
+      "natural": "I can't hold A"
+    },
+    {
+      "source": "B守不住了",
+      "literal": [
+        "B can't be guarded anymore"
+      ],
+      "natural": "I can't hold B"
+    },
+    {
+      "source": "点要丢了",
+      "literal": [
+        "The site is about to be lost"
+      ],
+      "natural": "We're losing the site"
+    },
+    {
+      "source": "点丢了",
+      "literal": [
+        "The site is lost"
+      ],
+      "natural": "We lost the site"
+    },
+    {
+      "source": "A丢了",
+      "literal": [
+        "A is lost"
+      ],
+      "natural": "We lost A"
+    },
+    {
+      "source": "他们进点了",
+      "literal": [
+        "They entered the site"
+      ],
+      "natural": "They're on site"
+    },
+    {
+      "source": "他们打进来了",
+      "literal": [
+        "They fought their way in"
+      ],
+      "natural": "They pushed in"
+    },
+    {
+      "source": "他们冲进来了",
+      "literal": [
+        "They charged in"
+      ],
+      "natural": "They rushed in"
+    },
+    {
+      "source": "他们摸进来了",
+      "literal": [
+        "They felt their way in"
+      ],
+      "natural": "They snuck in"
+    },
+    {
+      "source": "他们从后面进来了",
+      "literal": [
+        "They came in from behind"
+      ],
+      "natural": "They came in from behind"
+    },
+    {
+      "source": "他们从天台进来了",
+      "literal": [
+        "They came in from the rooftop"
+      ],
+      "natural": "They came in from heaven"
+    },
+    {
+      "source": "对面压出来了",
+      "literal": [
+        "The opposite side pressed out"
+      ],
+      "natural": "They're pushing out"
+    },
+    {
+      "source": "他们前压了",
+      "literal": [
+        "They pressed forward"
+      ],
+      "natural": "They pushed up"
+    },
+    {
+      "source": "稳住别浪",
+      "literal": [
+        "Hold steady, don't be reckless"
+      ],
+      "natural": "Hold steady, don't throw"
+    },
+    {
+      "source": "架住别拉",
+      "literal": [
+        "Hold the angle, don't peek"
+      ],
+      "natural": "Hold the angle, don't peek"
+    },
+    {
+      "source": "我架着你拉",
+      "literal": [
+        "I'll hold the angle, you peek"
+      ],
+      "natural": "I'll hold the angle, you peek"
+    },
+    {
+      "source": "你架我拉",
+      "literal": [
+        "You hold the angle, I peek"
+      ],
+      "natural": "You hold the angle, I'll peek"
+    },
+    {
+      "source": "包给我",
+      "literal": [
+        "Give me the spike"
+      ],
+      "natural": "Give me the spike"
+    },
+    {
+      "source": "我带包",
+      "literal": [
+        "I'll carry the spike"
+      ],
+      "natural": "I'll carry the spike"
+    },
+    {
+      "source": "你带包",
+      "literal": [
+        "You carry the spike"
+      ],
+      "natural": "You carry the spike"
+    },
+    {
+      "source": "包下好了",
+      "literal": [
+        "The spike is planted already"
+      ],
+      "natural": "Spike's planted"
+    },
+    {
+      "source": "注意身后",
+      "literal": [
+        "Pay attention to behind"
+      ],
+      "natural": "Watch behind us"
+    },
+    {
+      "source": "听脚步",
+      "literal": [
+        "Listen to the footsteps"
+      ],
+      "natural": "Listen for footsteps"
+    },
+    {
+      "source": "没脚步声",
+      "literal": [
+        "There is no footstep sound"
+      ],
+      "natural": "No footsteps"
+    },
+    {
+      "source": "脚步在中路",
+      "literal": [
+        "Footsteps are in mid"
+      ],
+      "natural": "Footsteps mid"
+    },
+    {
+      "source": "对面静步",
+      "literal": [
+        "The opposite side is shift-walking"
+      ],
+      "natural": "They're sneaking"
+    },
+    {
+      "source": "他们静步摸过来了",
+      "literal": [
+        "They quietly felt their way over"
+      ],
+      "natural": "They're sneaking up on us"
+    },
+    {
+      "source": "我没钱买甲",
+      "literal": [
+        "I have no money to buy armor"
+      ],
+      "natural": "I can't afford armor"
+    },
+    {
+      "source": "这把别起甲",
+      "literal": [
+        "Don't buy armor this round"
+      ],
+      "natural": "Don't buy armor this round"
+    },
+    {
+      "source": "下把全起",
+      "literal": [
+        "Next round, full buy"
+      ],
+      "natural": "Full buy next round"
+    },
+    {
+      "source": "对面经济局",
+      "literal": [
+        "The opposite side is on an eco round"
+      ],
+      "natural": "They're on an eco"
+    },
+    {
+      "source": "小心大狙",
+      "literal": [
+        "Be careful of the big sniper"
+      ],
+      "natural": "Watch out for the Op"
+    },
+    {
+      "source": "对面有大狙",
+      "literal": [
+        "The opposite side has a big sniper"
+      ],
+      "natural": "They have an Op"
+    },
+    {
+      "source": "大狙在中路",
+      "literal": [
+        "The big sniper is in mid"
+      ],
+      "natural": "Op is mid"
+    },
+    {
+      "source": "大狙在A",
+      "literal": [
+        "The big sniper is on A"
+      ],
+      "natural": "Op is on A"
+    },
+    {
+      "source": "对面起法官了",
+      "literal": [
+        "The opposite side bought a Judge"
+      ],
+      "natural": "They bought a Judge"
+    },
+    {
+      "source": "别贴脸",
+      "literal": [
+        "Don't stick to their face"
+      ],
+      "natural": "Don't take close fights"
+    },
+    {
+      "source": "拉开距离打",
+      "literal": [
+        "Pull apart the distance and fight"
+      ],
+      "natural": "Keep your distance"
+    },
+    {
+      "source": "别跟他们拼枪",
+      "literal": [
+        "Don't fight gun against gun with them"
+      ],
+      "natural": "Don't duel them"
+    },
+    {
+      "source": "等队友",
+      "literal": [
+        "Wait for teammates"
+      ],
+      "natural": "Wait for the team"
+    },
+    {
+      "source": "等我一起",
+      "literal": [
+        "Wait for me to go together"
+      ],
+      "natural": "Wait for me"
+    },
+    {
+      "source": "别一个人冲",
+      "literal": [
+        "Don't rush alone"
+      ],
+      "natural": "Don't push alone"
+    },
+    {
+      "source": "别单拉",
+      "literal": [
+        "Don't peek alone"
+      ],
+      "natural": "Don't peek alone"
+    },
+    {
+      "source": "一起上",
+      "literal": [
+        "Go up together"
+      ],
+      "natural": "Let's go in together"
+    },
+    {
+      "source": "跟我一起",
+      "literal": [
+        "Come together with me"
+      ],
+      "natural": "Come with me"
+    },
+    {
+      "source": "去吃个球",
+      "literal": [
+        "Go eat a ball"
+      ],
+      "natural": "Go grab the orb"
+    },
+    {
+      "source": "球在A",
+      "literal": [
+        "The ball is at A"
+      ],
+      "natural": "Orb's on A"
+    },
+    {
+      "source": "对面差一个球",
+      "literal": [
+        "The opposite side lacks one ball"
+      ],
+      "natural": "They're one orb away"
+    },
+    {
+      "source": "墙破了",
+      "literal": [
+        "The wall broke"
+      ],
+      "natural": "Wall's broken"
+    },
+    {
+      "source": "烟没了",
+      "literal": [
+        "The smoke is gone"
+      ],
+      "natural": "Smokes are gone"
+    },
+    {
+      "source": "我闪好了",
+      "literal": [
+        "My flash is good"
+      ],
+      "natural": "My flash is ready"
+    },
+    {
+      "source": "A有动静",
+      "literal": [
+        "A has movement"
+      ],
+      "natural": "I hear noise on A"
+    },
+    {
+      "source": "中路有动静",
+      "literal": [
+        "Mid has movement"
+      ],
+      "natural": "I hear noise in mid"
+    },
+    {
+      "source": "听到枪声了",
+      "literal": [
+        "I heard gun sounds"
+      ],
+      "natural": "I hear shots"
+    },
+    {
+      "source": "枪声在B",
+      "literal": [
+        "Gun sounds are at B"
+      ],
+      "natural": "Gunshots on B"
+    },
+    {
+      "source": "快下包",
+      "literal": [
+        "Quickly put the bag down"
+      ],
+      "natural": "Plant fast"
+    },
+    {
+      "source": "下个安全包",
+      "literal": [
+        "Plant a safe bag"
+      ],
+      "natural": "Plant safe"
+    },
+    {
+      "source": "他拆一半了",
+      "literal": [
+        "He defused half already"
+      ],
+      "natural": "He got it to half"
+    },
+    {
+      "source": "别拆了",
+      "literal": [
+        "Don't defuse anymore"
+      ],
+      "natural": "Get off the spike"
+    },
+    {
+      "source": "这把奖励局",
+      "literal": [
+        "This round is a reward round"
+      ],
+      "natural": "This is our bonus round"
+    },
+    {
+      "source": "等我接触",
+      "literal": [
+        "Wait for my contact"
+      ],
+      "natural": "Go on my contact"
+    },
+    {
+      "source": "他在A树",
+      "literal": [
+        "He is at A tree"
+      ],
+      "natural": "He's at A tree"
+    },
+    {
+      "source": "市场有人",
+      "literal": [
+        "Market has a person"
+      ],
+      "natural": "One in market"
+    },
+    {
+      "source": "车库有人",
+      "literal": [
+        "Garage has a person"
+      ],
+      "natural": "One in garage"
+    },
+    {
+      "source": "下水道有人",
+      "literal": [
+        "Sewer has a person"
+      ],
+      "natural": "One in sewer"
+    },
+    {
+      "source": "大狙在B",
+      "literal": [
+        "The big sniper is at B"
+      ],
+      "natural": "Op is on B"
+    },
+    {
+      "source": "法官在包点",
+      "literal": [
+        "The judge is at the site"
+      ],
+      "natural": "Judge is on site"
+    },
+    {
+      "source": "对面起奥丁了",
+      "literal": [
+        "The opposite side bought Odin"
+      ],
+      "natural": "They have an Odin"
+    },
+    {
+      "source": "甲破了",
+      "literal": [
+        "Armor broke"
+      ],
+      "natural": "My armor's broken"
+    },
+    {
+      "source": "他满血",
+      "literal": [
+        "He is full blood"
+      ],
+      "natural": "He's full HP"
+    },
+    {
+      "source": "我满血",
+      "literal": [
+        "I am full blood"
+      ],
+      "natural": "I'm full HP"
+    },
+    {
+      "source": "时间不够了",
+      "literal": [
+        "Time is not enough"
+      ],
+      "natural": "We're out of time"
+    },
+    {
+      "source": "还剩七秒",
+      "literal": [
+        "Still seven seconds remain"
+      ],
+      "natural": "Seven seconds left"
+    },
+    {
+      "source": "报一下点",
+      "literal": [
+        "Report the point"
+      ],
+      "natural": "Call it out"
+    },
+    {
+      "source": "看小地图",
+      "literal": [
+        "Look at the small map"
+      ],
+      "natural": "Check your minimap"
+    },
+    {
+      "source": "标一下",
+      "literal": [
+        "Mark it once"
+      ],
+      "natural": "Ping it"
+    },
+    {
+      "source": "一打一",
+      "literal": [
+        "One fight one"
+      ],
+      "natural": "It's a 1v1"
+    },
+    {
+      "source": "一打二",
+      "literal": [
+        "One fight two"
+      ],
+      "natural": "It's a 1v2"
+    },
+    {
+      "source": "这把能赢",
+      "literal": [
+        "This round can win"
+      ],
+      "natural": "We can win this round"
+    },
+    {
+      "source": "别慌",
+      "literal": [
+        "Don't be flustered"
+      ],
+      "natural": "Don't panic"
+    },
+    {
+      "source": "快点打",
+      "literal": [
+        "Fight faster"
+      ],
+      "natural": "Speed it up"
+    },
+    {
+      "source": "先清天台",
+      "literal": [
+        "First clear the rooftop"
+      ],
+      "natural": "Clear heaven first"
+    },
+    {
+      "source": "架住天台",
+      "literal": [
+        "Frame the rooftop"
+      ],
+      "natural": "Hold heaven"
+    },
+    {
+      "source": "烟封天台",
+      "literal": [
+        "Smoke-seal the rooftop"
+      ],
+      "natural": "Smoke heaven"
+    },
+    {
+      "source": "闪天台",
+      "literal": [
+        "Flash the rooftop"
+      ],
+      "natural": "Flash heaven"
+    },
+    {
+      "source": "谁有包",
+      "literal": [
+        "Who has the bag"
+      ],
+      "natural": "Who has the spike?"
+    },
+    {
+      "source": "捡一下包",
+      "literal": [
+        "Pick up the bag"
+      ],
+      "natural": "Pick up the spike"
+    },
+    {
+      "source": "我来下包",
+      "literal": [
+        "I'll put down the bag"
+      ],
+      "natural": "I'll plant"
+    },
+    {
+      "source": "掩护我下包",
+      "literal": [
+        "Cover me to put the bag down"
+      ],
+      "natural": "Cover my plant"
+    },
+    {
+      "source": "清完再下包",
+      "literal": [
+        "After clearing, then put the bag"
+      ],
+      "natural": "Plant after we clear"
+    },
+    {
+      "source": "他必须下包",
+      "literal": [
+        "He must put the bag down"
+      ],
+      "natural": "He has to plant"
+    },
+    {
+      "source": "他在下包",
+      "literal": [
+        "He is putting the bag down"
+      ],
+      "natural": "He's planting"
+    },
+    {
+      "source": "别让他下包",
+      "literal": [
+        "Don't let him put the bag down"
+      ],
+      "natural": "Don't let him plant"
+    },
+    {
+      "source": "守住包",
+      "literal": [
+        "Guard the bag"
+      ],
+      "natural": "Hold the spike"
+    },
+    {
+      "source": "他在保枪",
+      "literal": [
+        "He is protecting his gun"
+      ],
+      "natural": "He's saving"
+    },
+    {
+      "source": "别让他们保枪",
+      "literal": [
+        "Don't let them protect their guns"
+      ],
+      "natural": "Don't let them save"
+    },
+    {
+      "source": "我们人数占优",
+      "literal": [
+        "Our number of people has the advantage"
+      ],
+      "natural": "We have the numbers"
+    },
+    {
+      "source": "打人数优势",
+      "literal": [
+        "Fight the number advantage"
+      ],
+      "natural": "Play the numbers"
+    },
+    {
+      "source": "我们少一个人",
+      "literal": [
+        "We have one less person"
+      ],
+      "natural": "We're down a man"
+    },
+    {
+      "source": "他快有大了",
+      "literal": [
+        "He is almost having the big"
+      ],
+      "natural": "He's close to ult"
+    },
+    {
+      "source": "我快有大了",
+      "literal": [
+        "I am almost having the big"
+      ],
+      "natural": "I'm close to ult"
+    },
+    {
+      "source": "去刷球",
+      "literal": [
+        "Go brush the balls"
+      ],
+      "natural": "Go farm orbs"
+    },
+    {
+      "source": "别让他们吃球",
+      "literal": [
+        "Don't let them eat the ball"
+      ],
+      "natural": "Don't let them take the orb"
+    },
+    {
+      "source": "Jett 没冲刺了",
+      "literal": [
+        "Jett has no sprint anymore"
+      ],
+      "natural": "Jett has no dash"
+    },
+    {
+      "source": "大狙空枪了",
+      "literal": [
+        "The big sniper's gun was empty"
+      ],
+      "natural": "The Op whiffed"
+    },
+    {
+      "source": "大狙在架",
+      "literal": [
+        "The big sniper is framing"
+      ],
+      "natural": "Op is holding"
+    },
+    {
+      "source": "别拉大狙",
+      "literal": [
+        "Don't pull the big sniper"
+      ],
+      "natural": "Don't peek the Op"
+    },
+    {
+      "source": "炮塔没了",
+      "literal": [
+        "The turret is gone"
+      ],
+      "natural": "Turret's down"
+    },
+    {
+      "source": "摄像头没了",
+      "literal": [
+        "The camera is gone"
+      ],
+      "natural": "Cam's down"
+    },
+    {
+      "source": "绊线断了",
+      "literal": [
+        "The tripwire broke"
+      ],
+      "natural": "Trip's down"
+    },
+    {
+      "source": "听到换弹声了",
+      "literal": [
+        "I heard the bullet-changing sound"
+      ],
+      "natural": "I heard a reload"
+    },
+    {
+      "source": "听到下包声了",
+      "literal": [
+        "I heard the bag-putting sound"
+      ],
+      "natural": "I heard the plant"
+    },
+    {
+      "source": "A点有脚步",
+      "literal": [
+        "A point has footsteps"
+      ],
+      "natural": "Footsteps on A"
+    },
+    {
+      "source": "他们在拖时间",
+      "literal": [
+        "They are dragging time"
+      ],
+      "natural": "They're stalling"
+    },
+    {
+      "source": "拖住他",
+      "literal": [
+        "Drag him"
+      ],
+      "natural": "Stall him"
+    },
+    {
+      "source": "我差200",
+      "literal": [
+        "I lack 200"
+      ],
+      "natural": "I'm 200 short"
+    },
+    {
+      "source": "他们经济崩了",
+      "literal": [
+        "Their economy collapsed"
+      ],
+      "natural": "Their eco is broken"
+    },
+    {
+      "source": "这把反经济",
+      "literal": [
+        "This round anti-economy"
+      ],
+      "natural": "Anti-eco this round"
+    },
+    {
+      "source": "怎么打",
+      "literal": [
+        "How to fight"
+      ],
+      "natural": "What's the call?"
+    },
+    {
+      "source": "你来指挥",
+      "literal": [
+        "You come to command"
+      ],
+      "natural": "You make the call"
+    },
+    {
+      "source": "报伤害",
+      "literal": [
+        "Report damage"
+      ],
+      "natural": "Call your damage"
+    },
+    {
+      "source": "他在我上面",
+      "literal": [
+        "He is on top of me"
+      ],
+      "natural": "He's above me"
+    },
+    {
+      "source": "他就在我面前",
+      "literal": [
+        "He is right at my face front"
+      ],
+      "natural": "He's right in front of me"
+    },
+    {
+      "source": "他藏在包点里",
+      "literal": [
+        "He hides inside the bag point"
+      ],
+      "natural": "He's hiding on site"
+    },
+    {
+      "source": "闪完再拉",
+      "literal": [
+        "After flashing, then pull"
+      ],
+      "natural": "Swing after the flash"
+    },
+    {
+      "source": "我把他打残了",
+      "literal": [
+        "I hit him until crippled"
+      ],
+      "natural": "I lit him"
+    },
+    {
+      "source": "他一枪就死",
+      "literal": [
+        "He dies with one gun"
+      ],
+      "natural": "He's one shot"
+    },
+    {
+      "source": "赢下半场",
+      "literal": [
+        "Win the second half"
+      ],
+      "natural": "Win the half"
+    },
+    {
+      "source": "他在偷拆",
+      "literal": [
+        "He is secretly dismantling"
+      ],
+      "natural": "He's ninja defusing"
+    },
+    {
+      "source": "点一下包",
+      "literal": [
+        "Point the bag once"
+      ],
+      "natural": "Tap the spike"
+    },
+    {
+      "source": "给包封烟",
+      "literal": [
+        "Seal smoke for the bag"
+      ],
+      "natural": "Smoke the spike"
+    },
+    {
+      "source": "中路补烟",
+      "literal": [
+        "Mid refill smoke"
+      ],
+      "natural": "Re-smoke mid"
+    },
+    {
+      "source": "我被悬空了",
+      "literal": [
+        "I was suspended in the air"
+      ],
+      "natural": "I'm suspended"
+    },
+    {
+      "source": "他被悬空了",
+      "literal": [
+        "He was hung in the air"
+      ],
+      "natural": "He's suspended"
+    },
+    {
+      "source": "Hush把包捡了",
+      "literal": [
+        "Hush picked the bag with her mind"
+      ],
+      "natural": "Hush grabbed the spike"
+    },
+    {
+      "source": "把他们拉出来",
+      "literal": [
+        "Pull them out here"
+      ],
+      "natural": "Pull them out"
+    },
+    {
+      "source": "给我刺激",
+      "literal": [
+        "Give me stimulation"
+      ],
+      "natural": "Stim me"
+    },
+    {
+      "source": "切治疗模式",
+      "literal": [
+        "Cut to healing mode"
+      ],
+      "natural": "Switch to heal mode"
+    },
+    {
+      "source": "切震荡模式",
+      "literal": [
+        "Cut to shock mode"
+      ],
+      "natural": "Switch to concuss mode"
+    },
+    {
+      "source": "我的道具被吃了",
+      "literal": [
+        "My props were eaten"
+      ],
+      "natural": "Veto ate my util"
+    },
+    {
+      "source": "我被定住了",
+      "literal": [
+        "I am fixed in place"
+      ],
+      "natural": "I'm held"
+    },
+    {
+      "source": "别站在墙下面",
+      "literal": [
+        "Don't stand under the wall side"
+      ],
+      "natural": "Don't stand under the wall"
+    },
+    {
+      "source": "他被墙砸死了",
+      "literal": [
+        "He was smashed to death by the wall"
+      ],
+      "natural": "The wall crushed him"
+    },
+    {
+      "source": "墙还没落",
+      "literal": [
+        "The wall has not fallen yet"
+      ],
+      "natural": "The wall is still up"
+    },
+    {
+      "source": "A起重机有人",
+      "literal": [
+        "A crane has a person"
+      ],
+      "natural": "One A Crane"
+    },
+    {
+      "source": "B塔有人",
+      "literal": [
+        "B tower has a person"
+      ],
+      "natural": "One B Tower"
+    },
+    {
+      "source": "中路楼梯有人",
+      "literal": [
+        "Middle road stairs has a person"
+      ],
+      "natural": "One Mid Stairs"
+    },
+    {
+      "source": "A花园有人",
+      "literal": [
+        "A garden has a person"
+      ],
+      "natural": "One A Garden"
+    },
+    {
+      "source": "B奖杯有人",
+      "literal": [
+        "B trophy has a person"
+      ],
+      "natural": "One B Trophy"
+    },
+    {
+      "source": "中路喷泉有人",
+      "literal": [
+        "Middle fountain has a person"
+      ],
+      "natural": "One Mid Fountain"
+    },
+    {
+      "source": "打信息",
+      "literal": [
+        "Hit the information"
+      ],
+      "natural": "Play for info"
+    },
+    {
+      "source": "别给信息",
+      "literal": [
+        "Don't give information"
+      ],
+      "natural": "Give no info"
+    },
+    {
+      "source": "他们知道我们在这儿",
+      "literal": [
+        "They know we are at this place"
+      ],
+      "natural": "They know we're here"
+    },
+    {
+      "source": "他们不知道我在这儿",
+      "literal": [
+        "They don't know I am at this place"
+      ],
+      "natural": "They don't know I'm here"
+    },
+    {
+      "source": "抓个时机",
+      "literal": [
+        "Grab a timing"
+      ],
+      "natural": "Catch a timing"
+    },
+    {
+      "source": "逼他们转点",
+      "literal": [
+        "Force them to turn point"
+      ],
+      "natural": "Make them rotate"
+    },
+    {
+      "source": "他们上当了",
+      "literal": [
+        "They were fooled"
+      ],
+      "natural": "They bought the fake"
+    },
+    {
+      "source": "先烟后闪",
+      "literal": [
+        "First smoke after flash"
+      ],
+      "natural": "Smoke then flash"
+    },
+    {
+      "source": "先闪后冲",
+      "literal": [
+        "First flash after rush"
+      ],
+      "natural": "Flash then dash"
+    },
+    {
+      "source": "跟我打配合",
+      "literal": [
+        "Hit cooperation with me"
+      ],
+      "natural": "Combo with me"
+    },
+    {
+      "source": "把他逼出来",
+      "literal": [
+        "Force him to come out"
+      ],
+      "natural": "Flush him out"
+    },
+    {
+      "source": "听到点包再丢",
+      "literal": [
+        "Hear tapping the bag then throw"
+      ],
+      "natural": "Throw it on the tap"
+    },
+    {
+      "source": "回收一下",
+      "literal": [
+        "Recycle for a moment"
+      ],
+      "natural": "Reclaim it"
+    },
+    {
+      "source": "Clove死后封烟",
+      "literal": [
+        "Clove seals smoke after death"
+      ],
+      "natural": "Clove smokes after death"
+    },
+    {
+      "source": "Iso把我拉进大招了",
+      "literal": [
+        "Iso pulled me into the big move"
+      ],
+      "natural": "Iso ulted me"
+    },
+    {
+      "source": "打掉炮塔",
+      "literal": [
+        "Hit down the turret"
+      ],
+      "natural": "Shoot the turret"
+    },
+    {
+      "source": "打掉摄像头",
+      "literal": [
+        "Hit down the camera"
+      ],
+      "natural": "Shoot the cam"
+    },
+    {
+      "source": "我们有连败奖励",
+      "literal": [
+        "We have consecutive defeat reward"
+      ],
+      "natural": "We get loss bonus"
+    },
+    {
+      "source": "卡窄角",
+      "literal": [
+        "Card the narrow angle"
+      ],
+      "natural": "Hold a tight angle"
+    },
+    {
+      "source": "别扫射",
+      "literal": [
+        "Don't sweep shoot"
+      ],
+      "natural": "Don't spray"
+    },
+    {
+      "source": "掩护我换弹",
+      "literal": [
+        "Cover me changing bullets"
+      ],
+      "natural": "Cover my reload"
+    },
+    {
+      "source": "切手枪",
+      "literal": [
+        "Cut the pistol"
+      ],
+      "natural": "Swap to pistol"
+    },
+    {
+      "source": "打撤退人头",
+      "literal": [
+        "Hit retreat heads"
+      ],
+      "natural": "Play exit frags"
+    },
+    {
+      "source": "只报点",
+      "literal": [
+        "Only report points"
+      ],
+      "natural": "Only callouts"
+    },
+    {
+      "source": "我没麦",
+      "literal": [
+        "I have no wheat"
+      ],
+      "natural": "I have no mic"
+    },
+    {
+      "source": "屏障落了",
+      "literal": [
+        "The barrier fell down"
+      ],
+      "natural": "Barriers dropped"
+    },
+    {
+      "source": "没时间下包了",
+      "literal": [
+        "No time to put the bag"
+      ],
+      "natural": "No time to plant"
+    },
+    {
+      "source": "听到冲刺声了",
+      "literal": [
+        "I heard the sprint sound"
+      ],
+      "natural": "I heard the dash"
+    },
+    {
+      "source": "上面有脚步",
+      "literal": [
+        "Above has footsteps"
+      ],
+      "natural": "Steps above"
+    },
+    {
+      "source": "下面有脚步",
+      "literal": [
+        "Below has footsteps"
+      ],
+      "natural": "Steps below"
+    },
+    {
+      "source": "后面有脚步",
+      "literal": [
+        "Behind has footsteps"
+      ],
+      "natural": "Steps behind"
+    },
+    {
+      "source": "他掉下去了",
+      "literal": [
+        "He fell down"
+      ],
+      "natural": "He fell off"
+    },
+    {
+      "source": "小心悬崖边",
+      "literal": [
+        "Careful cliff side"
+      ],
+      "natural": "Careful the edge"
+    },
+    {
+      "source": "别掉下去",
+      "literal": [
+        "Do not fall down"
+      ],
+      "natural": "Don't fall"
+    },
+    {
+      "source": "把他推下去",
+      "literal": [
+        "Push him down"
+      ],
+      "natural": "Push him off"
+    },
+    {
+      "source": "门开了",
+      "literal": [
+        "Door opened"
+      ],
+      "natural": "Door is open"
+    },
+    {
+      "source": "开门",
+      "literal": [
+        "Open door"
+      ],
+      "natural": "Open the door"
+    },
+    {
+      "source": "他们走传送门了",
+      "literal": [
+        "They walked teleporter"
+      ],
+      "natural": "They took TP"
+    },
+    {
+      "source": "假传送",
+      "literal": [
+        "Fake teleport"
+      ],
+      "natural": "Fake TP"
+    },
+    {
+      "source": "传送门有人",
+      "literal": [
+        "Teleporter has person"
+      ],
+      "natural": "One at TP"
+    },
+    {
+      "source": "上绳索",
+      "literal": [
+        "Go up rope"
+      ],
+      "natural": "Take the rope"
+    },
+    {
+      "source": "打掉通风口的门",
+      "literal": [
+        "Hit away vent door"
+      ],
+      "natural": "Break the vent door"
+    },
+    {
+      "source": "他被击退了",
+      "literal": [
+        "He was repelled"
+      ],
+      "natural": "He got knocked back"
+    },
+    {
+      "source": "他被网住了",
+      "literal": [
+        "He was netted by net"
+      ],
+      "natural": "He's netted"
+    },
+    {
+      "source": "打茧",
+      "literal": [
+        "Hit cocoon"
+      ],
+      "natural": "Shoot the cocoon"
+    },
+    {
+      "source": "我的枪被锁了",
+      "literal": [
+        "My gun was locked"
+      ],
+      "natural": "My gun is jammed"
+    },
+    {
+      "source": "他被标记了",
+      "literal": [
+        "He was marked"
+      ],
+      "natural": "He's marked"
+    },
+    {
+      "source": "我被扫描了",
+      "literal": [
+        "I was scanned"
+      ],
+      "natural": "I got scanned"
+    },
+    {
+      "source": "打掉侦查箭",
+      "literal": [
+        "Hit away recon arrow"
+      ],
+      "natural": "Shoot the dart"
+    },
+    {
+      "source": "无人机在看我",
+      "literal": [
+        "Drone is looking at me"
+      ],
+      "natural": "Drone is watching me"
+    },
+    {
+      "source": "我技能用不了",
+      "literal": [
+        "My skills cannot use"
+      ],
+      "natural": "I can't use abilities"
+    },
+    {
+      "source": "打断他大招",
+      "literal": [
+        "Interrupt his ultimate"
+      ],
+      "natural": "Cancel his ult"
+    },
+    {
+      "source": "别打假身",
+      "literal": [
+        "Do not hit fake body"
+      ],
+      "natural": "Don't shoot the clone"
+    },
+    {
+      "source": "他隐身了",
+      "literal": [
+        "He invisible body"
+      ],
+      "natural": "He's invisible"
+    },
+    {
+      "source": "他会回到这里",
+      "literal": [
+        "He will return to here"
+      ],
+      "natural": "He'll return here"
+    },
+    {
+      "source": "守他回来的点",
+      "literal": [
+        "Guard his return point"
+      ],
+      "natural": "Hold his return spot"
+    },
+    {
+      "source": "他冲进来了",
+      "literal": [
+        "He rushed in"
+      ],
+      "natural": "He dashed in"
+    },
+    {
+      "source": "我被减速了",
+      "literal": [
+        "I was slowed speed"
+      ],
+      "natural": "I'm hindered"
+    },
+    {
+      "source": "毒圈里有人",
+      "literal": [
+        "Poison circle has person"
+      ],
+      "natural": "One in pit"
+    },
+    {
+      "source": "别进毒圈",
+      "literal": [
+        "Do not enter poison circle"
+      ],
+      "natural": "Don't go in pit"
+    },
+    {
+      "source": "他在星界形态",
+      "literal": [
+        "She is in astral shape"
+      ],
+      "natural": "She's in astral form"
+    },
+    {
+      "source": "他本体在这儿",
+      "literal": [
+        "Her main body is here"
+      ],
+      "natural": "Her body is here"
+    },
+    {
+      "source": "炮塔在打我",
+      "literal": [
+        "Turret is hitting me"
+      ],
+      "natural": "Turret is shooting me"
+    },
+    {
+      "source": "绊线触发了",
+      "literal": [
+        "Tripwire triggered"
+      ],
+      "natural": "Trip triggered"
+    },
+    {
+      "source": "摄像头看到我了",
+      "literal": [
+        "Camera saw me"
+      ],
+      "natural": "Cam spotted me"
+    },
+    {
+      "source": "蜂群在包上",
+      "literal": [
+        "Swarm is on bag"
+      ],
+      "natural": "Swarm on spike"
+    },
+    {
+      "source": "打掉封锁装置",
+      "literal": [
+        "Hit away lockdown device"
+      ],
+      "natural": "Shoot lockdown"
+    },
+    {
+      "source": "墙血量低了",
+      "literal": [
+        "Wall blood low"
+      ],
+      "natural": "Wall HP is low"
+    },
+    {
+      "source": "帮我垫一下",
+      "literal": [
+        "Help me pad a bit"
+      ],
+      "natural": "Boost me up"
+    },
+    {
+      "source": "尸体在这儿",
+      "literal": [
+        "Corpse is here"
+      ],
+      "natural": "Body is here"
+    },
+    {
+      "source": "先拉人再下包",
+      "literal": [
+        "First pull person then plant bag"
+      ],
+      "natural": "Rez first, then plant"
+    },
+    {
+      "source": "大狙换位置了",
+      "literal": [
+        "Big sniper changed position"
+      ],
+      "natural": "Op repositioned"
+    },
+    {
+      "source": "位置暴露了",
+      "literal": [
+        "Position exposed"
+      ],
+      "natural": "Position is blown"
+    },
+    {
+      "source": "骗大狙开枪",
+      "literal": [
+        "Cheat big sniper shoot"
+      ],
+      "natural": "Bait the Op shot"
+    },
+    {
+      "source": "左边有枪声",
+      "literal": [
+        "Left has gun sound"
+      ],
+      "natural": "Shots on left"
+    },
+    {
+      "source": "听到技能声了",
+      "literal": [
+        "Heard skill sound"
+      ],
+      "natural": "Heard util"
+    },
+    {
+      "source": "一点动静没有",
+      "literal": [
+        "A little movement none"
+      ],
+      "natural": "Dead quiet"
+    },
+    {
+      "source": "他们可能在蹲",
+      "literal": [
+        "They maybe squatting"
+      ],
+      "natural": "They might be camping"
+    },
+    {
+      "source": "清角落",
+      "literal": [
+        "Clear corner"
+      ],
+      "natural": "Clear corners"
+    },
+    {
+      "source": "下个能守的包",
+      "literal": [
+        "Plant a can-guard bag"
+      ],
+      "natural": "Plant for post-plant"
+    },
+    {
+      "source": "听拆包声",
+      "literal": [
+        "Listen defuse sound"
+      ],
+      "natural": "Listen for defuse"
+    },
+    {
+      "source": "点包骗人",
+      "literal": [
+        "Tap bag cheat people"
+      ],
+      "natural": "Tap to bait"
+    },
+    {
+      "source": "他在硬拆",
+      "literal": [
+        "He is hard defusing"
+      ],
+      "natural": "He's sticking it"
+    },
+    {
+      "source": "时间够拆吗",
+      "literal": [
+        "Time enough defuse"
+      ],
+      "natural": "Enough time to defuse?"
+    },
+    {
+      "source": "他们来不及了",
+      "literal": [
+        "They cannot come in time"
+      ],
+      "natural": "They won't make it"
+    },
+    {
+      "source": "抄近路",
+      "literal": [
+        "Copy near road"
+      ],
+      "natural": "Take shortcut"
+    },
+    {
+      "source": "两面包夹",
+      "literal": [
+        "Two sides wrap attack"
+      ],
+      "natural": "Pinch from both sides"
+    },
+    {
+      "source": "断他们后路",
+      "literal": [
+        "Cut their back road"
+      ],
+      "natural": "Cut off their retreat"
+    },
+    {
+      "source": "他们只能起手枪",
+      "literal": [
+        "They only can buy pistol"
+      ],
+      "natural": "They can only buy pistols"
+    },
+    {
+      "source": "有钱的发一下",
+      "literal": [
+        "Rich ones drop a bit"
+      ],
+      "natural": "Rich players drop"
+    },
+    {
+      "source": "互相发枪",
+      "literal": [
+        "Mutually drop guns"
+      ],
+      "natural": "Drop for each other"
+    },
+    {
+      "source": "这把省一点",
+      "literal": [
+        "This round save a bit"
+      ],
+      "natural": "Save a bit this round"
+    },
+    {
+      "source": "留钱下把",
+      "literal": [
+        "Keep money next round"
+      ],
+      "natural": "Save for next round"
+    },
+    {
+      "source": "叫暂停",
+      "literal": [
+        "Call pause"
+      ],
+      "natural": "Call a timeout"
+    },
+    {
+      "source": "有人掉线了",
+      "literal": [
+        "Someone dropped line"
+      ],
+      "natural": "Someone disconnected"
+    },
+    {
+      "source": "我卡了",
+      "literal": [
+        "I stuck"
+      ],
+      "natural": "I'm lagging"
+    },
+    {
+      "source": "延迟高",
+      "literal": [
+        "Delay high"
+      ],
+      "natural": "High ping"
+    },
+    {
+      "source": "听不清队友",
+      "literal": [
+        "Cannot hear clear teammates"
+      ],
+      "natural": "Can't hear teammates"
+    },
+    {
+      "source": "你麦没开",
+      "literal": [
+        "Your mic not open"
+      ],
+      "natural": "Your mic is muted"
+    },
+    {
+      "source": "大声点",
+      "literal": [
+        "Big voice point"
+      ],
+      "natural": "Speak louder"
+    },
+    {
+      "source": "打字报点",
+      "literal": [
+        "Type report point"
+      ],
+      "natural": "Type callouts"
+    },
+    {
+      "source": "标大狙",
+      "literal": [
+        "Mark big sniper"
+      ],
+      "natural": "Ping the Op"
+    },
+    {
+      "source": "听指挥",
+      "literal": [
+        "Listen command"
+      ],
+      "natural": "Follow the call"
+    },
+    {
+      "source": "换个打法",
+      "literal": [
+        "Change a play method"
+      ],
+      "natural": "Change strat"
+    },
+    {
+      "source": "他们看穿我们了",
+      "literal": [
+        "They saw through us"
+      ],
+      "natural": "They read us"
+    },
+    {
+      "source": "信息错了",
+      "literal": [
+        "Information wrong"
+      ],
+      "natural": "Bad info"
+    },
+    {
+      "source": "报人数",
+      "literal": [
+        "Report person number"
+      ],
+      "natural": "Call numbers"
+    },
+    {
+      "source": "别上头",
+      "literal": [
+        "Do not go on head"
+      ],
+      "natural": "Don't tilt"
+    },
+    {
+      "source": "心态崩了",
+      "literal": [
+        "Mentality collapsed"
+      ],
+      "natural": "Tilted"
+    },
+    {
+      "source": "可惜了",
+      "literal": [
+        "Pity"
+      ],
+      "natural": "Unlucky"
+    },
+    {
+      "source": "没事下一把",
+      "literal": [
+        "No matter next round"
+      ],
+      "natural": "It's fine, next round"
+    },
+    {
+      "source": "别放弃",
+      "literal": [
+        "Do not give up"
+      ],
+      "natural": "Don't give up"
+    },
+    {
+      "source": "能翻盘",
+      "literal": [
+        "Can flip plate"
+      ],
+      "natural": "We can comeback"
+    },
+    {
+      "source": "赛点了",
+      "literal": [
+        "Match point"
+      ],
+      "natural": "Match point"
+    },
+    {
+      "source": "半场了",
+      "literal": [
+        "Half field"
+      ],
+      "natural": "Half time"
+    },
+    {
+      "source": "换边了",
+      "literal": [
+        "Changed side"
+      ],
+      "natural": "Sides swapped"
+    },
+    {
+      "source": "最后一把",
+      "literal": [
+        "Last round"
+      ],
+      "natural": "Last round"
+    },
+    {
+      "source": "差一把晋级",
+      "literal": [
+        "One round from promote"
+      ],
+      "natural": "One win from rank up"
+    },
+    {
+      "source": "先铺垫两把再打真的",
+      "literal": [
+        "first lay bedding two rounds then hit real"
+      ],
+      "natural": "condition them for two rounds, then hit it for real"
+    },
+    {
+      "source": "这把打二层",
+      "literal": [
+        "this round hit second layer"
+      ],
+      "natural": "run the second-layer play this round"
+    },
+    {
+      "source": "局中改打法",
+      "literal": [
+        "middle of round change play style"
+      ],
+      "natural": "change the call mid-round"
+    },
+    {
+      "source": "爆弹前先逼道具",
+      "literal": [
+        "before execute first force utility"
+      ],
+      "natural": "bait their util out before we exec"
+    },
+    {
+      "source": "这把奖励局别换枪",
+      "literal": [
+        "this round bonus round don't change gun"
+      ],
+      "natural": "keep our bonus guns this round, don't upgrade"
+    },
+    {
+      "source": "强起打近点",
+      "literal": [
+        "force buy hit close point"
+      ],
+      "natural": "force buy and take close-range fights"
+    },
+    {
+      "source": "反经济拉开距离打",
+      "literal": [
+        "anti eco pull open distance fight"
+      ],
+      "natural": "play anti-eco at long range"
+    },
+    {
+      "source": "下包后先丢火拖拆",
+      "literal": [
+        "after plant first throw fire drag defuse"
+      ],
+      "natural": "molly the spike first to stall the defuse"
+    },
+    {
+      "source": "回防分两路进",
+      "literal": [
+        "retake split two roads enter"
+      ],
+      "natural": "split the retake from two sides"
+    },
+    {
+      "source": "残局逐个打别一打二",
+      "literal": [
+        "clutch one by one fight don't one hit two"
+      ],
+      "natural": "isolate the 1v1s in the clutch, don't take a 1v2"
+    },
+    {
+      "source": "大招留着连招",
+      "literal": [
+        "ultimate keep combo move"
+      ],
+      "natural": "save ults for the combo"
+    },
+    {
+      "source": "这把打针对",
+      "literal": [
+        "this round hit targeted"
+      ],
+      "natural": "anti-strat them this round"
+    },
+    {
+      "source": "他们转过头了打弱侧",
+      "literal": [
+        "they rotated over head hit weak side"
+      ],
+      "natural": "they over-rotated, hit the weak site"
+    },
+    {
+      "source": "暂停一下重新布置",
+      "literal": [
+        "pause a bit rearrange"
+      ],
+      "natural": "call a timeout and reset the plan"
+    },
+    {
+      "source": "摸后的人等爆弹再动",
+      "literal": [
+        "lurking person wait execute then move"
+      ],
+      "natural": "lurker, move on the exec timing"
+    },
+    {
+      "source": "二号位跟紧补枪",
+      "literal": [
+        "number two position follow tight trade gun"
+      ],
+      "natural": "second man in, stay close to trade"
+    },
+    {
+      "source": "先假爆弹再真打",
+      "literal": [
+        "first fake execute then real hit"
+      ],
+      "natural": "fake the exec first, then hit for real"
+    },
+    {
+      "source": "这把下包拿钱",
+      "literal": [
+        "this round plant take money"
+      ],
+      "natural": "play for the plant money this round"
+    },
+    {
+      "source": "回防道具留好",
+      "literal": [
+        "retake utility keep well"
+      ],
+      "natural": "save your util for the retake"
+    },
+    {
+      "source": "他丝血",
+      "literal": [
+        "He silk blood"
+      ],
+      "natural": "He's one HP"
+    },
+    {
+      "source": "别送了",
+      "literal": [
+        "Do not send"
+      ],
+      "natural": "Stop feeding"
+    },
+    {
+      "source": "稳点打",
+      "literal": [
+        "Stable point hit"
+      ],
+      "natural": "Play it safe"
+    },
+    {
+      "source": "我去卖",
+      "literal": [
+        "I go sell"
+      ],
+      "natural": "I'll bait"
+    },
+    {
+      "source": "对面没烟了",
+      "literal": [
+        "Opposite no smoke"
+      ],
+      "natural": "They're out of smokes"
+    },
+    {
+      "source": "别干拉大狙",
+      "literal": [
+        "Do not dry pull big sniper"
+      ],
+      "natural": "Don't dry peek the Op"
+    },
+    {
+      "source": "等技能好了再打",
+      "literal": [
+        "Wait skills good then hit"
+      ],
+      "natural": "Wait for util before fighting"
+    },
+    {
+      "source": "我去探点",
+      "literal": [
+        "I go explore point"
+      ],
+      "natural": "I'll probe"
+    },
+    {
+      "source": "守好后路",
+      "literal": [
+        "Guard good back road"
+      ],
+      "natural": "Watch our back"
+    },
+    {
+      "source": "我先上",
+      "literal": [
+        "I first up"
+      ],
+      "natural": "I'll go first"
+    },
+    {
+      "source": "我跟你补枪",
+      "literal": [
+        "I follow you supplement gun"
+      ],
+      "natural": "I'll trade you"
+    },
+    {
+      "source": "别摸鱼",
+      "literal": [
+        "Do not touch fish"
+      ],
+      "natural": "Stop slacking"
+    },
+    {
+      "source": "躺赢了",
+      "literal": [
+        "Lie win"
+      ],
+      "natural": "We got carried"
+    },
+    {
+      "source": "带飞我",
+      "literal": [
+        "Bring fly me"
+      ],
+      "natural": "Carry me"
+    },
+    {
+      "source": "这把逆风",
+      "literal": [
+        "This round reverse wind"
+      ],
+      "natural": "We're playing from behind"
+    },
+    {
+      "source": "打消耗战",
+      "literal": [
+        "Hit consume war"
+      ],
+      "natural": "Play for attrition"
+    },
+    {
+      "source": "他们技能真空期了",
+      "literal": [
+        "Their skills vacuum period"
+      ],
+      "natural": "Their util is down"
+    },
+    {
+      "source": "看好窄口",
+      "literal": [
+        "Look good narrow mouth"
+      ],
+      "natural": "Hold the choke"
+    },
+    {
+      "source": "高地有人",
+      "literal": [
+        "High ground has person"
+      ],
+      "natural": "One on high ground"
+    },
+    {
+      "source": "他走捷径了",
+      "literal": [
+        "He walked shortcut"
+      ],
+      "natural": "He took the shortcut"
+    },
+    {
+      "source": "我殿后",
+      "literal": [
+        "I palace behind"
+      ],
+      "natural": "I'll hold the rear"
+    },
+    {
+      "source": "看好侧翼",
+      "literal": [
+        "Look good side wing"
+      ],
+      "natural": "Watch our flank"
+    },
+    {
+      "source": "声东击西",
+      "literal": [
+        "Sound east hit west"
+      ],
+      "natural": "Create a diversion"
+    },
+    {
+      "source": "逐个击破",
+      "literal": [
+        "One by one break"
+      ],
+      "natural": "Pick them off one by one"
+    },
+    {
+      "source": "别挤在一起",
+      "literal": [
+        "Do not squeeze together"
+      ],
+      "natural": "Don't bunch up"
+    },
+    {
+      "source": "站位再散开一点",
+      "literal": [
+        "Stand position more scatter"
+      ],
+      "natural": "Spread out more"
+    },
+    {
+      "source": "复盘一下",
+      "literal": [
+        "Replay plate a bit"
+      ],
+      "natural": "Review the VOD"
+    },
+    {
+      "source": "去练枪",
+      "literal": [
+        "Go practice gun"
+      ],
+      "natural": "Go aim training"
+    },
+    {
+      "source": "反应慢了",
+      "literal": [
+        "Reaction slow"
+      ],
+      "natural": "Slow reaction"
+    },
+    {
+      "source": "好甩枪",
+      "literal": [
+        "Good throw gun"
+      ],
+      "natural": "Nice flick"
+    },
+    {
+      "source": "跳起来打",
+      "literal": [
+        "Jump up hit"
+      ],
+      "natural": "Jump shot"
+    },
+    {
+      "source": "我在观战",
+      "literal": [
+        "I am watching battle"
+      ],
+      "natural": "I'm spectating"
+    },
+    {
+      "source": "看回放",
+      "literal": [
+        "Look replay"
+      ],
+      "natural": "Watch the replay"
+    },
+    {
+      "source": "远了伤害衰减",
+      "literal": [
+        "Far damage decay"
+      ],
+      "natural": "Damage drops off"
+    },
+    {
+      "source": "散布太大了",
+      "literal": [
+        "Spread too big"
+      ],
+      "natural": "Spread is too wide"
+    },
+    {
+      "source": "转移扫射",
+      "literal": [
+        "Transfer spray"
+      ],
+      "natural": "Spray transfer"
+    },
+    {
+      "source": "预瞄拐角",
+      "literal": [
+        "Pre aim corner"
+      ],
+      "natural": "Preaim the corner"
+    },
+    {
+      "source": "先晃身探",
+      "literal": [
+        "First shake body explore"
+      ],
+      "natural": "Shoulder peek first"
+    },
+    {
+      "source": "躲掩体后换弹",
+      "literal": [
+        "Hide cover behind reload"
+      ],
+      "natural": "Reload behind cover"
+    },
+    {
+      "source": "剩一发子弹",
+      "literal": [
+        "Left one bullet"
+      ],
+      "natural": "One bullet left"
+    },
+    {
+      "source": "切刀跑",
+      "literal": [
+        "Cut knife run"
+      ],
+      "natural": "Run with knife"
+    },
+    {
+      "source": "他切刀跑了",
+      "literal": [
+        "He cut knife ran"
+      ],
+      "natural": "He's knife running"
+    },
+    {
+      "source": "人数劣势",
+      "literal": [
+        "Person number disadvantage"
+      ],
+      "natural": "Numbers disadvantage"
+    },
+    {
+      "source": "均势局",
+      "literal": [
+        "Even situation game"
+      ],
+      "natural": "Even fight"
+    },
+    {
+      "source": "僵住了",
+      "literal": [
+        "Stiffed"
+      ],
+      "natural": "It's a stalemate"
+    },
+    {
+      "source": "来回拉锯",
+      "literal": [
+        "Back forth pull saw"
+      ],
+      "natural": "It's back and forth"
     }
   ]
 }
