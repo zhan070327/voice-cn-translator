@@ -1,0 +1,7 @@
+SameFreq 0.7.0 预发布 / Pre-release
+
+新增实验性 Windows 离线语音播报（TTS）。默认关闭，可在详细设置里启用或关闭。
+实体 Windows 扬声器出声、中文连续播报与回声表现，以及真实 GPU 推理仍待验证。完整线上自动更新链路未实测。
+
+Adds experimental offline speech playback (TTS) on Windows. It is off by default and can be enabled or disabled in advanced settings.
+Speaker output, consecutive Chinese playback, echo behavior, and real GPU inference still await hardware testing. The full live update flow has not been tested end to end.
