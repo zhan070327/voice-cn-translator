@@ -32,10 +32,15 @@ class Recognition:
     probability: float | None
 
 
+def cuda_compute_types() -> set[str]:
+    import ctranslate2
+
+    return ctranslate2.get_supported_compute_types("cuda")
+
+
 def cuda_available() -> bool:
     try:
-        import ctranslate2
-        return bool(ctranslate2.get_supported_compute_types("cuda"))
+        return bool(cuda_compute_types())
     except Exception:
         return False
 

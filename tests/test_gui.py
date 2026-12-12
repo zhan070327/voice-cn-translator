@@ -1323,3 +1323,903 @@ def test_startup_waits_for_finished_update_and_offers_recovery(qapp, monkeypatch
         assert "安装器返回错误代码 7" in log.read_text(encoding="utf-8")
     finally:
         window.close()
+
+
+def test_caption_appearance_backup_round_trip_and_legacy(qapp, monkeypatch, tmp_path):
+    import json
+
+    from valorant_translator import config
+    from valorant_translator.ui import app as ui
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    path = tmp_path / "appearance.json"
+    monkeypatch.setattr(ui.QFileDialog, "getSaveFileName", lambda *_: (str(path), ""))
+    monkeypatch.setattr(ui.QFileDialog, "getOpenFileName", lambda *_: (str(path), ""))
+    warnings = []
+    monkeypatch.setattr(ui.QMessageBox, "warning", lambda *args: warnings.append(args[1]))
+    try:
+        window.font_spin.setValue(42)
+        window.opacity_spin.setValue(35)
+        window.original_check.setChecked(False)
+        window.settings.cloud_access_token = "private-token"
+        window.settings.model_dir = "/private/models"
+        window.caption_theme_combo.setCurrentIndex(window.caption_theme_combo.findData("dark"))
+        window._export_caption_appearance()
+        assert json.loads(path.read_text(encoding="utf-8")) == {
+            "format": "samefreq-caption-appearance", "version": 1,
+            "appearance": {"font_size": 42, "overlay_opacity": 35, "show_original": False, "caption_theme": "dark"},
+        }
+
+        window.font_spin.setValue(28)
+        window.opacity_spin.setValue(65)
+        window.original_check.setChecked(True)
+        window.caption_theme_combo.setCurrentIndex(window.caption_theme_combo.findData("light"))
+        window._import_caption_appearance()
+        assert window.caption_theme_combo.currentData() == window.settings.caption_theme == "dark"
+        assert (window.font_spin.value(), window.opacity_spin.value(), window.original_check.isChecked()) == (
+            42, 35, False,
+        )
+        assert window.overlay.settings is window.settings
+        assert Settings.load() == window.settings
+
+        path.write_text('{"font_size": 31, "hotkey": "<alt>+x", "cloud_access_token": "other-token"}',
+                        encoding="utf-8")
+        original_hotkeys = window.settings.hotkey, window.settings.ptt_hotkey
+        window._import_caption_appearance()
+        saved = Settings.load()
+        assert (saved.font_size, saved.overlay_opacity, saved.show_original) == (31, 35, False)
+        assert (saved.hotkey, saved.ptt_hotkey) == original_hotkeys
+        assert (saved.cloud_access_token, saved.model_dir) == ("private-token", "/private/models")
+        assert not warnings
+
+        max_bytes = 1024 * 1024
+        path.write_bytes(b'{"font_size": 32}'.ljust(max_bytes))
+        window._import_caption_appearance()
+        saved = Settings.load()
+        assert saved.font_size == window.font_spin.value() == 32
+
+        original_bytes = config.CONFIG_FILE.read_bytes()
+        for invalid in (b"{", b'{"font_size": 45, "overlay_opacity": true}', b'{"font_size": 61}',
+                        b'{"format": "samefreq-caption-appearance", "version": 2, "appearance": {}}',
+                        b'{"font_size": 45}'.ljust(max_bytes + 1),
+                        b'{"font_size": 45, "unknown": "\xff"}'):
+            path.write_bytes(invalid)
+            window._import_caption_appearance()
+            assert config.CONFIG_FILE.read_bytes() == original_bytes
+            assert (window.font_spin.value(), window.opacity_spin.value(), window.original_check.isChecked()) == (
+                32, 35, False,
+            )
+            assert window.settings == saved
+        assert len(warnings) == 6
+        with pytest.raises(ValueError):
+            window.settings.export_caption_appearance(config.CONFIG_FILE)
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        with pytest.raises(ValueError):
+            Settings(font_size="private-data").export_caption_appearance(path)
+        assert b"private-data" not in path.read_bytes()
+    finally:
+        window.close()
+
+
+@pytest.fixture
+def hotkey_keyboard(monkeypatch):
+    """Keep pynput parsing real when the headless backend aliases modifiers."""
+    import os
+    import sys
+    from enum import Enum
+
+    previous_modules = set(sys.modules)
+    temporary_backend = False
+    try:
+        try:
+            from pynput import keyboard
+        except ImportError:
+            if not sys.platform.startswith("linux") or os.environ.get("DISPLAY"):
+                raise
+            temporary_backend = True
+            monkeypatch.setenv("PYNPUT_BACKEND_KEYBOARD", "dummy")
+            monkeypatch.setenv("PYNPUT_BACKEND_MOUSE", "dummy")
+            from pynput import keyboard
+
+        def parses_distinct_modifiers():
+            names = ("ctrl", "shift", "alt")
+            expected = {keyboard.Key[name] for name in names}
+            if len(expected) != len(names):
+                return False
+            try:
+                return set(keyboard.HotKey.parse("<ctrl>+<shift>+<alt>+T")) == (
+                    expected | {keyboard.KeyCode.from_char("t")}
+                )
+            except ValueError:
+                return False
+
+        if not parses_distinct_modifiers() and keyboard.Key is keyboard._base.Key:
+            # The dummy backend exports the base enum, whose modifier values
+            # are aliases. Replace only the lookup and normalization values
+            # used by HotKey.parse, leaving its parsing logic untouched.
+            modifiers = Enum("TestModifiers", "ctrl shift alt")
+            monkeypatch.setattr(keyboard, "Key", modifiers)
+            monkeypatch.setattr(keyboard, "_NORMAL_MODIFIERS",
+                                {key: key for key in modifiers})
+        assert parses_distinct_modifiers()
+        yield keyboard
+    finally:
+        if temporary_backend:
+            for name in set(sys.modules) - previous_modules:
+                if name == "pynput" or name.startswith("pynput."):
+                    sys.modules.pop(name, None)
+
+
+def test_hotkey_presets_and_manual_validation(qapp, monkeypatch, tmp_path, hotkey_keyboard):
+    from valorant_translator import config
+    from valorant_translator.ui.texts import tr
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    persisted = []
+    restarts = []
+    save = Settings.save
+
+    def track_save(settings):
+        save(settings)
+        persisted.append((settings.hotkey, settings.ptt_hotkey))
+
+    monkeypatch.setattr(Settings, "save", track_save)
+    monkeypatch.setattr(window, "_start_hotkey", lambda: restarts.append(
+        (window.settings.hotkey, window.settings.ptt_hotkey)
+    ))
+    presets = [
+        ("<ctrl>+<shift>+t", "<ctrl>+<shift>+z"),
+        ("<alt>+t", "<alt>+z"),
+        ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z"),
+    ]
+
+    def assert_pair(pair, index):
+        assert (window.hotkey_edit.text(), window.ptt_hotkey_edit.text()) == pair
+        assert (window.settings.hotkey, window.settings.ptt_hotkey) == pair
+        saved = Settings.load()
+        assert (saved.hotkey, saved.ptt_hotkey) == pair
+        assert window.hotkey_preset.currentIndex() == index
+
+    try:
+        assert_pair(presets[0], 0)
+        window.hotkey_preset.setCurrentIndex(1)
+        assert not persisted and not restarts
+        assert (window.settings.hotkey, window.settings.ptt_hotkey) == presets[0]
+        for index in (1, 2, 0):
+            count = len(persisted)
+            window.hotkey_preset.setCurrentIndex(index)
+            window.hotkey_preset.activated.emit(index)
+            assert persisted[count:] == restarts[count:] == [presets[index]]
+            assert_pair(presets[index], index)
+
+        window.hotkey_edit.setText(" <alt>+r ")
+        window.hotkey_edit.editingFinished.emit()
+        custom = ("<alt>+r", presets[0][1])
+        assert_pair(custom, 3)
+        assert window.hotkey_preset.currentText() == tr("app.hotkey_custom")
+        assert persisted[-1] == restarts[-1] == custom
+        window.ptt_hotkey_edit.setText("<alt>+v")
+        window.ptt_hotkey_edit.editingFinished.emit()
+        custom = ("<alt>+r", "<alt>+v")
+        assert_pair(custom, 3)
+        assert persisted[-1] == restarts[-1] == custom
+
+        original_bytes = config.CONFIG_FILE.read_bytes()
+        count = len(persisted)
+        for bad_toggle, bad_talk in (
+            ("<unknown>+r", custom[1]),
+            (custom[0], "  "),
+            (custom[0], "r+<alt>"),
+            (custom[0], "<ctrl>+<alt>+r"),
+            ("<ctrl>+<alt>+v", custom[1]),
+        ):
+            window.hotkey_edit.setText(bad_toggle)
+            window.ptt_hotkey_edit.setText(bad_talk)
+            window.hotkey_edit.editingFinished.emit()
+            assert_pair(custom, 3)
+            assert config.CONFIG_FILE.read_bytes() == original_bytes
+            assert len(persisted) == len(restarts) == count
+            assert window.statusBar().currentMessage() == tr("app.hotkey_invalid")
+
+        def failed_save(_):
+            raise OSError("simulated failed write")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(Settings, "save", failed_save)
+            window.hotkey_preset.setCurrentIndex(1)
+            window.hotkey_preset.activated.emit(1)
+        assert_pair(custom, 3)
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        assert len(persisted) == len(restarts) == count
+        assert window.statusBar().currentMessage() == tr("app.hotkey_save_error")
+    finally:
+        window.close()
+
+
+def test_legacy_invalid_hotkeys_keep_fallback_and_allow_other_saves(qapp, monkeypatch, tmp_path, hotkey_keyboard):
+    from valorant_translator.ui import app as ui
+    from valorant_translator.ui.texts import tr
+
+    start_hotkey = ui.MainWindow._start_hotkey
+    legacy = (" <invalid> ", "")
+    (tmp_path / "settings.json").write_text(
+        '{"hotkey": " <invalid> ", "ptt_hotkey": ""}', encoding="utf-8",
+    )
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    listener = SimpleNamespace(start=lambda: None, stop=lambda: None)
+    statuses = []
+    toggles = []
+    hotkey = hotkey_keyboard.HotKey
+
+    def track_hotkey(keys, callback):
+        toggles.append(keys)
+        return hotkey(keys, callback)
+
+    track_hotkey.parse = hotkey.parse
+    monkeypatch.setattr(hotkey_keyboard, "HotKey", track_hotkey)
+    monkeypatch.setattr(hotkey_keyboard, "Listener", lambda **_: listener)
+    monkeypatch.setattr(window, "_talk_status", statuses.append)
+    try:
+        start_hotkey(window)
+        assert window.hotkey_listener is listener
+        assert toggles == [set(hotkey.parse("<ctrl>+<shift>+t"))]
+        assert statuses == [tr("app.0309"), tr("app.0310")]
+        assert window.hotkey_preset.currentText() == tr("app.hotkey_custom")
+
+        def unexpected_parse(_):
+            pytest.fail("Unchanged legacy shortcuts must not be revalidated")
+
+        monkeypatch.setattr(track_hotkey, "parse", unexpected_parse)
+        window.hotkey_edit.editingFinished.emit()
+        window.ptt_hotkey_edit.editingFinished.emit()
+        window.ptt_hotkey_edit.setText("<staged-unsaved>")
+        window.font_spin.setValue(37)
+        saved = Settings.load()
+        assert saved.font_size == 37
+        assert (saved.hotkey, saved.ptt_hotkey) == (window.settings.hotkey, window.settings.ptt_hotkey) == legacy
+        assert window.hotkey_listener is listener
+    finally:
+        window.close()
+
+
+def test_runtime_selfcheck_stays_read_only_and_ignores_stale_results(qapp, monkeypatch, tmp_path):
+    import socket
+    import threading
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.audio.capture import AudioDevice
+    from valorant_translator.ui.texts import tr
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    window.settings.device_id = "private-capture-id"
+    window.settings.cloud_access_token = "secret-token"
+    window.settings.model_dir = str(tmp_path / "private-model-path")
+    window.settings.save()
+    original_bytes = config.CONFIG_FILE.read_bytes()
+    original_settings = Settings.load()
+    window.pipeline = pipeline = Mock()
+    window._live_caption = "private spoken text"
+    devices = [AudioDevice(window.settings.device_id, "private-device-name", True)]
+    started = threading.Event()
+    release = threading.Event()
+    calls = []
+
+    def enumerate_devices():
+        calls.append(threading.get_ident())
+        started.set()
+        if not release.wait(5):
+            raise TimeoutError("test did not release enumeration")
+        return devices
+
+    monkeypatch.setattr(window, "_enumerate_audio_devices", enumerate_devices)
+    monkeypatch.setattr(window, "_torch_version_ok", Mock(side_effect=RuntimeError("private torch exception")))
+    save = Mock(side_effect=AssertionError("self-check wrote configuration"))
+    network = Mock(side_effect=AssertionError("self-check accessed network"))
+    monkeypatch.setattr(Settings, "save", save)
+    monkeypatch.setattr(socket.socket, "connect", network)
+    apply_devices = Mock(side_effect=AssertionError("self-check applied devices"))
+    monkeypatch.setattr(window, "_apply_devices", apply_devices)
+    try:
+        window.tabs.setCurrentWidget(window.runtime_page)
+        window.selfcheck_button.click()
+        assert started.wait(3)
+        token = window._selfcheck_pending[0]
+        window._start_selfcheck()
+        window.bridge.selfcheck_done.emit(object(), (("whisper", "ready"),))
+        assert not window.selfcheck_button.isEnabled()
+        assert window.selfcheck_result.text() == tr("selfcheck.running")
+        assert calls != [threading.get_ident()] and len(calls) == 1
+
+        window.settings.microphone_id = "private-disconnected-mic-id"
+        release.set()
+        assert _wait_for(window.selfcheck_button.isEnabled)
+        assert window.selfcheck_result.text() == tr("selfcheck.selection_changed")
+        window.settings.microphone_id = original_settings.microphone_id
+
+        window.selfcheck_button.click()
+        window.bridge.selfcheck_done.emit(token, (("whisper", "ready"),))
+        assert _wait_for(window.selfcheck_button.isEnabled)
+        report = window.selfcheck_result.text()
+        assert len(report.splitlines()) == 6
+        for item, status in (("capture", "ready"), ("microphone", "not_set"), ("torch", "error"),
+                             ("cuda", "cuda_not_selected")):
+            assert tr("selfcheck.line", item=tr(f"selfcheck.item.{item}"),
+                      status=tr(f"selfcheck.status.{status}")) in report
+        for sentinel in ("private", "secret-token", str(tmp_path)):
+            assert sentinel not in report
+
+        assert len(calls) == 2
+        assert window.pipeline is pipeline and pipeline.mock_calls == []
+        assert window._live_caption == "private spoken text"
+        assert window.settings == original_settings
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        save.assert_not_called()
+        network.assert_not_called()
+        apply_devices.assert_not_called()
+        window._torch_version_ok.assert_called_with(metadata_only=True)
+    finally:
+        release.set()
+        window.pipeline = None
+        window.close()
+
+
+@pytest.mark.parametrize(("game", "opacity", "baseline"), [
+    ("valorant", 65, "9f5944eab8dabd83a8b52196e54e764ba0db7670cbf21ddce68966292d54fedd"),
+    ("cs2", 0, "e1f0e0e544ed4da1a371804147f08a3a5ff2a61c130b0c35334a6ad74b6b3891"),
+    ("apex", 100, "458d51b74d86790e886407db8d7a2741fbff3c1aa220d4117a8182bf8fba90b0"),
+])
+def test_follow_game_caption_theme_matches_baseline(qapp, monkeypatch, game, opacity, baseline):
+    from hashlib import sha256
+
+    from valorant_translator.ui import overlay
+
+    # Recorded against b9ba3a9 with a fixed font string for cross-platform QSS parity.
+    monkeypatch.setattr(overlay, "display_style", lambda: "BASELINE_FONT_STYLE")
+    widget = SubtitleOverlay(Settings(game=game, overlay_opacity=opacity))
+    try:
+        assert all(sha256(row[0].styleSheet().encode()).hexdigest() == baseline for row in widget.rows)
+    finally:
+        widget.close()
+
+
+def test_caption_theme_persistence_import_and_rollback(qapp, monkeypatch, tmp_path):
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.ui import app as ui, tokens
+
+    settings_file = tmp_path / "settings.json"
+    settings_file.write_text('{"caption_theme": ["unknown"], "font_size": 35}', encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    path = tmp_path / "appearance.json"
+    monkeypatch.setattr(ui.QFileDialog, "getOpenFileName", lambda *_: (str(path), ""))
+    warning = Mock()
+    monkeypatch.setattr(ui.QMessageBox, "warning", warning)
+    overlay = window.overlay
+    overlay.add_subtitle("Caption sentinel", "Original sentinel", duration=60)
+    entries = list(overlay.entries)
+    window.pipeline = Mock()
+    main_style = window.styleSheet()
+    state = (overlay.pos(), overlay.size(), window.settings.overlay_opacity, window.settings.click_through)
+    saved_themes = []
+    save = Settings.save
+
+    def track_save(settings):
+        save(settings)
+        saved_themes.append(settings.caption_theme)
+
+    monkeypatch.setattr(Settings, "save", track_save)
+
+    def choose(theme):
+        window.caption_theme_combo.setCurrentIndex(window.caption_theme_combo.findData(theme))
+
+    def assert_theme(theme):
+        assert window.caption_theme_combo.currentData() == window.settings.caption_theme == theme
+        assert Settings.load().caption_theme == theme
+        assert window.overlay is overlay and overlay.entries == entries
+        assert window.styleSheet() == main_style
+        assert (overlay.pos(), overlay.size(), window.settings.overlay_opacity, window.settings.click_through) == state
+        assert window.pipeline.mock_calls == []
+        if theme in tokens.CAPTION_PALETTES:
+            palette = tokens.CAPTION_PALETTES[theme]
+            assert f"background: {palette.background};" in overlay.rows[0][0].styleSheet()
+            assert f"color: {palette.text};" in overlay.rows[0][0].styleSheet()
+
+    def write_v1(**extra):
+        path.write_text(json.dumps({
+            "format": "samefreq-caption-appearance", "version": 1,
+            "appearance": {"font_size": 36, "overlay_opacity": state[2], "show_original": True, **extra},
+        }), encoding="utf-8")
+
+    try:
+        assert_theme("game")
+        assert window.font_spin.value() == 35
+        for theme in ("dark", "light", "high_contrast", "game"):
+            choose(theme)
+            assert_theme(theme)
+        assert saved_themes == ["dark", "light", "high_contrast", "game"]
+
+        write_v1(caption_theme="light")
+        window._import_caption_appearance()
+        assert_theme("light")
+        assert window.font_spin.value() == 36
+        assert saved_themes[-1:] == ["light"] and len(saved_themes) == 5
+
+        write_v1()
+        window._import_caption_appearance()
+        path.write_text('{"font_size": 37}', encoding="utf-8")
+        window._import_caption_appearance()
+        assert window.font_spin.value() == 37
+        assert_theme("light")
+        assert saved_themes[5:] == ["light", "light"]
+
+        original_bytes = config.CONFIG_FILE.read_bytes()
+        write_v1(caption_theme="private-invalid-value")
+        window._import_caption_appearance()
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        assert window.font_spin.value() == 37
+        assert_theme("light")
+        assert warning.call_count == 1
+
+        with monkeypatch.context() as patch:
+            patch.setattr(config, "_write_json", Mock(side_effect=OSError("write failure")))
+            choose("dark")
+            assert_theme("light")
+            write_v1(caption_theme="high_contrast")
+            window._import_caption_appearance()
+            assert_theme("light")
+        assert config.CONFIG_FILE.read_bytes() == original_bytes
+        assert window.font_spin.value() == 37
+        assert saved_themes[5:] == ["light", "light"]
+        assert warning.call_count == 2
+    finally:
+        window.pipeline = None
+        window.close()
+
+
+def test_caption_theme_opaque_palette_contrast():
+    from valorant_translator.ui.tokens import CAPTION_PALETTES
+
+    def luminance(color):
+        rgb = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in rgb]
+        return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722), strict=True))
+
+    for theme in ("light", "high_contrast"):
+        colors = CAPTION_PALETTES[theme]
+        for ink, surface in ((colors.text, colors.background), (colors.muted, colors.background),
+                             (colors.text, colors.panel)):
+            low, high = sorted((luminance(ink), luminance(surface)))
+            assert (high + 0.05) / (low + 0.05) >= 7
+
+
+def test_named_hotkey_profiles_load_without_rewriting(tmp_path, monkeypatch):
+    import json
+
+    from valorant_translator import config
+
+    path = tmp_path / "settings.json"
+    monkeypatch.setattr(config, "APP_DIR", tmp_path)
+    monkeypatch.setattr(config, "CONFIG_FILE", path)
+    pair = ["<alt>+t", "<alt>+z"]
+    data = {"hotkey": pair[0], "ptt_hotkey": pair[1], "font_size": 41}
+
+    def load():
+        previous = json.dumps(data).encode()
+        path.write_bytes(previous)
+        settings = Settings.load()
+        assert path.read_bytes() == previous
+        assert [settings.hotkey, settings.ptt_hotkey] == pair
+        assert settings.font_size == 41
+        return settings
+
+    old = load()
+    assert old.hotkey_profiles == {} and not old.active_hotkey_profile
+    data.update(hotkey_profiles={
+        "": pair, "x" * 33: pair, "Alt+T/Z": pair, "自定义": pair, "broken": {},
+        "bad length": [pair[0]], "bad type": [pair[0], 42], "empty chord": [pair[0], " "],
+        " Main ": pair, "MAIN": ["a", "z"], "Only structural": ["<unknown>", "z"],
+        **{f"Profile {i}": pair for i in range(25)},
+    }, active_hotkey_profile=" Main ")
+    settings = load()
+    assert settings.active_hotkey_profile == "Main"
+    assert list(settings.hotkey_profiles) == ["Main", "Only structural", *(f"Profile {i}" for i in range(18))]
+    data["active_hotkey_profile"] = "Only structural"
+    assert not load().active_hotkey_profile
+    data["hotkey_profiles"] = []
+    assert load().hotkey_profiles == {}
+
+
+def test_named_hotkey_profiles_save_switch_delete_and_restart(qapp, monkeypatch, tmp_path, hotkey_keyboard):
+    from unittest.mock import Mock
+
+    from valorant_translator.ui import app as ui
+    from valorant_translator.ui.texts import tr
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    prompt = Mock()
+    monkeypatch.setattr(ui.QInputDialog, "getItem", prompt)
+    listener = Mock()
+    monkeypatch.setattr(window, "_start_hotkey", listener)
+    defaults = ["<ctrl>+<shift>+t", "<ctrl>+<shift>+z"]
+    alt = ["<alt>+t", "<alt>+z"]
+
+    def choose(name):
+        index = window.hotkey_profile.findData(name)
+        assert index >= 0
+        window.hotkey_profile.setCurrentIndex(index)
+        window.hotkey_profile.activated.emit(index)
+
+    def save(name):
+        prompt.return_value = name, True
+        window._save_hotkey_profile()
+
+    def state(name, pair):
+        assert window.hotkey_profile.currentData() == window.settings.active_hotkey_profile == name
+        assert [window.hotkey_edit.text(), window.ptt_hotkey_edit.text()] == pair
+        assert [window.settings.hotkey, window.settings.ptt_hotkey] == pair
+        assert Settings.load() == window.settings
+
+    try:
+        save("  First  ")
+        save("同" * 32)
+        state("同" * 32, defaults)
+        assert window.settings.hotkey_profiles == {"First": defaults, "同" * 32: defaults}
+        for name, notice in (("first", "duplicate"), (" ", "invalid_name"),
+                             ("a" * 33, "invalid_name"), ("Alt+T / Alt+Z", "invalid_name")):
+            save(name)
+            state("同" * 32, defaults)
+            assert window.statusBar().currentMessage() == tr(f"app.hotkey_profile_{notice}")
+
+        choose("First")
+        state("First", defaults)
+        listener.assert_not_called()
+        window.hotkey_preset.activated.emit(0)
+        state("", defaults)
+        listener.assert_not_called()
+        window.hotkey_preset.activated.emit(1)
+        state("", alt)
+        assert listener.call_count == 1
+        save("Second")
+        state("Second", alt)
+        assert listener.call_count == 1
+        choose("First")
+        state("First", defaults)
+        assert listener.call_count == 2
+        window.hotkey_edit.setText("<alt>+r")
+        window.hotkey_edit.editingFinished.emit()
+        state("", ["<alt>+r", defaults[1]])
+        assert listener.call_count == 3
+        choose("Second")
+        state("Second", alt)
+        assert listener.call_count == 4
+
+        reopened = _launch_upgrade_preview(monkeypatch, tmp_path)
+        try:
+            assert reopened.hotkey_profile.currentData() == "Second"
+            assert reopened.hotkey_edit.text() == alt[0]
+        finally:
+            reopened.close()
+        prompt.return_value = "Second", True
+        window._delete_hotkey_profile()
+        state("", alt)
+        assert "Second" not in window.settings.hotkey_profiles
+        assert listener.call_count == 4
+
+        for index in range(18):
+            save(f"Profile {index}")
+        assert len(window.settings.hotkey_profiles) == 20
+        save("Overflow")
+        state("Profile 17", alt)
+        assert len(window.settings.hotkey_profiles) == 20
+        assert window.statusBar().currentMessage() == tr("app.hotkey_profile_limit")
+        assert listener.call_count == 4
+    finally:
+        window.close()
+
+
+@pytest.mark.parametrize("operation", ["save", "switch", "delete"])
+def test_named_hotkey_profile_write_failure_rolls_back(qapp, monkeypatch, tmp_path, hotkey_keyboard, operation):
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.ui import app as ui
+    from valorant_translator.ui.texts import tr
+
+    path = tmp_path / "settings.json"
+    alt = ["<alt>+t", "<alt>+z"]
+    path.write_text(json.dumps({
+        "hotkey": alt[0], "ptt_hotkey": alt[1], "active_hotkey_profile": "A",
+        "hotkey_profiles": {"A": alt, "B": ["<ctrl>+t", "<ctrl>+z"]},
+    }), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    listener = Mock()
+    monkeypatch.setattr(window, "_start_hotkey", listener)
+    original = path.read_bytes()
+    original_settings = Settings.load()
+
+    def choose(name):
+        index = window.hotkey_profile.findData(name)
+        window.hotkey_profile.setCurrentIndex(index)
+        window.hotkey_profile.activated.emit(index)
+
+    def unchanged():
+        assert path.read_bytes() == original and window.settings == original_settings
+        assert window.hotkey_profile.currentData() == "A"
+        assert [window.hotkey_edit.text(), window.ptt_hotkey_edit.text()] == alt
+        listener.assert_not_called()
+
+    try:
+        write = Mock(side_effect=OSError("injected atomic write failure"))
+        monkeypatch.setattr(config, "_write_json", write)
+        if operation == "switch":
+            choose("B")
+        else:
+            monkeypatch.setattr(ui.QInputDialog, "getItem", lambda *_, **__: ("New" if operation == "save" else "A", True))
+            if operation == "save":
+                window._save_hotkey_profile()
+            else:
+                window._delete_hotkey_profile()
+        unchanged()
+        write.assert_called_once()
+        assert window.statusBar().currentMessage() == tr("app.hotkey_save_error")
+    finally:
+        window.close()
+
+
+def test_named_hotkey_profile_visibility_is_read_only(qapp, monkeypatch, tmp_path, hotkey_keyboard):
+    import builtins
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator.ui.texts import tr
+
+    path = tmp_path / "settings.json"
+    profiles = {
+        "Bad syntax": ["<unknown>", "z"],
+        "Toggle subset": ["<alt>+t", "<ctrl>+<alt>+t"],
+        "Talk subset": ["<ctrl>+<alt>+z", "<alt>+z"],
+        "Good": ["<alt>+t", "<alt>+z"],
+    }
+    path.write_text(json.dumps({
+        "hotkey": "<unknown>", "ptt_hotkey": "z", "active_hotkey_profile": "Bad syntax",
+        "hotkey_profiles": profiles,
+    }), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    restart = Mock()
+    monkeypatch.setattr(window, "_start_hotkey", restart)
+    original = path.read_bytes()
+
+    def names():
+        return [window.hotkey_profile.itemData(i) for i in range(window.hotkey_profile.count())]
+
+    def unchanged():
+        assert path.read_bytes() == original
+        assert window.settings.hotkey_profiles == profiles
+        assert window.settings.active_hotkey_profile == "Bad syntax"
+        assert (window.hotkey_edit.text(), window.ptt_hotkey_edit.text()) == ("<unknown>", "z")
+        restart.assert_not_called()
+
+    try:
+        assert names() == ["", "Good"]
+        assert window.hotkey_profile.currentData() == ""
+        unchanged()
+
+        original_import = builtins.__import__
+
+        def without_pynput(name, *args, **kwargs):
+            if name == "pynput":
+                raise ImportError("injected unavailable parser")
+            return original_import(name, *args, **kwargs)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(builtins, "__import__", without_pynput)
+            window._sync_hotkey_inputs()
+            assert names() == ["", *profiles]
+            assert window.hotkey_profile.toolTip() == tr("app.hotkey_profiles_unverified")
+            index = window.hotkey_profile.findData("Good")
+            window.hotkey_profile.setCurrentIndex(index)
+            window.hotkey_profile.activated.emit(index)
+            assert window.statusBar().currentMessage() == tr("app.hotkey_validation_unavailable")
+            unchanged()
+
+        window._sync_hotkey_inputs()
+        assert names() == ["", "Good"]
+        assert window.hotkey_profile.toolTip() == ""
+        index = window.hotkey_profile.findData("Good")
+        window.hotkey_profile.setCurrentIndex(index)
+        window.hotkey_profile.activated.emit(index)
+        saved = Settings.load()
+        assert saved.active_hotkey_profile == "Good"
+        assert saved.hotkey_profiles == profiles
+        assert [saved.hotkey, saved.ptt_hotkey] == profiles["Good"]
+        restart.assert_called_once_with()
+    finally:
+        window.close()
+
+
+def test_caption_frame_geometry_defaults_scaling_and_work_area():
+    from PySide6.QtCore import QSize
+
+    from valorant_translator.ui.overlay import caption_frame_geometry
+
+    screen = QRect(0, 0, 1920, 1080)
+    work = QRect(0, 40, 1920, 1040)
+    for scale, size in ((50, (380, 80)), (100, (760, 160)), (150, (1140, 240))):
+        assert caption_frame_geometry(screen, work, QPoint(80, 80), scale, QSize(0, 0)) == QRect(80, 80, *size)
+    assert caption_frame_geometry(screen, work, QPoint(0, 0), 100, QSize(0, 0)) == QRect(0, 40, 760, 160)
+
+    second = QRect(-1000, -300, 1000, 700)
+    inset = QRect(-970, -280, 970, 650)
+    assert caption_frame_geometry(second, inset, QPoint(50, 40), 100, QSize(0, 0)) == QRect(-950, -260, 760, 130)
+    assert caption_frame_geometry(second, inset, QPoint(900, 670), 100, QSize(8, 30)) == QRect(-768, 210, 760, 130)
+    for size, expected in (((400, 300), (240, 80)), ((800, 600), (320, 80))):
+        area = QRect(0, 0, *size)
+        assert caption_frame_geometry(area, area, QPoint(), 50, QSize(0, 0)).size() == QSize(*expected)
+    decorated = QRect(0, 0, 245, 95)
+    assert caption_frame_geometry(decorated, decorated, QPoint(40, 40), 50, QSize(10, 30)) == QRect(0, 0, 235, 65)
+    tiny = QRect(-42, 13, 41, 27)
+    assert caption_frame_geometry(second, tiny, QPoint(999, 999), 150, QSize(0, 0)) == tiny
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(True, 100), ("75", 100), (75.0, 100), (None, 100),
+                                               (49, 100), (151, 100), (50, 50), (150, 150)])
+def test_caption_frame_scale_load_is_strict(tmp_path, monkeypatch, raw, expected):
+    import json
+
+    from valorant_translator import config
+
+    file = tmp_path / "settings.json"
+    monkeypatch.setattr(config, "CONFIG_FILE", file)
+    original = json.dumps({"caption_frame_scale": raw, "overlay_x": -50, "caption_theme": "light"}).encode()
+    file.write_bytes(original)
+    saved = Settings.load()
+    assert (saved.caption_frame_scale, saved.overlay_x, saved.caption_theme) == (expected, -50, "light")
+    assert file.read_bytes() == original
+
+
+def test_caption_frame_scale_applies_to_live_overlay_and_rolls_back(qapp, monkeypatch, tmp_path):
+    import json
+    from unittest.mock import Mock
+
+    from valorant_translator import config
+    from valorant_translator.ui.texts import tr
+
+    file = tmp_path / "settings.json"
+    file.write_text(json.dumps({
+        "overlay_x": 50, "overlay_y": 60, "overlay_screen": 99, "caption_theme": "light",
+        "overlay_opacity": 47, "normal_window": False, "click_through": True,
+    }), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    overlay = window.overlay
+    overlay.add_subtitle("Caption text", "Original text", duration=60, reverse=True)
+    entries = list(overlay.entries)
+    window.pipeline = Mock(settings=SimpleNamespace())
+    scale = window.caption_frame_scale_spin
+    screen = qapp.screens()[0]
+    work = screen.availableGeometry()
+    base_width = min(760, max(320, int(work.width() * 0.8)))
+    base_height = min(160, max(100, int(work.height() * 0.2)))
+    initial_pos = screen.geometry().topLeft() + QPoint(50, 60)
+    panel, _, _, _, copy, _ = overlay.rows[-1]
+    qapp.processEvents()
+    initial_panel_width = panel.width()
+    palette = overlay.rows[-1][0].styleSheet()
+    try:
+        assert scale.value() == 100
+        assert overlay.isVisible() and panel.isVisible()
+        assert (overlay.width(), overlay.height(), overlay.pos()) == (base_width, base_height, initial_pos)
+        assert overlay.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        assert not copy.isVisible()
+
+        scale.setValue(50)
+        qapp.processEvents()
+        assert (overlay.width(), overlay.height()) == (max(240, round(base_width / 2)),
+                                                       max(80, round(base_height / 2)))
+        assert panel.width() < initial_panel_width
+        window.font_spin.setValue(32)
+        assert (overlay.width(), overlay.height()) == (max(240, round(base_width / 2)),
+                                                       max(80, round(base_height / 2)))
+        assert overlay.entries == entries and overlay.label.text() == "Caption text"
+        assert overlay.pos() == initial_pos
+        assert "#F5F5F5" in palette and "#F5F5F5" in panel.styleSheet()
+        assert overlay.testAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        assert not copy.isVisible()
+        saved = Settings.load()
+        assert (saved.caption_frame_scale, saved.font_size, saved.caption_theme, saved.overlay_opacity) == (
+            50, 32, "light", 47,
+        )
+        assert (saved.overlay_screen, saved.overlay_x, saved.overlay_y) == (99, 50, 60)
+        assert window.pipeline.mock_calls == []
+
+        appearance = tmp_path / "appearance.json"
+        window.settings.export_caption_appearance(appearance)
+        assert "caption_frame_scale" not in json.loads(appearance.read_text())["appearance"]
+        appearance.write_text('{"font_size": 33, "caption_frame_scale": 150}', encoding="utf-8")
+        window.settings.import_caption_appearance(appearance)
+        assert window.settings.caption_frame_scale == Settings.load().caption_frame_scale == 50
+
+        original = config.CONFIG_FILE.read_bytes()
+        previous_geometry = overlay.geometry()
+        with monkeypatch.context() as patch:
+            write = Mock(side_effect=OSError("injected write failure"))
+            patch.setattr(config, "_write_json", write)
+            scale.setValue(150)
+            write.assert_called_once()
+        assert scale.value() == window.settings.caption_frame_scale == 50
+        assert overlay.geometry() == previous_geometry and overlay.entries == entries
+        assert config.CONFIG_FILE.read_bytes() == original
+        assert window.statusBar().currentMessage() == tr("app.caption_frame_scale_save_error")
+
+        reopened = _launch_upgrade_preview(monkeypatch, tmp_path)
+        try:
+            assert reopened.caption_frame_scale_spin.value() == 50
+            assert reopened.settings.caption_theme == "light" and reopened.font_spin.value() == 33
+            assert reopened.overlay.size() == overlay.size()
+        finally:
+            reopened.close()
+    finally:
+        window.pipeline = None
+        window.close()
+
+
+def test_caption_frame_drag_saves_screen_relative_coordinates(qapp, monkeypatch, tmp_path):
+    from PySide6.QtGui import QGuiApplication
+
+    from valorant_translator import config
+
+    left = SimpleNamespace(geometry=lambda: QRect(-1100, -200, 1100, 800),
+                           availableGeometry=lambda: QRect(-1070, -160, 1070, 760))
+    right = SimpleNamespace(geometry=lambda: QRect(0, 0, 1280, 800),
+                            availableGeometry=lambda: QRect(0, 0, 1280, 800))
+    monkeypatch.setattr(QGuiApplication, "screens", lambda: [right, left])
+    monkeypatch.setattr(config, "APP_DIR", tmp_path)
+    monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "settings.json")
+    settings = Settings(overlay_screen=-1, normal_window=False)
+    overlay = SubtitleOverlay(settings)
+    try:
+        assert overlay.pos() == QPoint(80, 80)
+        overlay.move(-1090, -180)
+        overlay.drag_anchor = QPoint(0, 0)
+        overlay.mouseReleaseEvent(None)
+        assert (settings.overlay_screen, settings.overlay_x, settings.overlay_y) == (1, 10, 20)
+        assert overlay.pos() == QPoint(-1070, -160)
+        saved = Settings.load()
+        assert (saved.overlay_screen, saved.overlay_x, saved.overlay_y) == (1, 10, 20)
+    finally:
+        overlay.close()
+
+
+@pytest.mark.parametrize(("saved_index", "display_index"), [(99, 1), (-1, 0), ("1", 0), (True, 0)])
+def test_caption_frame_screen_fallback_matches_selector_without_persisting(
+        qapp, monkeypatch, tmp_path, saved_index, display_index):
+    import json
+
+    from PySide6.QtGui import QGuiApplication
+
+    screen_areas = [QRect(0, 0, 1280, 800), QRect(-1100, -200, 1100, 800)]
+    screens = [
+        SimpleNamespace(name=lambda: "Display", geometry=lambda area=area: area,
+                        availableGeometry=lambda area=area: area.adjusted(0, 40, 0, 0))
+        for area in screen_areas
+    ]
+    monkeypatch.setattr(QGuiApplication, "screens", lambda: screens)
+    file = tmp_path / "settings.json"
+    file.write_text(json.dumps({"overlay_screen": saved_index, "normal_window": False}), encoding="utf-8")
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    expected = screen_areas[display_index].topLeft() + QPoint(80, 80)
+    try:
+        assert window.screen_combo.currentData() == display_index
+        assert window.overlay.pos() == expected
+        window.font_spin.setValue(37)
+        assert window.overlay.pos() == expected
+        assert window.screen_combo.currentData() == display_index
+        persisted = json.loads(file.read_text(encoding="utf-8"))
+        assert type(persisted["overlay_screen"]) is type(saved_index)
+        assert persisted["overlay_screen"] == saved_index
+        assert (persisted["overlay_x"], persisted["overlay_y"]) == (80, 80)
+    finally:
+        window.close()

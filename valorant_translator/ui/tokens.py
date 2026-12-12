@@ -36,6 +36,23 @@ WARNING = "#F1BF66"
 ERROR = "#FF8585"
 INFO = "#82BAEA"
 
+
+@dataclass(frozen=True)
+class CaptionPalette:
+    background: str
+    panel: str
+    text: str
+    muted: str
+    edge: str
+    accent: str
+
+
+CAPTION_PALETTES = {
+    "dark": CaptionPalette("#111214", "#25282D", TEXT, MUTED, EDGE, INFO),
+    "light": CaptionPalette("#F5F5F5", "#E5EAF0", "#111214", "#353D47", "#536171", "#1C548B"),
+    "high_contrast": CaptionPalette("#000000", "#141414", "#FFFFFF", "#FFEA70", "#FFFFFF", "#FFEA70"),
+}
+
 BODY_FONT = "Microsoft YaHei UI"
 NUMBER_FONT = "Consolas"
 NUMBER_STACK = f'"{NUMBER_FONT}", "Menlo", "DejaVu Sans Mono", "monospace"'

@@ -5,12 +5,12 @@ import sys
 import time
 from dataclasses import dataclass
 
-from PySide6.QtCore import QPoint, Qt, QTimer, Signal
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QGuiApplication, QPalette
 from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsOpacityEffect, QHBoxLayout,
                                QLabel, QSizePolicy, QVBoxLayout, QWidget)
 
-from valorant_translator.config import Settings
+from valorant_translator.config import DEFAULT_CAPTION_FRAME_SCALE, Settings
 from valorant_translator.ui import tokens as t
 from valorant_translator.ui.fonts import display_style, track_caption
 from valorant_translator.ui.glass import GlassButton, accent_ink, glass_fill, rgba
@@ -24,6 +24,29 @@ class Caption:
     expires: float
     reverse: bool
     always_bilingual: bool = False
+
+
+def overlay_screen_index(saved_index: int, count: int) -> int:
+    if type(saved_index) is not int or saved_index < 0:
+        return 0
+    return min(saved_index, max(0, count - 1))
+
+
+def caption_frame_geometry(screen: QRect, work_area: QRect, offset: QPoint, scale: int,
+                           decorations: QSize) -> QRect:
+    """Compute the client size and the global top-left of the window frame."""
+    base_width = min(760, max(320, int(work_area.width() * 0.8)))
+    base_height = min(160, max(100, int(work_area.height() * 0.2)))
+    scaled_width = max(240, round(base_width * scale / DEFAULT_CAPTION_FRAME_SCALE))
+    scaled_height = max(80, round(base_height * scale / DEFAULT_CAPTION_FRAME_SCALE))
+    width = max(1, min(scaled_width, work_area.width() - decorations.width()))
+    height = max(1, min(scaled_height, work_area.height() - decorations.height()))
+    requested = screen.topLeft() + offset
+    right = work_area.x() + work_area.width() - width - decorations.width()
+    bottom = work_area.y() + work_area.height() - height - decorations.height()
+    x = max(work_area.x(), min(requested.x(), right))
+    y = max(work_area.y(), min(requested.y(), bottom))
+    return QRect(x, y, width, height)
 
 
 class SubtitleOverlay(QWidget):
@@ -59,13 +82,20 @@ class SubtitleOverlay(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, self.settings.click_through)
         self._native_click_through(self.settings.click_through)
         self._native_topmost()
+        self.apply_frame_geometry()
+
+    def apply_frame_geometry(self) -> None:
         screens = QGuiApplication.screens()
         if screens:
-            screen = screens[min(self.settings.overlay_screen, len(screens) - 1)]
-            available = screen.availableGeometry()
-            self.setFixedSize(min(760, max(320, int(available.width() * 0.8))),
-                              min(160, max(100, int(available.height() * 0.2))))
-            self.move(screen.geometry().topLeft() + QPoint(self.settings.overlay_x, self.settings.overlay_y))
+            screen = screens[overlay_screen_index(self.settings.overlay_screen, len(screens))]
+            work_area = screen.availableGeometry()
+            if not work_area.isEmpty():
+                target = caption_frame_geometry(
+                    screen.geometry(), work_area, QPoint(self.settings.overlay_x, self.settings.overlay_y),
+                    self.settings.caption_frame_scale, self.frameGeometry().size() - self.size(),
+                )
+                self.setFixedSize(target.size())
+                self.move(target.topLeft())
         self._render()
 
     def _row(self, host):
@@ -111,22 +141,25 @@ class SubtitleOverlay(QWidget):
             palette = self.palette()
             palette.setColor(QPalette.ColorRole.Window, QColor(skin.background))
             self.setPalette(palette)
-        line = accent_ink(self.settings.accent)
+        colors = t.CAPTION_PALETTES.get(self.settings.caption_theme)
+        if colors is None:
+            colors = t.CaptionPalette(skin.background, skin.panel, t.TEXT, t.MUTED, t.EDGE,
+                                      accent_ink(self.settings.accent))
         alpha = max(0, min(255, round(self.settings.overlay_opacity * 2.55)))
         display = display_style()
         style = f"""
-            QFrame#captionCard {{ background: {glass_fill(skin.panel, alpha) if alpha else "transparent"};
-                border: 1px solid {rgba(t.MUTED, t.GLASS_RIM_ALPHA)};
-                border-top-color: {rgba(t.MUTED, t.GLASS_HIGHLIGHT_ALPHA)};
-                border-left-color: {line}; border-radius: {t.RADIUS}px; }}
-            QFrame#captionBacking {{ background: {skin.background}; border-radius: {t.CONTROL_RADIUS}px; }}
-            QLabel {{ font-family: "{t.BODY_FONT}"; background: transparent; color: {t.MUTED};
+            QFrame#captionCard {{ background: {glass_fill(colors.panel, alpha) if alpha else "transparent"};
+                border: 1px solid {rgba(colors.muted, t.GLASS_RIM_ALPHA)};
+                border-top-color: {rgba(colors.muted, t.GLASS_HIGHLIGHT_ALPHA)};
+                border-left-color: {colors.accent}; border-radius: {t.RADIUS}px; }}
+            QFrame#captionBacking {{ background: {colors.background}; border-radius: {t.CONTROL_RADIUS}px; }}
+            QLabel {{ font-family: "{t.BODY_FONT}"; background: transparent; color: {colors.muted};
                 font-size: {t.CAPTION}px; }}
-            QLabel#captionTranslation {{ color: {t.TEXT}; {display}
+            QLabel#captionTranslation {{ color: {colors.text}; {display}
                 font-size: {self.settings.font_size}px; }}
-            QPushButton {{ background: {skin.panel}; color: {t.TEXT}; border: 1px solid {t.EDGE};
+            QPushButton {{ background: {colors.panel}; color: {colors.text}; border: 1px solid {colors.edge};
                 border-radius: {t.CONTROL_RADIUS}px; font-size: {t.CAPTION}px; }}
-            QPushButton:hover {{ border-color: {t.MUTED}; }}
+            QPushButton:hover {{ border-color: {colors.muted}; }}
         """
         for panel, badge, _, _, _, _ in self.rows:
             panel.setStyleSheet(style)
@@ -135,6 +168,7 @@ class SubtitleOverlay(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
+        self.apply_frame_geometry()
         self._native_click_through(self.settings.click_through)
         self._native_topmost()
 
@@ -215,7 +249,7 @@ class SubtitleOverlay(QWidget):
             self.drag_anchor = event.globalPosition().toPoint() - self.pos()
 
     def mouseMoveEvent(self, event):
-        if self.drag_anchor and not self.settings.click_through:
+        if self.drag_anchor is not None and not self.settings.click_through:
             self.move(event.globalPosition().toPoint() - self.drag_anchor)
 
     def mouseReleaseEvent(self, event):
@@ -228,4 +262,5 @@ class SubtitleOverlay(QWidget):
                     self.settings.save()
                     self.position_changed.emit(index, self.settings.overlay_x, self.settings.overlay_y)
                     break
+            self.apply_frame_geometry()
         self.drag_anchor = None

@@ -10,6 +10,7 @@ import time
 from collections import deque
 from dataclasses import replace
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 from importlib.metadata import PackageNotFoundError, version
 
@@ -29,7 +30,9 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFor
 from valorant_translator.audio.capture import list_devices, preferred_microphone
 from valorant_translator.audio.tts import TTSBroadcast, preferred_voice
 from valorant_translator.feedback import FeedbackStore
-from valorant_translator.config import APP_DIR, MODEL_DIR, SPEED_MODES, Settings, get_model_dir
+from valorant_translator.config import (APP_DIR, MODEL_DIR, SPEED_MODES, CAPTION_FONT_RANGE, CAPTION_FRAME_SCALE_RANGE,
+                                        CAPTION_OPACITY_RANGE, CAPTION_THEMES, HOTKEY_PRESET_NAMES,
+                                        MAX_HOTKEY_PROFILES, Settings, get_model_dir, hotkey_profile_name)
 from valorant_translator.languages import DEFAULT_LANGUAGES
 from valorant_translator.history import HistoryStore
 from valorant_translator.models.catalog import fetch_catalog, install_selected
@@ -50,12 +53,12 @@ from valorant_translator.ui.glass import (BACKGROUND_THEMES, DEFAULT_BACKGROUND_
                                         GlassSurface, accent_color, glass_styles, tint_icons)
 from valorant_translator.ui.glossary_tools import (add_custom_term, default_glossary, entry_text, manage_rules, preview,
                                                    review_feedback, submit_feedback)
-from valorant_translator.ui import tokens
+from valorant_translator.ui import selfcheck, tokens
 from valorant_translator.ui.icons import LineIcon
 from valorant_translator.ui.microphone import MicrophoneWizard, is_routed_source
 from valorant_translator.ui.motion import ActionDock, CaptionLight, DetailPanel, LoadingSkeleton, SelectionCapsule, Snapshot, Toast
 from valorant_translator.ui.onboarding import Onboarding
-from valorant_translator.ui.overlay import SubtitleOverlay
+from valorant_translator.ui.overlay import SubtitleOverlay, overlay_screen_index
 from valorant_translator.ui.routing import RoutingWizard
 from valorant_translator.ui.talk import SILENT_RMS, PushToTalk
 from valorant_translator.ui.tts_settings import TTSSettingsWidget
@@ -68,9 +71,28 @@ from valorant_translator.updates.windows import start_silent_installer
 from valorant_translator.version import APP_VERSION
 
 LOG = logging.getLogger(__name__)
+HOTKEY_PRESETS = tuple(zip(HOTKEY_PRESET_NAMES, (
+    ("<ctrl>+<shift>+t", "<ctrl>+<shift>+z"),
+    ("<alt>+t", "<alt>+z"),
+    ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z"),
+), strict=True))
 FIRST_CAPTION_HINT = tr("app.first_caption_hint")
 EMPTY_HISTORY = tr("app.empty_recent_history")
 QUICK_START_GAP = tokens.TIGHT // 2
+
+
+def _parse_hotkey(parse, text):
+    keys = set(parse(text))
+    if not keys:
+        raise ValueError("empty hotkey")
+    return keys
+
+
+def _parse_talk_hotkey(parse, text, toggle_keys):
+    keys = _parse_hotkey(parse, text)
+    if keys <= toggle_keys or toggle_keys <= keys:
+        raise ValueError("conflicting hotkeys")
+    return keys
 
 
 class Bridge(QObject):
@@ -95,6 +117,7 @@ class Bridge(QObject):
     diagnostic = Signal(str)
     trace = Signal(object)
     devices_ready = Signal(object, str)
+    selfcheck_done = Signal(object, object)
     runtime = Signal(str)
     cloud_reply = Signal(object, object, str)
     cloud_blocked = Signal(object, str)
@@ -188,6 +211,7 @@ class MainWindow(QMainWindow):
         self._live_caption_timer = QTimer(self)
         self._live_caption_timer.setSingleShot(True)
         self._live_caption_timer.timeout.connect(self._expire_live_caption)
+        self._selfcheck_pending = None
         self.bridge = Bridge()
         self._tts = TTSBroadcast(self.bridge.tts_voices.emit)
         self._tts_voices = None
@@ -214,6 +238,7 @@ class MainWindow(QMainWindow):
         self.bridge.diagnostic.connect(self._diagnostic)
         self.bridge.trace.connect(self._receive_trace)
         self.bridge.devices_ready.connect(self._finish_device_refresh)
+        self.bridge.selfcheck_done.connect(self._finish_selfcheck)
         self.bridge.runtime.connect(self._runtime)
         self.bridge.cloud_reply.connect(self._cloud_reply)
         self.bridge.cloud_blocked.connect(self._cloud_blocked)
@@ -594,6 +619,13 @@ class MainWindow(QMainWindow):
         diagnostics_layout.addWidget(run_group)
         diagnostics_layout.addLayout(diagnostic_actions)
         diagnostics_layout.addWidget(self.details_panel)
+        self.selfcheck_button = GlassButton(tr("selfcheck.action"))
+        self.selfcheck_button.clicked.connect(self._start_selfcheck)
+        diagnostics_layout.addWidget(self.selfcheck_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        self.selfcheck_result = self._hint("")
+        self.selfcheck_result.setTextFormat(Qt.TextFormat.PlainText)
+        self.selfcheck_result.hide()
+        diagnostics_layout.addWidget(self.selfcheck_result)
         diagnostics_layout.addStretch()
 
         settings_page = QWidget()
@@ -657,7 +689,7 @@ class MainWindow(QMainWindow):
         talk_form = self._form()
         talk_layout.addLayout(talk_form)
         self.ptt_hotkey_edit = QLineEdit(self.settings.ptt_hotkey)
-        self.ptt_hotkey_edit.editingFinished.connect(self._save_settings)
+        self.ptt_hotkey_edit.editingFinished.connect(self._save_hotkey_edits)
         self._row(talk_form, tr("app.0070"), self.ptt_hotkey_edit)
         self.mic_combo = QComboBox()
         self.mic_combo.setToolTip(tr("app.ptt_microphone_help"))
@@ -698,25 +730,63 @@ class MainWindow(QMainWindow):
         self.screen_combo = QComboBox()
         for index, screen in enumerate(QApplication.screens()):
             self.screen_combo.addItem(tr("app.0081", p0=index + 1, p1=screen.name()), index)
-        self.screen_combo.setCurrentIndex(min(self.settings.overlay_screen, max(0, self.screen_combo.count() - 1)))
+        self.screen_combo.setCurrentIndex(overlay_screen_index(self.settings.overlay_screen, self.screen_combo.count()))
         self.screen_combo.currentIndexChanged.connect(self._save_settings)
         self._row(form, tr("app.0082"), self.screen_combo)
         self.x_spin = self._spin(self.settings.overlay_x, -5000, 5000)
         self.y_spin = self._spin(self.settings.overlay_y, -5000, 5000)
         self._row(form, tr("app.0083"), self.x_spin)
         self._row(form, tr("app.0084"), self.y_spin)
-        self.font_spin = self._spin(self.settings.font_size, 14, 60)
+        self.font_spin = self._spin(self.settings.font_size, *CAPTION_FONT_RANGE)
         self._row(form, tr("app.0085"), self.font_spin)
-        self.opacity_spin = self._spin(self.settings.overlay_opacity, 0, 100)
+        self.caption_frame_scale_spin = QSpinBox()
+        self.caption_frame_scale_spin.setRange(*CAPTION_FRAME_SCALE_RANGE)
+        self.caption_frame_scale_spin.setSuffix("%")
+        self.caption_frame_scale_spin.setKeyboardTracking(False)
+        self.caption_frame_scale_spin.setValue(self.settings.caption_frame_scale)
+        self.caption_frame_scale_spin.valueChanged.connect(self._change_caption_frame_scale)
+        self._row(form, tr("app.caption_frame_scale"), self.caption_frame_scale_spin)
+        self.opacity_spin = self._spin(self.settings.overlay_opacity, *CAPTION_OPACITY_RANGE)
         self._row(form, tr("app.0086"), self.opacity_spin)
         self.original_check = self._check(tr("app.0087"), self.settings.show_original)
         self.click_check = self._check(tr("app.0088"), self.settings.click_through)
         self.click_check.setToolTip(tr("app.0089"))
         form.addRow(self.original_check)
+        self.caption_theme_combo = QComboBox()
+        for theme in CAPTION_THEMES:
+            self.caption_theme_combo.addItem(tr(f"app.caption_theme.{theme}"), theme)
+        self._sync_caption_theme()
+        self.caption_theme_combo.currentIndexChanged.connect(self._change_caption_theme)
+        self._row(form, tr("app.caption_theme"), self.caption_theme_combo)
+        appearance_backup = QHBoxLayout()
+        for label, action in (("app.export_caption_appearance", self._export_caption_appearance),
+                              ("app.import_caption_appearance", self._import_caption_appearance)):
+            button = GlassButton(tr(label))
+            button.clicked.connect(action)
+            appearance_backup.addWidget(button)
+        form.addRow(appearance_backup)
         form.addRow(self.click_check)
         self.hotkey_edit = QLineEdit(self.settings.hotkey)
-        self.hotkey_edit.editingFinished.connect(self._save_settings)
+        self.hotkey_edit.editingFinished.connect(self._save_hotkey_edits)
         self._row(form, tr("app.0090"), self.hotkey_edit)
+        self.hotkey_preset = QComboBox()
+        for label, _ in HOTKEY_PRESETS:
+            self.hotkey_preset.addItem(label)
+        self.hotkey_preset.addItem(tr("app.hotkey_custom"))
+        self.hotkey_preset.activated.connect(self._select_hotkey_preset)
+        self._row(form, tr("app.hotkey_preset"), self.hotkey_preset)
+        self.hotkey_profile = QComboBox()
+        self.hotkey_profile.activated.connect(self._select_hotkey_profile)
+        self._row(form, tr("app.hotkey_profiles"), self.hotkey_profile)
+        profile_actions = QHBoxLayout()
+        save_profile = GlassButton(tr("app.hotkey_profile_save"))
+        save_profile.clicked.connect(self._save_hotkey_profile)
+        profile_actions.addWidget(save_profile)
+        self.delete_hotkey_profile_button = GlassButton(tr("app.hotkey_profile_delete"))
+        self.delete_hotkey_profile_button.clicked.connect(self._delete_hotkey_profile)
+        profile_actions.addWidget(self.delete_hotkey_profile_button)
+        form.addRow(profile_actions)
+        self._sync_hotkey_inputs()
         theme = GlassButton(tr("app.0091"))
         theme.clicked.connect(self._choose_accent)
         self._row(form, tr("app.0092"), theme)
@@ -1645,15 +1715,18 @@ class MainWindow(QMainWindow):
         self._cloud_prompt = None
 
     @staticmethod
-    def _torch_version_ok() -> bool:
+    def _torch_version_ok(*, metadata_only: bool = False) -> bool:
         try:
             installed = version("torch")
         except PackageNotFoundError:
-            try:
-                import torch
-                installed = torch.__version__
-            except Exception:
-                return False
+            if metadata_only:
+                installed = getattr(sys.modules.get("torch"), "__version__", "")
+            else:
+                try:
+                    import torch
+                    installed = torch.__version__
+                except Exception:
+                    return False
         try:
             return Version(installed.split("+")[0]) >= Version("2.6")
         except ValueError:
@@ -1699,12 +1772,210 @@ class MainWindow(QMainWindow):
     def _preview_tts(self, voice_id, rate, volume):
         self._tts.enqueue(tr("tts.sample"), voice_id, rate, volume, self.settings.target_language)
 
+    def _change_caption_frame_scale(self, scale):
+        previous = self.settings.caption_frame_scale
+        if scale == previous:
+            return
+        if not self._model_moving:
+            try:
+                replace(self.settings, caption_frame_scale=scale).save()
+            except OSError:
+                self.statusBar().showMessage(tr("app.caption_frame_scale_save_error"), 8000)
+            else:
+                self.settings.caption_frame_scale = scale
+                self.overlay.apply_frame_geometry()
+                return
+        with QSignalBlocker(self.caption_frame_scale_spin):
+            self.caption_frame_scale_spin.setValue(previous)
+
+    def _sync_caption_theme(self):
+        with QSignalBlocker(self.caption_theme_combo):
+            self.caption_theme_combo.setCurrentIndex(self.caption_theme_combo.findData(self.settings.caption_theme))
+
+    def _change_caption_theme(self):
+        theme = self.caption_theme_combo.currentData()
+        if self._model_moving or theme not in CAPTION_THEMES:
+            self._sync_caption_theme()
+            return
+        if theme == self.settings.caption_theme:
+            return
+        try:
+            replace(self.settings, caption_theme=theme).save()
+        except OSError:
+            self._sync_caption_theme()
+            self.statusBar().showMessage(tr("app.caption_theme_save_error"), 8000)
+            return
+        self.settings.caption_theme = theme
+        self.overlay.refresh_theme()
+
+    def _export_caption_appearance(self):
+        title = tr("app.export_caption_appearance")
+        name, _ = QFileDialog.getSaveFileName(self, title, "samefreq-caption-appearance.json",
+                                              tr("app.caption_appearance_json"))
+        if name:
+            try:
+                self.settings.export_caption_appearance(Path(name))
+            except (OSError, ValueError, RuntimeError):
+                QMessageBox.warning(self, title, tr("app.caption_appearance_export_error"))
+            else:
+                self.statusBar().showMessage(tr("app.caption_appearance_exported"))
+
+    def _import_caption_appearance(self):
+        if self._model_moving:
+            return
+        title = tr("app.import_caption_appearance")
+        name, _ = QFileDialog.getOpenFileName(self, title, "", tr("app.caption_appearance_json"))
+        if not name:
+            return
+        try:
+            self.settings.import_caption_appearance(Path(name))
+        except (OSError, ValueError, RecursionError):
+            QMessageBox.warning(self, title, tr("app.caption_appearance_import_error"))
+            return
+        with QSignalBlocker(self.font_spin), QSignalBlocker(self.opacity_spin), QSignalBlocker(self.original_check):
+            self.font_spin.setValue(self.settings.font_size)
+            self.opacity_spin.setValue(self.settings.overlay_opacity)
+            self.original_check.setChecked(self.settings.show_original)
+        self._sync_caption_theme()
+        self._refresh_original_caption_visibility()
+        self.overlay.apply_settings()
+        self.statusBar().showMessage(tr("app.caption_appearance_imported"))
+
+    def _refresh_original_caption_visibility(self):
+        for label in (self.original_label, self.previous_original):
+            label.setVisible(self._has_result and bool(label.text())
+                             and (self.settings.show_original or label.property("bilingual")))
+
+    def _sync_hotkey_inputs(self):
+        pair = self.settings.hotkey, self.settings.ptt_hotkey
+        self.hotkey_edit.setText(pair[0])
+        self.ptt_hotkey_edit.setText(pair[1])
+        index = next((i for i, (_, keys) in enumerate(HOTKEY_PRESETS) if keys == pair), len(HOTKEY_PRESETS))
+        self.hotkey_preset.setCurrentIndex(index)
+        with QSignalBlocker(self.hotkey_profile):
+            self.hotkey_profile.clear()
+            self.hotkey_profile.addItem(tr("app.hotkey_profile_none"), "")
+            unverified = False
+            for name, shortcuts in self.settings.hotkey_profiles.items():
+                if not unverified:
+                    error = self._hotkey_pair_error(*shortcuts)
+                    if error == "app.hotkey_invalid":
+                        continue
+                    unverified = error == "app.hotkey_validation_unavailable"
+                self.hotkey_profile.addItem(name, name)
+            self.hotkey_profile.setToolTip(tr("app.hotkey_profiles_unverified") if unverified else "")
+            self.hotkey_profile.setCurrentIndex(
+                max(0, self.hotkey_profile.findData(self.settings.active_hotkey_profile))
+            )
+        self.delete_hotkey_profile_button.setEnabled(bool(self.settings.hotkey_profiles))
+
+    def _select_hotkey_preset(self, index):
+        if 0 <= index < len(HOTKEY_PRESETS):
+            self._save_hotkeys(*HOTKEY_PRESETS[index][1])
+        else:
+            self._sync_hotkey_inputs()
+
+    def _save_hotkey_edits(self):
+        toggle, talk = self.hotkey_edit.text(), self.ptt_hotkey_edit.text()
+        current = self.settings.hotkey, self.settings.ptt_hotkey
+        if (toggle, talk) != current:
+            candidate = toggle.strip(), talk.strip()
+            if candidate == current:
+                self._sync_hotkey_inputs()
+            else:
+                self._save_hotkeys(*candidate)
+
+    @staticmethod
+    def _hotkey_pair_error(toggle, talk):
+        try:
+            from pynput import keyboard
+
+            parse = keyboard.HotKey.parse
+            _parse_talk_hotkey(parse, talk, _parse_hotkey(parse, toggle))
+        except ValueError:
+            return "app.hotkey_invalid"
+        except (ImportError, OSError):
+            return "app.hotkey_validation_unavailable"
+        return None
+
+    def _validate_hotkey_pair(self, toggle, talk):
+        error = self._hotkey_pair_error(toggle, talk)
+        if error:
+            self.statusBar().showMessage(tr(error), 8000)
+        return error is None
+
+    def _save_hotkeys(self, toggle, talk, *, profile=""):
+        pair_changed = (toggle, talk) != (self.settings.hotkey, self.settings.ptt_hotkey)
+        if self._model_moving or (not pair_changed and profile == self.settings.active_hotkey_profile):
+            self._sync_hotkey_inputs()
+            return
+        if (pair_changed or profile) and not self._validate_hotkey_pair(toggle, talk):
+            self._sync_hotkey_inputs()
+            return
+        self._commit_hotkey_settings(hotkey=toggle, ptt_hotkey=talk, active_hotkey_profile=profile)
+
+    def _commit_hotkey_settings(self, **changes):
+        pair = self.settings.hotkey, self.settings.ptt_hotkey
+        try:
+            replace(self.settings, **changes).save()
+        except OSError:
+            self.statusBar().showMessage(tr("app.hotkey_save_error"), 8000)
+        else:
+            for name, value in changes.items():
+                setattr(self.settings, name, value)
+            if pair != (self.settings.hotkey, self.settings.ptt_hotkey):
+                self._start_hotkey()
+        finally:
+            self._sync_hotkey_inputs()
+
+    def _select_hotkey_profile(self, index):
+        name = self.hotkey_profile.itemData(index)
+        if name in self.settings.hotkey_profiles:
+            self._save_hotkeys(*self.settings.hotkey_profiles[name], profile=name)
+        else:
+            self._sync_hotkey_inputs()
+
+    def _save_hotkey_profile(self):
+        if self._model_moving:
+            return
+        profiles = self.settings.hotkey_profiles
+        if len(profiles) >= MAX_HOTKEY_PROFILES:
+            self.statusBar().showMessage(tr("app.hotkey_profile_limit"), 8000)
+            return
+        name, accepted = QInputDialog.getItem(self, tr("app.hotkey_profile_save"),
+                                              tr("app.hotkey_profile_name"), [], editable=True)
+        if not accepted:
+            return
+        try:
+            name = hotkey_profile_name(name)
+        except ValueError:
+            self.statusBar().showMessage(tr("app.hotkey_profile_invalid_name"), 8000)
+            return
+        if any(name.casefold() == existing.casefold() for existing in profiles):
+            self.statusBar().showMessage(tr("app.hotkey_profile_duplicate"), 8000)
+            return
+        pair = self.settings.hotkey, self.settings.ptt_hotkey
+        if self._validate_hotkey_pair(*pair):
+            self._commit_hotkey_settings(hotkey_profiles={**profiles, name: list(pair)}, active_hotkey_profile=name)
+
+    def _delete_hotkey_profile(self):
+        if self._model_moving or not self.settings.hotkey_profiles:
+            return
+        profiles = self.settings.hotkey_profiles
+        active = self.settings.active_hotkey_profile
+        name, accepted = QInputDialog.getItem(self, tr("app.hotkey_profile_delete"),
+                                              tr("app.hotkey_profile_delete_prompt"), list(profiles))
+        if accepted and name in profiles:
+            self._commit_hotkey_settings(
+                hotkey_profiles={key: pair for key, pair in profiles.items() if key != name},
+                active_hotkey_profile="" if active == name else active,
+            )
+
     def _save_settings(self, *_):
         if not hasattr(self, "duration_spin") or self._model_moving:
             return
         settings = self.settings
         old_device = settings.device_id
-        old_hotkey = (settings.hotkey, settings.ptt_hotkey)
         old_normal = settings.normal_window
         old_fast = settings.fast_mode
         old_model = settings.whisper_model
@@ -1725,13 +1996,18 @@ class MainWindow(QMainWindow):
             settings.model_source = self.model_source.currentData()
         settings.fast_mode = self.fast_check.isChecked()
         settings.font_size = self.font_spin.value()
-        settings.overlay_screen = int(self.screen_combo.currentData() or 0)
-        settings.overlay_x, settings.overlay_y = self.x_spin.value(), self.y_spin.value()
+        # Screen fallback and spin-box clamping are display-only until edited.
+        displayed_screen = self.screen_combo.currentData()
+        if displayed_screen is not None and displayed_screen != overlay_screen_index(
+                settings.overlay_screen, self.screen_combo.count()):
+            settings.overlay_screen = displayed_screen
+        for field, spin in (("overlay_x", self.x_spin), ("overlay_y", self.y_spin)):
+            saved = getattr(settings, field)
+            if spin.value() != min(spin.maximum(), max(spin.minimum(), saved)):
+                setattr(settings, field, spin.value())
         settings.overlay_opacity = self.opacity_spin.value()
         settings.show_original = self.original_check.isChecked()
-        for label in (self.original_label, self.previous_original):
-            label.setVisible(self._has_result and bool(label.text())
-                             and (settings.show_original or label.property("bilingual")))
+        self._refresh_original_caption_visibility()
         settings.save_history = self.history_check.isChecked()
         settings.normal_window = self.mode_combo.currentData() == "desktop"
         settings.click_through = self.click_check.isChecked() and not settings.normal_window
@@ -1739,8 +2015,6 @@ class MainWindow(QMainWindow):
             self.click_check.blockSignals(True)
             self.click_check.setChecked(False)
             self.click_check.blockSignals(False)
-        settings.hotkey = self.hotkey_edit.text().strip()
-        settings.ptt_hotkey = self.ptt_hotkey_edit.text().strip()
         if self.mic_combo.currentData():
             settings.microphone_id = str(self.mic_combo.currentData())
         for key, check in self.glossary_checks.items():
@@ -1764,8 +2038,6 @@ class MainWindow(QMainWindow):
                     self.overlay.show()
             else:
                 self.overlay.apply_settings()
-            if old_hotkey != (settings.hotkey, settings.ptt_hotkey):
-                self._start_hotkey()
             self._refresh_model_status()
         if self.pipeline and (old_device != settings.device_id or old_fast != settings.fast_mode
                               or old_model != settings.whisper_model or old_compute != settings.compute_device):
@@ -1814,6 +2086,47 @@ class MainWindow(QMainWindow):
     def _toggle_overlay(self) -> None:
         self.overlay.setVisible(not self.overlay.isVisible())
         self.show_button.setText(tr("app.0147") if self.overlay.isVisible() else tr("app.0148"))
+
+    def _selfcheck_selection(self) -> selfcheck.Selection:
+        return selfcheck.Selection(
+            self.settings.model_dir,
+            self.model_combo.currentData(),
+            self.device_combo.currentData() or self.settings.device_id,
+            self.mic_combo.currentData() or self.settings.microphone_id,
+            self.compute_combo.currentData(),
+        )
+
+    def _start_selfcheck(self) -> None:
+        if self._selfcheck_pending is not None:
+            return
+        token = object()
+        selection = self._selfcheck_selection()
+        self._selfcheck_pending = (token, selection)
+        self.selfcheck_button.setEnabled(False)
+        self.selfcheck_result.setText(tr("selfcheck.running"))
+        self.selfcheck_result.show()
+        emit = self.bridge.selfcheck_done.emit
+        enumerate_devices = self._enumerate_audio_devices
+        torch_version_ok = partial(self._torch_version_ok, metadata_only=True)
+
+        def task():
+            emit(token, selfcheck.run(selection, MODEL_DIR, enumerate_devices, torch_version_ok))
+
+        threading.Thread(target=task, name="offline-selfcheck", daemon=True).start()
+
+    def _finish_selfcheck(self, token, rows) -> None:
+        pending = self._selfcheck_pending
+        if pending is None or token is not pending[0]:
+            return
+        self._selfcheck_pending = None
+        self.selfcheck_button.setEnabled(True)
+        if pending[1] != self._selfcheck_selection():
+            self.selfcheck_result.setText(tr("selfcheck.selection_changed"))
+            return
+        self.selfcheck_result.setText("\n".join(
+            tr("selfcheck.line", item=tr(f"selfcheck.item.{item}"), status=tr(f"selfcheck.status.{status}"))
+            for item, status in rows
+        ))
 
     def refresh_devices(self) -> None:
         try:
@@ -2985,14 +3298,12 @@ class MainWindow(QMainWindow):
         try:
             from pynput import keyboard
             try:
-                toggle_keys = set(keyboard.HotKey.parse(self.settings.hotkey))
+                toggle_keys = _parse_hotkey(keyboard.HotKey.parse, self.settings.hotkey)
             except ValueError:
-                toggle_keys = set(keyboard.HotKey.parse("<ctrl>+<shift>+t"))
+                toggle_keys = _parse_hotkey(keyboard.HotKey.parse, HOTKEY_PRESETS[0][1][0])
                 self._talk_status(tr("app.0309"))
             try:
-                talk_keys = set(keyboard.HotKey.parse(self.settings.ptt_hotkey))
-                if not talk_keys or talk_keys <= toggle_keys or toggle_keys <= talk_keys:
-                    raise ValueError("conflict")
+                talk_keys = _parse_talk_hotkey(keyboard.HotKey.parse, self.settings.ptt_hotkey, toggle_keys)
             except ValueError:
                 talk_keys = set()
                 self._talk_status(tr("app.0310"))
@@ -3026,6 +3337,9 @@ class MainWindow(QMainWindow):
         if self._model_moving:
             event.ignore()
             return
+        self._selfcheck_pending = None
+        self.selfcheck_button.setEnabled(True)
+        self.selfcheck_result.hide()
         self._cloud_balance_timer.stop()
         self._update_result_timer.stop()
         self._live_caption_timer.stop()
