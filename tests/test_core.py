@@ -111,7 +111,8 @@ def test_glossary_does_not_add_facts():
     assert glossary.finish_zh_en("give me a moment", "等我一下") == "hold on a sec"
     assert glossary.exact("Two A main") == "A 大两个。"
     assert glossary.exact("Rotate B!") == "转点去 B。"
-    assert glossary.exact("Three A main") is None
+    assert glossary.exact("Three A main") == "A 大三个。"
+    assert glossary.exact("Three A main yesterday") is None
     assert glossary.postprocess("Spike at A Main") == "爆能器 at A 大"
     assert glossary.callout("Can you drop?", "en") == "能给我发一把吗？"
     assert glossary.callout("Can you drop me a Vandal?", "en") == "能给我发一把 Vandal 吗？"

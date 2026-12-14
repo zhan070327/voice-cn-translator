@@ -123,7 +123,7 @@ def test_overlapping_team_and_microphone_keep_separate_routes_and_feedback(qapp,
         _wait_for(lambda: len(window.overlay.entries) == 2)
         by_direction = {entry.reverse: entry for entry in window.overlay.entries}
         assert by_direction[False].translated == "我们下回合可以换个打法。"
-        assert by_direction[True].translated == "Let's regroup at B site. Wait for teammates before making a move."
+        assert by_direction[True].translated == "Let's regroup at B site. Wait for the team before making a move."
         assert [language for language, _ in inputs] == [None, "zh"]
         assert "A Main" in inputs[0][1] and "快攻" in inputs[1][1]
         assert "A Main" not in inputs[1][1]
