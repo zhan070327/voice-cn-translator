@@ -31,6 +31,8 @@ if errorlevel 1 goto fail
 set "SETUP_NAME=SameFreq_Beta_Setup.exe"
 if "%VALORANT_CPU_PACKAGE%"=="1" set "SETUP_NAME=SameFreq_CPU_Beta_Setup.exe"
 if not exist "dist\%SETUP_NAME%" goto fail
+".venv\Scripts\python.exe" -m scripts.installer_version --finalize "dist\%SETUP_NAME%"
+if errorlevel 1 goto fail
 echo.
 echo READY: dist\%SETUP_NAME%
 echo Send THIS EXE to testers after checking it on another Windows PC.

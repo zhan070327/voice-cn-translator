@@ -81,3 +81,45 @@ def test_executable_version_resource_matches_application(tmp_path):
     path = tmp_path / "windows-version.txt"
     write_executable_version(path)
     assert f"StringStruct('ProductVersion', {APP_VERSION!r})" in path.read_text(encoding="utf-8")
+
+
+def test_inno_version_finalized_before_ready():
+    public = (ROOT / "make_public_installer_windows.bat").read_text(encoding="ascii")
+    call = 'scripts.installer_version --finalize "dist\\%SETUP_NAME%"'
+    assert public.index('"%ISCC_EXE%" "installer\\ValorantTranslator.iss"') < public.index(call)
+    assert public.index(call + "\nif errorlevel 1 goto fail") < public.index("echo READY:")
+
+
+def test_product_version_only_accepts_exact_output():
+    import pytest
+    from scripts.installer_version import _product
+    from valorant_translator.version import APP_VERSION
+
+    exact = (APP_VERSION + "\0").encode("utf-16le")
+    padded = (APP_VERSION.ljust(50) + "\0").encode("utf-16le")
+    assert _product(padded, finalize=True) == exact
+    assert _product(exact, finalize=False) == exact
+    assert _product(exact, finalize=True) == exact
+    with pytest.raises(ValueError):
+        _product(padded, finalize=False)
+    for invalid in (APP_VERSION + " ", " " + APP_VERSION, APP_VERSION + ".0",
+                    "0.7.0".ljust(50), APP_VERSION + "\t", APP_VERSION + "\u00a0",
+                    APP_VERSION + "\0 ", APP_VERSION.ljust(51), ""):
+        for finalize in (True, False):
+            with pytest.raises(ValueError):
+                _product((invalid + "\0").encode("utf-16le"), finalize=finalize)
+    with pytest.raises(ValueError):
+        _product(exact[:-2], finalize=True)
+
+
+def test_fixed_product_version_is_independent():
+    import pytest
+    from scripts.installer_version import _check_numbers
+    from valorant_translator.version import APP_VERSION
+
+    major, minor, patch = map(int, APP_VERSION.split("."))
+    ms, ls = (major << 16) | minor, patch << 16
+    _check_numbers(ms, ls)
+    for wrong in ((ms + 1, ls), (ms, ls + 1), (ms, ls + 65536)):
+        with pytest.raises(ValueError):
+            _check_numbers(*wrong)
