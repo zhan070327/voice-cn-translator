@@ -328,3 +328,68 @@ def test_stopped_cloud_client_does_not_send_audio_or_text(monkeypatch):
         client.transcribe(np.ones(1600, np.float32), "en")
     with pytest.raises(OnlineError, match="unavailable"):
         client.translate("Reload.", "en", "zh")
+
+
+def test_saved_placeholder_migrates_without_reusing_credentials(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "APP_DIR", tmp_path)
+    monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
+    assert config.Settings.load().cloud_url == "https://samefreq.cn"
+    for base in ("https://cloud.samefreq.example", "https://cloud.samefreq.example/",
+                 "https://custom.example", "http://localhost:8000"):
+        settings = online_settings()
+        settings.cloud_url = base
+        settings.save()
+        loaded = config.Settings.load()
+        if base.startswith("https://cloud.samefreq.example"):
+            assert loaded.cloud_url == "https://samefreq.cn"
+            assert not loaded.cloud_access_token and not loaded.cloud_refresh_token
+        else:
+            assert loaded.cloud_url == base
+            assert loaded.cloud_access_token == settings.cloud_access_token
+            assert loaded.cloud_refresh_token == settings.cloud_refresh_token
+        assert loaded.speed_mode == settings.speed_mode
+        assert not loaded.tts_enabled
+        loaded.save()
+        assert config.Settings.load() == loaded
+
+
+@pytest.mark.parametrize("base", ["http://samefreq.cn", "http://localhost.example",
+                                  "http://localhost@samefreq.cn", "https://samefreq.cn?x=1"])
+def test_invalid_cloud_origin_rejected_before_transport(base):
+    from valorant_translator.models.cloud import CloudError
+
+    client = CloudClient(config.Settings(cloud_url=base))
+    with pytest.raises(CloudError, match="unavailable"):
+        client._url("/auth/login")
+
+
+def test_default_cloud_routes(monkeypatch):
+    calls = []
+
+    def send(_client, request, **kwargs):
+        calls.append((request.get_method(), request.full_url))
+        return next(responses)
+
+    session = {"access_token": "test-access", "refresh_token": "test-refresh"}
+    responses = iter((session, session, {"trial_remaining_ms": 18000000, "subscribed": False,
+                                        "online_allowed": True}, [], {"text": "换弹。"},
+                      {"text": "Reload.", "language": "en"}))
+    monkeypatch.setattr(JsonRequest, "__call__", send)
+    settings = config.Settings()
+    assert settings.speed_mode == "balanced"
+    client = CloudClient(settings)
+    client.register("test@example.invalid", "fixture")
+    client.login("test@example.invalid", "fixture")
+    assert client.entitlement()["online_allowed"]
+    assert client.plans() == []
+    settings.select_speed_mode("extreme")
+    assert CloudTranslation(client).translate("Reload.", "en") == "换弹。"
+    assert CloudASR(client).transcribe(np.zeros(1600), "en").text == "Reload."
+    assert calls == [
+        ("POST", "https://samefreq.cn/v1/auth/register"),
+        ("POST", "https://samefreq.cn/v1/auth/login"),
+        ("GET", "https://samefreq.cn/v1/entitlement"),
+        ("GET", "https://samefreq.cn/v1/plans"),
+        ("POST", "https://samefreq.cn/v1/translate"),
+        ("POST", "https://samefreq.cn/v1/speech?language=en&provider=domestic"),
+    ]

@@ -14,7 +14,7 @@ LOCAL_ASR = "whisper"
 LOCAL_TRANSLATION = "m2m100_418M"
 ONLINE_ASR = "samefreq_cloud_asr"
 ONLINE_TRANSLATION = "samefreq_cloud_translation"
-DEFAULT_CLOUD_URL = "https://cloud.samefreq.example"
+DEFAULT_CLOUD_URL = "https://samefreq.cn"
 _SAVE_LOCK = Lock()
 CAPTION_FONT_RANGE = (14, 60)
 CAPTION_FRAME_SCALE_RANGE = (50, 150)
@@ -118,6 +118,9 @@ class Settings:
         try:
             data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
             settings = cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
+            if settings.cloud_url in ("https://cloud.samefreq.example", "https://cloud.samefreq.example/"):
+                settings.cloud_url = DEFAULT_CLOUD_URL
+                settings.cloud_access_token = settings.cloud_refresh_token = ""
             if type(settings.tts_enabled) is not bool:
                 settings.tts_enabled = False
             if not isinstance(settings.tts_voice_id, str):

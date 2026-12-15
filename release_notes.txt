@@ -1,9 +1,9 @@
-SameFreq 0.7.0 · 内部候选 / Internal release candidate
+SameFreq 0.9.0 · 私有候选 / Private candidate
 
-实验性 Windows 离线语音播报默认关闭，可在详细设置中关闭或启用。
-扬声器出声、中文多句连续播报、关闭后队列播完及回声表现待 Windows 真机验收。
+在线模式提供 5 小时免费试用；计时仅在在线使用时进行。¥29/月为占位信息，当前不收费。
+日语和韩语已接入识别、翻译路由及成对词库；真实 Windows Valorant 对局效果尚待验收。德语、法语、西班牙语尚未接入，本版顺延。
+保留手动覆盖安装作为升级兜底。Windows 真机原地升级尚未验证。
 
-Experimental offline speech playback on Windows is off by default.
-Use the checkbox in advanced settings to enable or disable it.
-Speaker output, consecutive Chinese utterances, queue draining after disabling,
-and echo behavior await verification on a Windows PC.
+Online mode includes a five-hour free trial; time is consumed only during online use. The ¥29/month plan is a placeholder and is not charged.
+Japanese and Korean recognition, translation routing, and pair glossaries are included; real Windows Valorant match quality awaits validation. German, French, and Spanish are deferred and are not enabled in this candidate.
+Manual overwrite installation remains the upgrade fallback. In-place upgrade on a Windows PC has not been verified.

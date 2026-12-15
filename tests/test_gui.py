@@ -645,7 +645,11 @@ def test_online_mode_ignores_entitlement_after_local_selection(qapp, monkeypatch
         window.close()
 
 
-def test_cloud_account_authentication_and_subscription_checkout(qapp, monkeypatch, tmp_path):
+@pytest.mark.parametrize("checkout", [False, True])
+def test_cloud_account_authentication_and_subscription_checkout(qapp, monkeypatch, tmp_path, checkout):
+    if checkout:
+        monkeypatch.setattr("valorant_translator.ui.app.CLOUD_CHECKOUT_ENABLED", True)
+
     import base64
 
     from PySide6.QtCore import QBuffer, QIODevice
@@ -711,19 +715,26 @@ def test_cloud_account_authentication_and_subscription_checkout(qapp, monkeypatc
         account = window._cloud_account_dialog
         next(b for b in account.findChildren(GlassButton) if b.text() == tr("engine.subscribe")).click()
         plan = window.findChild(PlanDialog)
-        assert _wait_for(plan.pay.isEnabled)
-        assert "测试套餐 · ¥1.23 / 月" == plan.plans.currentText()
-        plan.channels_combo.setCurrentIndex(plan.channels_combo.findData("wechat"))
-        plan.pay.click()
-        assert _wait_for(lambda: window.findChild(PaymentDialog) is not None)
-        payment = window.findChild(PaymentDialog)
-        assert any(child.accessibleName() == tr("engine.payment_qr") for child in payment.findChildren(QLabel))
-        payment.accept()
+        if not checkout:
+            assert not plan.pay.isEnabled()
+            assert "¥29" in plan.message.text()
+            plan.pay.click()
+            assert window.findChild(PaymentDialog) is None
+            plan.close()
+        else:
+            assert _wait_for(plan.pay.isEnabled)
+            assert "测试套餐 · ¥1.23 / 月" == plan.plans.currentText()
+            plan.channels_combo.setCurrentIndex(plan.channels_combo.findData("wechat"))
+            plan.pay.click()
+            assert _wait_for(lambda: window.findChild(PaymentDialog) is not None)
+            payment = window.findChild(PaymentDialog)
+            assert any(child.accessibleName() == tr("engine.payment_qr") for child in payment.findChildren(QLabel))
+            payment.accept()
         next(b for b in account.findChildren(GlassButton) if b.text() == tr("engine.sign_out")).click()
         assert _wait_for(lambda: window._cloud_account_dialog is None)
         assert window.cloud_balance.text() == tr("engine.signed_out")
         assert calls == [("login", "test@example.test"), ("register", "test@example.test"),
-                         ("test-monthly", "wechat"), ("logout",)]
+                         *([("test-monthly", "wechat")] if checkout else []), ("logout",)]
     finally:
         window.close()
 
@@ -2221,5 +2232,19 @@ def test_caption_frame_screen_fallback_matches_selector_without_persisting(
         assert type(persisted["overlay_screen"]) is type(saved_index)
         assert persisted["overlay_screen"] == saved_index
         assert (persisted["overlay_x"], persisted["overlay_y"]) == (80, 80)
+    finally:
+        window.close()
+
+
+@pytest.mark.parametrize("code,spoken", [("ja", "ラッシュA"), ("ko", "러쉬A")])
+def test_pair_result_in_bilingual_overlay(qapp, monkeypatch, tmp_path, code, spoken):
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    try:
+        window.settings.show_original = True
+        window._result(SubtitleResult(spoken, "快攻 A。", code, 0.2, 0.1, 0.35))
+        qapp.processEvents()
+        assert spoken in window.original_label.text()
+        assert window.overlay.rows[-1][2].text() == spoken
+        assert window.overlay.rows[-1][3].text() == "快攻 A。"
     finally:
         window.close()

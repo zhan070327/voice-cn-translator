@@ -76,6 +76,7 @@ HOTKEY_PRESETS = tuple(zip(HOTKEY_PRESET_NAMES, (
     ("<alt>+t", "<alt>+z"),
     ("<ctrl>+<alt>+t", "<ctrl>+<alt>+z"),
 ), strict=True))
+CLOUD_CHECKOUT_ENABLED = False
 FIRST_CAPTION_HINT = tr("app.first_caption_hint")
 EMPTY_HISTORY = tr("app.empty_recent_history")
 QUICK_START_GAP = tokens.TIGHT // 2
@@ -1649,6 +1650,10 @@ class MainWindow(QMainWindow):
         dialog = PlanDialog(self)
         self._cloud_plan_dialog = dialog
         dialog.finished.connect(self._cloud_plan_closed)
+        if not CLOUD_CHECKOUT_ENABLED:
+            dialog.set_plans([], None)
+            dialog.open()
+            return
         dialog.order.connect(lambda plan, channel: self._create_cloud_order(dialog, plan, channel))
 
         def finished(plans, error):
@@ -1662,6 +1667,9 @@ class MainWindow(QMainWindow):
         self._cloud_plan_dialog = None
 
     def _create_cloud_order(self, dialog, plan, channel):
+        if not CLOUD_CHECKOUT_ENABLED:
+            return
+
         def finished(order, error):
             if self._cloud_plan_dialog is not dialog:
                 return
