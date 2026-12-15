@@ -1,0 +1,9 @@
+同频 SameFreq 0.8.0 · Windows CPU / GPU
+
+可以单独调整字幕主题和字幕框比例，备份或恢复字幕外观，保存快捷键方案并检查冲突。新增离线自检。内置词库共 5,719 条，reload 对应“换弹。”。
+
+两版均通过 Windows CI 的 0.7.0 覆盖升级演练。旧进程在 45 秒后被强制结束，重启后设置和自定义词库保留。真机游戏、TTS 出声、完整在线更新和 GPU 推理尚未实测。更新失败时可退出程序，下载同版型安装包手动覆盖。
+
+Customize subtitle themes and frame size, back up and restore appearance, save hotkey profiles and check conflicts. Includes offline diagnostics and 5,719 glossary entries.
+
+Both Windows CI upgrades from 0.7.0 forced the old process to close after 45 seconds. Settings and custom terms survived restart. Live gameplay, TTS audio, end-to-end online updates and GPU inference remain untested. If needed, quit and reinstall the same edition.
