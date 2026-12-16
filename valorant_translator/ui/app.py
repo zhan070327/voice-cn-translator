@@ -2562,6 +2562,7 @@ class MainWindow(QMainWindow):
             self.entrance.motion.start()
         self.chinese_label.setText(translated)
         self.chinese_label.show()
+        self.right.style_scene()
         hint = tr("app.caption_latency_historical") if historical else tr("app.caption_latency_measured")
         self._set_caption_latency(self.latency_stat, seconds, hint)
 
@@ -2911,6 +2912,7 @@ class MainWindow(QMainWindow):
         if self._has_live_result or self.pipeline is not None:
             return
         self._restore_history_caption(entries)
+        self.right.style_scene()
 
     def _set_previous_original(self, text, bilingual):
         self.previous_original.setText(text)

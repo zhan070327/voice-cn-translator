@@ -241,6 +241,17 @@ class RightPanel(QStackedWidget):
         opacity = w.opacity_spin.value()
         scale = w.caption_frame_scale_spin.value()
         width = min(int(w.width()*.43),max(260,int(w.width()*.212*scale/100)))
+        if not w.chinese_label.isHidden() and (not w.previous_caption.isHidden() or
+                w.chinese_label.heightForWidth(width - 21) > 2 * w.chinese_label.fontMetrics().height() or
+                w.original_label.heightForWidth(width - 21) > 2 * w.original_label.fontMetrics().height()):
+            # Give wrapped speech the whole preview before it can displace the controls.
+            width = max(width, int(w.width() * .49))
+        # Keep both bilingual rows visible on short screens. Only the meter yields space.
+        stacked = not w.previous_caption.isHidden()
+        extra_height = max(0, w.height() - w.minimumHeight())
+        meter = min(183, 145 + extra_height) if stacked else 219
+        if w.hero.maximumHeight() != meter:
+            w.hero.setFixedHeight(meter)
         w.well.setFixedWidth(width)
         style = (f"#captionWell {{background:rgba(5,10,20,{int(opacity*2.55)});}}"
                  f"#captionWell #translation {{font-size:{size}px;}}")

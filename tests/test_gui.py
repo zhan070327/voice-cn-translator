@@ -1101,6 +1101,12 @@ def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_siz
             window._result(result)
         window._record_trace(TaskTrace(5, "结果丢弃", "语音太短", discarded=True))
         check_quick_start()
+        for size in (window.minimumSize(), window.size()):
+            window.resize(size)
+            check_quick_start()
+            for text in (window.original_label, window.chinese_label,
+                         window.previous_caption, window.previous_original):
+                assert text.height() >= text.heightForWidth(text.width())
         assert "mid stairs" in window.original_label.text()
         assert "footsteps behind us" in window.previous_original.text()
         assert window.previous_original.isVisible()
