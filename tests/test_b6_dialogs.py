@@ -415,8 +415,10 @@ def test_update_prompt_and_model_folder_picker_use_same_theme(window, tmp_path):
         assert "0.3.0b7" in dialog.text() and "测试更新说明" in dialog.text()
         button(dialog, "否").click()
 
-    run_dialogs(lambda: window._update_checked(
-        SimpleNamespace(version="0.3.0b7", source="domestic", notes="测试更新说明")),
+    window.nav.button(7).click()
+    window._update_checked(SimpleNamespace(version="0.3.0b7", source="domestic", notes="测试更新说明"))
+    assert "0.3.0b7" in window.install_now.text() and not window.install_now.isHidden()
+    run_dialogs(window.install_now.click,
         ("发现新版", decline))
     assert not window._update_busy
 

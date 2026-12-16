@@ -25,6 +25,8 @@ def write_executable_version(path: Path) -> None:
                       subtype=0x0, date=(0, 0)),
     kids=[
         StringFileInfo([StringTable('040904B0', [
+            StringStruct('ProductName', '同频 SameFreq'),
+            StringStruct('FileDescription', '同频 SameFreq'),
             StringStruct('FileVersion', {APP_VERSION!r}),
             StringStruct('ProductVersion', {APP_VERSION!r}),
         ])]),

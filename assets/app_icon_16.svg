@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<title>同音</title>
+<rect width="64" height="64" fill="#090F1B"/>
+<g stroke="#5EEAD4" stroke-width="6" stroke-linecap="round" fill="none">
+  <path d="M7 55V17Q7 7 17 7H47Q57 7 57 17V55"/>
+  <path d="M20 22H44"/>
+  <rect x="20" y="35" width="24" height="17" rx="4"/>
+</g>
+</svg>

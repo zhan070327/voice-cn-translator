@@ -24,6 +24,11 @@ if errorlevel 1 goto fail
   --add-data "config\update_channel.json;config" ^
   --add-data "scripts\windows_updater.ps1;scripts" ^
   --add-data "assets\app_icon.ico;assets" ^
+  --add-data "assets\pulse-scene.png;assets" ^
+  --add-data "config\pair_glossaries;config\pair_glossaries" ^
+  --add-data "assets\i18n\en.json;assets\i18n" ^
+  --add-data "release_notes.txt;." ^
+  --add-data "config\update_channel_domestic.json;config" ^
   --add-data "assets\fonts;assets\fonts" ^
   --add-data "assets\i18n\zh_CN.json;assets\i18n" ^
   --add-data "THIRD_PARTY_NOTICES_CN.md;." ^

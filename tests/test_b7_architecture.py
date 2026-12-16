@@ -78,7 +78,7 @@ def test_b7_test_only_language_and_game_flow_through_live_pipeline(monkeypatch):
 
 
 def test_b7_ui_copy_keeps_chinese_default():
-    assert tr("app.0001") == "同频 / SameFreq"
+    assert tr("app.0001") == "同频 SameFreq"
 
 
 def test_chinese_speech_keeps_raw_history_and_displays_english(monkeypatch, tmp_path):

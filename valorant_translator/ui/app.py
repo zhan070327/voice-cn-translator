@@ -1,4 +1,5 @@
 from __future__ import annotations
+from valorant_translator.ui.signal_glass import SignalBars, Switch
 from valorant_translator.ui.texts import language as ui_language, set_language, tr
 
 import logging
@@ -19,7 +20,7 @@ from packaging.version import Version
 
 from PySide6.QtCore import QObject, QSignalBlocker, Qt, Signal, QTimer
 from PySide6.QtGui import QColor, QIcon
-from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFormLayout, QFrame, QGridLayout,
+from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFormLayout, QFrame, QGridLayout,
                                QHeaderView, QHBoxLayout, QLabel, QLineEdit,
                                QMainWindow, QProgressBar,
                                QScrollArea, QSpinBox, QTabWidget,
@@ -61,6 +62,7 @@ from valorant_translator.ui.onboarding import Onboarding
 from valorant_translator.ui.overlay import SubtitleOverlay, overlay_screen_index
 from valorant_translator.ui.routing import RoutingWizard
 from valorant_translator.ui.talk import SILENT_RMS, PushToTalk
+from valorant_translator.ui import pulse
 from valorant_translator.ui.tts_settings import TTSSettingsWidget
 from valorant_translator.updates import windows as windows_updates
 from valorant_translator.updates.channel import check_for_update
@@ -252,6 +254,7 @@ class MainWindow(QMainWindow):
         self.bridge.update_cancelled.connect(self._update_cancelled)
         self.setWindowTitle(tr("app.0001"))
         self.setWindowIcon(QIcon(str(Path(__file__).resolve().parents[2] / "assets" / "app_icon.ico")))
+        self.setMinimumSize(1100, 700)
         self.resize(1160, 840)
         self._build()
         self.bridge.tts_voices.connect(self._set_tts_voices)
@@ -262,9 +265,12 @@ class MainWindow(QMainWindow):
         status_bar = self.statusBar()
         status_bar.addPermanentWidget(self.engine_runtime)
         self.engine_runtime.hide()
+        status_bar.setSizeGripEnabled(False)
+        status_bar.setStyleSheet("QStatusBar {background:#07101b;color:#c1cfdf}")
         status_bar.setMinimumHeight(status_bar.sizeHint().height())
         self.overlay = SubtitleOverlay(self.settings)
         self.overlay.position_changed.connect(self._overlay_moved)
+        self.overlay.low_power = self._low_power_ui()
         self.overlay.show()
         self._start_hotkey()
         self.refresh_devices()
@@ -279,9 +285,8 @@ class MainWindow(QMainWindow):
     def _build(self) -> None:
         self.tabs = QTabWidget()
         main_page = QWidget()
-        main_layout = QVBoxLayout(main_page)
-        main_layout.setContentsMargins(GUTTER, GAP, GUTTER, GUTTER)
-        main_layout.setSpacing(GAP)
+        main_layout = pulse.box(main_page, True)
+        main_layout.setSpacing(22)
         audio_page = QWidget()
         audio_page_layout = QVBoxLayout(audio_page)
         audio_page_layout.setContentsMargins(GUTTER, GAP, GUTTER, GUTTER)
@@ -300,9 +305,7 @@ class MainWindow(QMainWindow):
         updates = QVBoxLayout(update_strip)
         updates.setContentsMargins(GUTTER, tokens.TIGHT, GUTTER, tokens.TIGHT)
         updates.setSpacing(INLINE)
-        self.update_label = self._compact("")
-        self.update_label.hide()
-        updates.addWidget(self.update_label)
+
         self.update_bar = QProgressBar()
         self.update_bar.setRange(0, 100)
         self.update_bar.hide()
@@ -417,10 +420,10 @@ class MainWindow(QMainWindow):
         self.start_button.clicked.connect(self.start_translation)
         self.stop_button = GlassButton(tr("app.0033"), icon="stop")
         self.stop_button.setEnabled(False)
+        self.stop_button.hide()
         self.stop_button.clicked.connect(self.stop_translation)
         run_row.addWidget(self.start_button)
         run_row.addWidget(self.stop_button)
-        run_row.addStretch()
         audio_status = QHBoxLayout()
         audio_status.setSpacing(INLINE)
         self.status_label = self._compact(tr("app.0034"))
@@ -480,38 +483,34 @@ class MainWindow(QMainWindow):
         talk_layout.addWidget(self.microphone_level)
         audio_page_layout.addWidget(talk_group)
 
-        self.hero = QFrame()
-        self.hero.setObjectName("hero")
-        result_layout = QVBoxLayout(self.hero)
-        result_layout.setContentsMargins(GAP, INLINE, GAP, INLINE)
-        result_layout.setSpacing(INLINE)
-        header = QHBoxLayout()
+        self.hero = pulse.Pane(20)
+        self.hero.setObjectName("meter")
+        self.hero.setFixedHeight(219)
+        result_layout = pulse.box(self.hero, pad=20, gap=12)
         self.result_icon = LineIcon("chat", accented=True)
-        heading = QLabel(tr("app.caption_heading"))
-        heading.setObjectName("sectionTitle")
-        header.addWidget(self.result_icon)
-        header.addWidget(heading)
-        header.addStretch()
         self.caption_tools = GlassButton(tr("app.caption_visibility"), icon="screen")
         self.caption_tools.clicked.connect(self._toggle_overlay)
-        result_layout.addLayout(header)
+        self.signal_bars = SignalBars()
+        self.signal_bars.setAccessibleName(tr("app.0036"))
+        result_layout.addWidget(self.signal_bars, 1)
+        run_row.insertWidget(0, self._build_live_status(), 1)
+        self.stop_button.setObjectName('end')
+        result_layout.addLayout(run_row)
         self.chinese_label = QLabel()
         self.chinese_label.hide()
         self.chinese_label.setObjectName("translation")
         self.chinese_label.setProperty("quiet", True)
         self.chinese_label.setTextFormat(Qt.TextFormat.PlainText)
         self.chinese_label.setWordWrap(True)
-        caption_well = QFrame()
+        caption_well = pulse.Pane(12)
         caption_well.setObjectName("captionWell")
-        captions = QVBoxLayout(caption_well)
-        captions.setContentsMargins(GAP, GUTTER, GAP, GUTTER)
-        captions.setSpacing(INLINE)
-        captions.addStretch()
-        current = QHBoxLayout()
-        current.setSpacing(INLINE)
-        current.addWidget(self.chinese_label, 1)
-        current.addWidget(self.latency_stat, 0, Qt.AlignmentFlag.AlignVCenter)
-        captions.addLayout(current)
+        self.well = caption_well
+        self.entrance = pulse.CaptionEntrance(self.well)
+        self.entrance.setOpacity(1)
+        self.well.setGraphicsEffect(self.entrance)
+        captions = pulse.box(caption_well, pad=9, gap=2)
+        self.chinese_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        diagnostics_layout.addWidget(self.latency_stat)
         self.caption_loading = LoadingSkeleton()
         captions.addWidget(self.caption_loading)
         self.previous_caption = self._hint("")
@@ -534,7 +533,7 @@ class MainWindow(QMainWindow):
         self.caption_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.caption_hint.setTextFormat(Qt.TextFormat.PlainText)
         captions.addWidget(self.caption_hint)
-        result_layout.addWidget(caption_well, 1)
+
         self.original_label = self._hint("")
         self.original_label.setTextFormat(Qt.TextFormat.PlainText)
         self.language_label = QLabel()
@@ -545,14 +544,14 @@ class MainWindow(QMainWindow):
         self.original_label.hide()
         self.language_label.hide()
         self.failures_label = self._compact("")
-        source = QHBoxLayout()
-        source.setSpacing(INLINE)
-        source.addWidget(self.original_label, 1)
-        source.addWidget(self.language_label)
-        captions.addLayout(source)
+        self.original_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.original_label.setObjectName("sourceLine")
+        captions.addWidget(self.original_label)
+        captions.addWidget(self.chinese_label)
         captions.addLayout(previous)
         captions.addWidget(self.previous_original)
-        captions.addStretch()
+        diagnostics_layout.addWidget(self.language_label)
+        diagnostics_layout.addWidget(self.result_icon)
         self.detail_toggle = GlassButton(tr("app.recognition_details"))
         self.detail_toggle.setCheckable(True)
         self.details_panel = QFrame()
@@ -591,15 +590,25 @@ class MainWindow(QMainWindow):
         self.recent_list.hide()
         recent_layout.addWidget(self.recent_list)
         self.caption_light = CaptionLight(self.hero)
-        main_layout.addWidget(self.hero, 1)
-        main_layout.addWidget(self._build_quick_stats())
-        self.quick_actions = QFrame()
-        self.quick_actions.setObjectName("glassCard")
-        self.quick_actions.setMinimumHeight(tokens.WIDE + tokens.SPACE)
-        run_row.setContentsMargins(GUTTER, tokens.INSET, GUTTER, tokens.INSET)
-        run_row.addWidget(self._build_live_status(), 1)
-        self.quick_actions.setLayout(run_row)
-        main_layout.addWidget(self.quick_actions)
+        diagnostics_layout.addWidget(self._build_quick_stats())
+        left = pulse.box(None, gap=18)
+        mode = pulse.box(None, True)
+        self.mode_title = pulse.label("", "modeTitle")
+        mode.addWidget(self.mode_title, 1)
+        self.motion_button = GlassButton()
+        self.motion_button.setObjectName("motion")
+        self.motion_button.clicked.connect(lambda:self.reduce_motion_check.click())
+        mode.addWidget(self.motion_button)
+        left.addLayout(mode)
+        left.addWidget(self.hero)
+        self.scene = pulse.Scene()
+        scene_layout = pulse.box(self.scene, pad=14)
+        scene_layout.addWidget(pulse.label(pulse.txt("演示 · 自制场景", "Demo · Illustration"), "demo"),0,Qt.AlignmentFlag.AlignLeft)
+        scene_layout.addStretch()
+        scene_layout.addWidget(caption_well,0,Qt.AlignmentFlag.AlignHCenter)
+        scene_layout.addSpacing(10)
+        left.addWidget(self.scene,1)
+        main_layout.addLayout(left, 13)
         self.quick_page = self._scroll(main_page)
         self.tabs.addTab(self.quick_page, tr("app.0052"))
 
@@ -652,7 +661,9 @@ class MainWindow(QMainWindow):
         self.update_notes_label = self._hint(tr("app.0056"))
         self.update_notes_label.hide()
         updates.addWidget(self.update_notes_label)
-        form.addRow(update_strip)
+        self.update_version_label.hide()
+        self.update_strip = update_strip
+        self.update_notes_label.setTextFormat(Qt.TextFormat.PlainText)
         settings_layout.addWidget(model_group)
         self._engine_controls(self._settings_card(settings_layout, tr("engine.title"), "chip"))
         form = self._settings_card(settings_layout, tr("app.0057"), "chip")
@@ -813,7 +824,7 @@ class MainWindow(QMainWindow):
         self.game_accent_reset_button.clicked.connect(self._reset_game_accent)
         self._row(form, tr("app.game_skin"), self.game_accent_reset_button)
         form.addRow(colors)
-        self.reduce_motion_check = QCheckBox(tr("app.reduce_motion"))
+        self.reduce_motion_check = Switch(tr("app.reduce_motion"))
         self.reduce_motion_check.setChecked(self.settings.reduce_motion)
         self.reduce_motion_check.toggled.connect(self._set_reduce_motion)
         form.addRow(self.reduce_motion_check)
@@ -902,47 +913,46 @@ class MainWindow(QMainWindow):
 
     def _build_shell(self):
         self.surface = GlassSurface(self.settings.background_theme, self.settings.background_color)
-        shell = QHBoxLayout(self.surface)
-        shell.setContentsMargins(GUTTER, GUTTER, GUTTER, GUTTER)
-        shell.setSpacing(GAP)
-        sidebar = QFrame()
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(tokens.SIDEBAR_WIDTH)
-        side = QVBoxLayout(sidebar)
-        side.setContentsMargins(GUTTER, GUTTER, GUTTER, GUTTER)
-        side.setSpacing(INLINE)
-        brand = QLabel("VoiceTrans")
-        brand.setObjectName("brand")
-        side.addWidget(brand)
-        side.addSpacing(GAP)
+        self.outer = pulse.box(self.surface)
+        frame = pulse.Pane(30)
+        frame.setObjectName("pulseFrame")
+        frame.setMaximumHeight(740)
+        self.outer.addWidget(frame, 1)
+        self.outer.addStretch(0)
+        shell = pulse.box(frame, pad=26, gap=22)
+        title = pulse.box(None, True, gap=8)
+        mark = QLabel()
+        mark.setPixmap(self.windowIcon().pixmap(34,34))
+        title.addWidget(mark)
+        self.brand = pulse.label(tr("app.0001"), "brand")
+        title.addWidget(self.brand)
+        guide = GlassButton(tr("app.0130"), icon="book")
+        guide.setObjectName("guide")
+        guide.clicked.connect(self._show_onboarding)
+        title.addWidget(guide)
+        title.addStretch()
+        navigation = QFrame()
+        navigation.setObjectName("nav")
+        side = pulse.box(navigation, True, gap=4)
         self.nav = QButtonGroup(self)
-        icons = {self.quick_page: "chat", self.audio_page: "speaker", self.settings_page: "settings",
-                 self.history_page: "clock", self.runtime_page: "activity"}
-        for index in range(self.tabs.count()):
-            page = self.tabs.widget(index)
-            button = GlassButton(self.tabs.tabText(index), icon=icons[page])
-            button.setProperty("navigation", True)
+        for index, names in enumerate(pulse.TITLES):
+            button = GlassButton(pulse.txt(*names))
             button.setCheckable(True)
             self.nav.addButton(button, index)
             side.addWidget(button)
         self.nav.button(0).setChecked(True)
-        self.nav.idClicked.connect(self._navigate)
-        self.tabs.currentChanged.connect(lambda index: self.nav.button(index).setChecked(True))
-        side.addStretch()
-        guide = GlassButton(tr("app.0130"), icon="book")
-        guide.clicked.connect(self._show_onboarding)
-        side.addWidget(guide)
-        side.addWidget(self._hint(f"v{APP_VERSION}"))
-        self.nav_capsule = SelectionCapsule(sidebar)
+        self.nav.idClicked.connect(self._pulse_page)
+        self.nav_capsule = SelectionCapsule(navigation)
         self.nav_capsule.select(self.nav.button(0), animated=False)
-        self.tabs.currentChanged.connect(lambda index: self.nav_capsule.select(self.nav.button(index)))
-        shell.addWidget(sidebar)
-        content = QVBoxLayout()
-        content.setSpacing(GAP)
+        title.addWidget(navigation)
+        shell.addLayout(title)
         self.game_notice = Toast(self.surface)
         self.tabs.tabBar().hide()
-        content.addWidget(self.tabs, 1)
-        shell.addLayout(content, 1)
+        self.tts_toggle = self.tts_settings.enabled
+        self.right = pulse.RightPanel(self)
+        self.quick_page.widget().layout().addWidget(self.right,10)
+        shell.addWidget(self.tabs,1)
+        shell.addWidget(pulse.label("SameFreq    ·    "+APP_VERSION, "footer"))
         self.setCentralWidget(self.surface)
         self.page_snapshot = Snapshot(self.tabs)
         self.skin_snapshot = Snapshot(self.surface)
@@ -952,7 +962,7 @@ class MainWindow(QMainWindow):
         self.detail_effect.hide()
         self._apply_theme()
         self._refresh_glossary()
-        order = [*self.nav.buttons(), guide, self.start_button, self.stop_button,
+        order = [guide, *self.nav.buttons(), self.start_button, self.stop_button,
                  *self.game_group.buttons(), self.device_combo, self.refresh_button,
                  self.microphone_wizard_button, self.routing_button,
                  self.mode_combo, self.test_button, self.show_button, self.position_button,
@@ -964,6 +974,31 @@ class MainWindow(QMainWindow):
         for previous, following in zip(order, order[1:]):
             QWidget.setTabOrder(previous, following)
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self,"outer"):
+            pad = min(43,max(8,(self.width()-1120)//6))
+            pad = min(pad,max(8,(self.height()-740)//2))
+            self.outer.setContentsMargins(pad,pad,pad,pad)
+            self.brand.setVisible(self.width() >= 1050)
+            self.right.style_scene()
+
+    def _pulse_page(self, index):
+        image = None if self._low_power_ui() else self.page_snapshot.capture()
+        self.tabs.setCurrentWidget(self.quick_page)
+        self.right.setCurrentIndex(index)
+        self.right.sync()
+        self.nav.button(index).setChecked(True)
+        self.nav_capsule.select(self.nav.button(index))
+        self.page_snapshot.reveal(image,tokens.PAGE_MS)
+
+    def _open_control(self, key):
+        field = getattr(self, key)
+        page = self.audio_page if self.audio_page.isAncestorOf(field) else self.settings_page
+        self._navigate(self.tabs.indexOf(page))
+        page.ensureWidgetVisible(field, 12, 65)
+        field.setFocus()
+
     def _build_game_bar(self):
         game_bar = QFrame()
         game_bar.setObjectName("glassCard")
@@ -971,8 +1006,10 @@ class MainWindow(QMainWindow):
         games.setContentsMargins(GAP, INLINE, GAP, INLINE)
         games.setSpacing(INLINE)
         self.game_group = QButtonGroup(self)
+        self.game_keys = []
         game_order = {key: index for index, key in enumerate(tokens.SKINS)}
         for key in sorted(GAMES, key=lambda key: game_order.get(key, len(game_order))):
+            self.game_keys.append(key)
             button = GlassButton(GAMES[key])
             button.setProperty("gamePill", True)
             button.setCheckable(True)
@@ -1007,7 +1044,8 @@ class MainWindow(QMainWindow):
 
     def _build_quick_stats(self):
         self.quick_stats = QWidget()
-        row = QHBoxLayout(self.quick_stats)
+        self.quick_stats.setFixedWidth(292)
+        row = QGridLayout(self.quick_stats)
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(INLINE)
         self.quick_mode = self._compact("")
@@ -1045,7 +1083,7 @@ class MainWindow(QMainWindow):
             else:
                 value.setObjectName("statValue")
             layout.addWidget(value)
-            row.addWidget(card, 1)
+            row.addWidget(card, *divmod(row.count(), 2))
         self._set_quick_mode(self.settings.speed_mode)
         self._set_quick_audio(0)
         return self.quick_stats
@@ -1058,10 +1096,6 @@ class MainWindow(QMainWindow):
 
         row = QHBoxLayout()
         row.setSpacing(INLINE)
-        heading = QLabel(tr("app.live_status"))
-        heading.setObjectName("statValue")
-        row.addWidget(heading)
-        row.addStretch()
         self.live_backlog = QLabel()
         self.live_backlog.setObjectName("muted")
         self.live_backlog.hide()
@@ -1078,7 +1112,7 @@ class MainWindow(QMainWindow):
         row.addWidget(self.live_audio)
         layout.addLayout(row)
 
-        sentence = QHBoxLayout()
+        sentence = QVBoxLayout()
         sentence.setSpacing(INLINE)
         self.live_phase = QLabel()
         self.live_phase.setObjectName("statValue")
@@ -1136,9 +1170,9 @@ class MainWindow(QMainWindow):
             return {}
         size = self.model_combo.currentData()
         specs = self._model_channel.get("model_bundle", {}).get("component_compressed_bytes", {})
-        sizes = {"M2M100 418M": specs.get("m2m100_418M")}
+        sizes = {tr("app.0065"): specs.get("m2m100_418M")}
         bundle = self.catalog.get(size)
-        sizes[f"Whisper {size}"] = bundle.size if bundle else specs.get(f"whisper-{size}")
+        sizes[tr("app.0212", p0=size)] = bundle.size if bundle else specs.get(f"whisper-{size}")
         return sizes
 
     def _pick_theme_color(self, initial, title):
@@ -1193,6 +1227,7 @@ class MainWindow(QMainWindow):
 
     def _apply_theme(self):
         settings = self.settings
+        self.surface.pulse_background = settings.background_theme == "default"
         self.surface.set_background(settings.background_theme, settings.background_color, settings.game)
         stylesheet = glass_styles(settings.accent, settings.game)
         if stylesheet != self.styleSheet():
@@ -1222,8 +1257,24 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, tr("app.ui_language_restart_title"),
                                     tr("app.ui_language_restart"))
 
+    def _low_power_ui(self):
+        return self.settings.compute_device == "cpu" or (self._model_channel or {}).get("edition") == "cpu"
+
     def _sync_motion(self):
         reduced = self.settings.reduce_motion
+        self.right.sync()
+        if reduced:
+            for glint in self.findChildren(pulse.Glint):
+                glint.stop()
+                glint.parent().update()
+        self.signal_bars.reduced = reduced
+        self.signal_bars.low_power = self._low_power_ui()
+        self.scene.update()
+        if reduced:
+            self.entrance.motion.stop()
+            self.signal_bars.reset()
+        for switch in self.findChildren(Switch):
+            switch.set_reduced(reduced)
         for item in (*self.findChildren(LoadingSkeleton), self.caption_light, self.nav_capsule,
                      self.game_capsule, self.page_snapshot, self.skin_snapshot, self.detail_effect):
             item.set_reduced(reduced)
@@ -1237,7 +1288,7 @@ class MainWindow(QMainWindow):
     def _navigate(self, index):
         if self.tabs.currentIndex() == index:
             return
-        image = self.page_snapshot.capture()
+        image = None if self._low_power_ui() else self.page_snapshot.capture()
         self.tabs.setCurrentIndex(index)
         self.page_snapshot.reveal(image, tokens.PAGE_MS)
 
@@ -1414,7 +1465,7 @@ class MainWindow(QMainWindow):
         return spin
 
     def _check(self, label, value):
-        check = QCheckBox(label)
+        check = Switch(label)
         check.setChecked(value)
         check.toggled.connect(self._save_settings)
         return check
@@ -1772,6 +1823,8 @@ class MainWindow(QMainWindow):
     def _refresh_tts_voices(self):
         voice_id = preferred_voice(self._tts_voices or (), self.settings.target_language)
         self.tts_settings.set_voices(self._tts_voices, preferred_id=voice_id)
+        if hasattr(self, "right"):
+            self.right.sync()
 
     def _save_tts_settings(self):
         self.tts_settings.apply_to(self.settings)
@@ -2046,12 +2099,18 @@ class MainWindow(QMainWindow):
                     self.overlay.show()
             else:
                 self.overlay.apply_settings()
+            if self.signal_bars.low_power != self._low_power_ui():
+                self.scene.update()
+                self.surface.update()
+            self.signal_bars.low_power = self.overlay.low_power = self._low_power_ui()
             self._refresh_model_status()
         if self.pipeline and (old_device != settings.device_id or old_fast != settings.fast_mode
                               or old_model != settings.whisper_model or old_compute != settings.compute_device):
             self._restart_after_stop = True
             self.stop_translation()
         self._update_mode_hint()
+        if hasattr(self, "right"):
+            self.right.sync()
 
     def _mode_changed(self) -> None:
         game_mode = self.mode_combo.currentData() == "game"
@@ -2201,6 +2260,7 @@ class MainWindow(QMainWindow):
         microphone = preferred_microphone(devices, self.settings.microphone_id)
         self._apply_microphones(devices, microphone)
         if not persist:
+            self.right.sync()
             self._update_device_hint()
             return
         old = self.settings.microphone_id
@@ -2319,6 +2379,8 @@ class MainWindow(QMainWindow):
         self.run_icon.set_mode("spin", highlight=True)
         self.start_button.setEnabled(False)
         self.stop_button.setEnabled(True)
+        self.stop_button.show()
+        self.start_button.hide()
         self.pipeline.start()
 
     def _start_unavailable(self, message: str) -> None:
@@ -2344,6 +2406,8 @@ class MainWindow(QMainWindow):
         self.audio_icon.set_mode("idle")
         self.start_button.setEnabled(False)
         self.stop_button.setEnabled(False)
+        self.stop_button.hide()
+        self.start_button.setHidden(False)
         self.volume.hide()
         self.audio_icon.hide()
         self.diagnostic_label.hide()
@@ -2395,6 +2459,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(message)
         if message.startswith("音频采集失败"):
             self._set_quick_audio(0)
+            self.signal_bars.reset()
             self._caption_state("error", tr("app.capture_failed_hint", p0=message))
             self.diagnostic_label.setText(tr("app.capture_failed_hint", p0=message))
             self.diagnostic_label.show()
@@ -2412,6 +2477,8 @@ class MainWindow(QMainWindow):
             self.start_button.setText(tr("app.0176"))
             self.start_button.setEnabled(True)
             self.stop_button.setEnabled(False)
+            self.stop_button.hide()
+            self.start_button.setHidden(False)
 
     def _diagnostic(self, message: str) -> None:
         self.diagnostic_label.setText(tr("app.0177", p0=message))
@@ -2459,7 +2526,8 @@ class MainWindow(QMainWindow):
             self._refresh_run_icon()
             self._caption_state("default" if self._has_result else "empty",
                                 "" if self._has_result else tr("app.caption_listening"))
-        self.runtime_label.setText(tr("app.0189", p0=message))
+        display = message.replace("Whisper ", "").replace("M2M100 418M", tr("app.0065"))
+        self.runtime_label.setText(tr("app.0189", p0=display))
         self.runtime_label.show()
         runtime, marker, model = message.partition(" · Whisper ")
         devices = runtime.rsplit(" · ", 1)[0].replace(tr("app.0190"), "").replace(tr("app.0191"), "")
@@ -2483,12 +2551,15 @@ class MainWindow(QMainWindow):
         self.original_label.setProperty("bilingual", bilingual)
         self.language_label.setText(tr("app.0193", p0=LANGUAGES.get(language, language)) if language else "")
         self.language_label.setVisible(bool(language))
-        self.original_label.setText(tr("app.0194", p0=original) if original else "")
+        self.original_label.setText(original or "")
         self.original_label.setVisible((self.settings.show_original or bilingual) and bool(original))
         if self.chinese_label.property("quiet"):
             self.chinese_label.setProperty("quiet", False)
             self.chinese_label.style().unpolish(self.chinese_label)
             self.chinese_label.style().polish(self.chinese_label)
+        if not self.settings.reduce_motion and not self._low_power_ui() and self.scene.isVisible():
+            self.entrance.motion.stop()
+            self.entrance.motion.start()
         self.chinese_label.setText(translated)
         self.chinese_label.show()
         hint = tr("app.caption_latency_historical") if historical else tr("app.caption_latency_measured")
@@ -2567,6 +2638,10 @@ class MainWindow(QMainWindow):
 
     def _set_quick_audio(self, level):
         active = self.pipeline is not None and level >= 0.02
+        if self.pipeline is None:
+            self.signal_bars.reset()
+        else:
+            self.signal_bars.feed(level if active else 0)
         self.quick_volume.setValue(int(level * 100) if active else 0)
         self.quick_volume.setTextVisible(self.pipeline is not None)
         self.quick_audio_icon.set_level(level if active else 0)
@@ -2607,15 +2682,23 @@ class MainWindow(QMainWindow):
     def _check_update(self) -> None:
         if self._update_busy:
             return
-        if sys.platform != "win32" or not getattr(sys, "frozen", False):
-            QMessageBox.information(self, tr("app.0222"), tr("app.0223"))
-            return
+        self._pulse_page(7)
+        self._pending_release = None
+        self.update_icon.set_mode("idle")
+        self.install_now.hide()
+        self.update_notes_label.hide()
+        self.update_version_label.hide()
         if windows_updates.update_in_progress():
             self._set_update_status(tr("app.update_in_progress"))
             return
         self._set_update_busy(True)
         try:
             channel = load_channel()
+            if channel["channel"] == "github":
+                edition = channel.get("edition","gpu")
+                channel = load_channel(pulse.ROOT / "config/update_channel_domestic.json")
+                channel["edition"] = edition
+            channel = dict(channel,channel="domestic")
         except Exception as exc:
             self._update_error(str(exc))
             return
@@ -2636,13 +2719,24 @@ class MainWindow(QMainWindow):
             self._domestic_update = release.source == "domestic"
         if release is None:
             self._set_update_busy(False)
-            self.update_version_label.setText(tr("app.0225", p0=APP_VERSION, p1=APP_VERSION))
+            self.update_version_label.hide()
             self._set_update_status(tr("app.0226", p0=APP_VERSION))
             return
+        self.update_version_label.show()
         self.update_version_label.setText(tr("app.0227", p0=APP_VERSION, p1=release.version))
         self.update_notes_label.setText(tr("app.0228", p0=release.notes[:600] or tr("app.0315")))
         self.update_notes_label.show()
         self._set_update_status(tr("app.0229", p0=release.version))
+        self._pending_release = release
+        self._set_update_busy(False)
+        self.install_now.setText(pulse.txt("下载更新 ","Download ")+str(release.version))
+        self.install_now.show()
+        self.update_icon.set_mode("pulse")
+
+    def _confirm_update(self):
+        release = getattr(self, "_pending_release", None)
+        if self._update_busy or not release:
+            return
         box = QMessageBox(self)
         box.setWindowTitle(tr("app.0230"))
         box.setTextFormat(Qt.TextFormat.PlainText)
@@ -2653,6 +2747,10 @@ class MainWindow(QMainWindow):
         if box.exec() != QMessageBox.StandardButton.Yes:
             self._set_update_busy(False)
             return
+        if sys.platform != "win32" or not getattr(sys, "frozen", False):
+            QMessageBox.information(self, tr("app.0222"), tr("app.0223"))
+            return
+        self._set_update_busy(True)
         self._set_update_status(tr("app.0234", p0=release.version))
         for button in (self.update_button, self.settings_update_button):
             button.setText(tr("app.0235"))
@@ -2707,11 +2805,15 @@ class MainWindow(QMainWindow):
 
     def _update_error(self, message: str) -> None:
         self._set_update_busy(False)
-        self._set_update_status(tr("app.0241", p0=message))
-        QMessageBox.warning(self, tr("app.0242"), message)
+        self._set_update_status(tr("app.0241", p0=message[:200]))
+        self.update_icon.set_mode("idle")
+        self._announce(tr("app.0242"))
 
     def _set_update_busy(self, busy: bool) -> None:
         self._update_busy = busy
+        self.check_now.setEnabled(not busy)
+        self.install_now.setEnabled(not busy)
+        self.update_icon.set_mode("spin" if busy else "done", restart=True)
         for button in (self.update_button, self.settings_update_button):
             button.setText(tr("app.0243") if busy else tr("app.0244"))
             button.setEnabled(not busy)
@@ -2721,8 +2823,7 @@ class MainWindow(QMainWindow):
             self.update_cancel_button.setEnabled(True)
 
     def _set_update_status(self, text: str) -> None:
-        self.update_label.setText(text)
-        self.update_label.setVisible(bool(text))
+        self.update_status.setText(text)
 
     def _show_update_result(self) -> None:
         if windows_updates.update_in_progress():
@@ -3380,7 +3481,11 @@ def run() -> int:
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         handlers=[logging.FileHandler(APP_DIR / "app.log", encoding="utf-8"),
                                   logging.StreamHandler()])
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("SameFreq.Desktop")
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon(str(Path(__file__).resolve().parents[2] / "assets" / "app_icon.ico")))
     app.setApplicationName(tr("app.0312"))
     window = MainWindow()
     window.show()

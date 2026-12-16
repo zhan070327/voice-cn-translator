@@ -1,9 +1,11 @@
-SameFreq 0.9.0 · 私有候选 / Private candidate
+SameFreq 0.9.0
 
-在线模式提供 5 小时免费试用；计时仅在在线使用时进行。¥29/月为占位信息，当前不收费。
-日语和韩语已接入识别、翻译路由及成对词库；真实 Windows Valorant 对局效果尚待验收。德语、法语、西班牙语尚未接入，本版顺延。
-保留手动覆盖安装作为升级兜底。Windows 真机原地升级尚未验证。
+声波玻璃界面新增「关于与更新」，可查看版本和检查更新。
+极速模式提供在线识别与翻译，免费试用 5 小时，仅在线使用时扣减。¥29/月为占位，暂不收费。
+日语、韩语支持识别、翻译和双语字幕，真实对局效果待验证。德语、法语和西班牙语暂未接入。
+Windows 真机在线升级尚未验证。升级失败时，请备份设置后用同版型安装包手动覆盖。
 
-Online mode includes a five-hour free trial; time is consumed only during online use. The ¥29/month plan is a placeholder and is not charged.
-Japanese and Korean recognition, translation routing, and pair glossaries are included; real Windows Valorant match quality awaits validation. German, French, and Spanish are deferred and are not enabled in this candidate.
-Manual overwrite installation remains the upgrade fallback. In-place upgrade on a Windows PC has not been verified.
+The new glass interface includes a live waveform and an About & Updates tab.
+Extreme mode offers online speech recognition and translation with five free hours. Only online usage counts. ¥29/month is a placeholder. No charges apply.
+Japanese and Korean support recognition, translation and bilingual captions. Live match testing is pending. German, French and Spanish are deferred.
+Online upgrades on a Windows PC remain unverified. If an upgrade fails, back up settings and install the matching CPU or GPU edition over the existing copy.

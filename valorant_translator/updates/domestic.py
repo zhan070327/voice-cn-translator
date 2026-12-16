@@ -115,14 +115,25 @@ def parse_manifest(payload: bytes, hosts: tuple[str, ...], current: str = APP_VE
 
 def find_update(channel: dict, current: str = APP_VERSION) -> Release | None:
     url = channel["manifest_url"]
-    try:
-        with urlopen(Request(url, headers={"Accept": "application/json",
-                                           "User-Agent": f"VoiceCNTranslator/{APP_VERSION}"}),
-                     timeout=15) as response:
-            validate_url(response.geturl(), (urlparse(url).hostname,))
-            payload = response.read(MAX_MANIFEST_BYTES + 1)
-    except UpdateError:
-        raise
-    except Exception as exc:
-        raise UpdateError(f"无法获取国内更新清单：{exc}") from exc
+    # Only the official bucket has a second trusted origin. Never retry a rejected manifest.
+    bucket = "valorant-translator-update-1535709511"
+    mirror = f"{bucket}.cos.accelerate.myqcloud.com"
+    urls = [url]
+    if (url == f"https://{bucket}.cos.ap-guangzhou.myqcloud.com/latest.json"
+            and mirror in channel["download_hosts"]):
+        urls.append(f"https://{mirror}/latest.json")
+    for endpoint in urls:
+        try:
+            with urlopen(Request(endpoint, headers={"Accept": "application/json",
+                                                    "User-Agent": f"VoiceCNTranslator/{APP_VERSION}"}),
+                         timeout=5 if len(urls) > 1 and endpoint == url else 15) as response:
+                validate_url(response.geturl(), (urlparse(endpoint).hostname,))
+                payload = response.read(MAX_MANIFEST_BYTES + 1)
+            break
+        except UpdateError:
+            raise
+        except Exception as exc:
+            if isinstance(exc, OSError) and endpoint != urls[-1]:
+                continue
+            raise UpdateError(f"无法获取国内更新清单：{exc}") from exc
     return parse_manifest(payload, channel["download_hosts"], current, edition=channel.get("edition", "gpu"))

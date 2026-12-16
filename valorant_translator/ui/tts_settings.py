@@ -1,7 +1,8 @@
 """Controls for local speech playback in the desktop settings page."""
 
 from PySide6.QtCore import QObject, QSignalBlocker, Qt, Signal
-from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QSizePolicy, QSlider, QWidget
+from valorant_translator.ui.signal_glass import Switch
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QSizePolicy, QSlider, QWidget
 
 from valorant_translator.ui.glass import GlassButton
 from valorant_translator.ui.texts import tr
@@ -17,7 +18,7 @@ class TTSSettingsWidget(QObject):
         self._voice_id = settings.tts_voice_id
         self._preview = preview
 
-        self.enabled = QCheckBox(tr("tts.enabled"))
+        self.enabled = Switch(tr("tts.enabled"))
         self.enabled.setObjectName("ttsEnabled")
         form.addRow(self.enabled)
         notice = QLabel(tr("tts.experimental_notice"))

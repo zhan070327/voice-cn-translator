@@ -157,7 +157,7 @@ class Onboarding(QDialog):
             self.title.setText(tr("onboarding.0011"))
             self._set_details(tr("onboarding.download_instructions"))
             sizes = w.download_sizes()
-            models = [f"Whisper {w.model_combo.currentData()}", "M2M100 418M"]
+            models = [tr("app.0212", p0=w.model_combo.currentData()), tr("app.0065")]
             models = [f"{model} · {sizes[model] / 1024**2:,.1f} MiB" if sizes.get(model) else model
                       for model in models]
             self.context.setText("\n".join((" · ".join(models), tr("onboarding.recommend_model", p0=self._recommendation()))))

@@ -458,3 +458,36 @@ def test_windows_updater_does_not_restart_mismatched_executable(tmp_path):
     assert completed.returncode == 1, diagnostics
     assert "restarted" not in completed.stdout
     assert "更新失败" in message and "版本" in message
+
+
+def test_official_cos_mirror_is_only_used_after_transport_failure(monkeypatch):
+    from pathlib import Path
+    config = domestic.load_channel(Path("config/update_channel_domestic.json"))
+    primary = config["manifest_url"]
+    mirror = primary.replace("cos.ap-guangzhou.", "cos.accelerate.")
+    requests = []
+
+    def fetch(req, **kwargs):
+        requests.append(req.full_url)
+        if req.full_url == primary:
+            raise TimeoutError()
+        payload = manifest(version="0.8.0", url=primary.replace("latest.json", github.INSTALLER_NAME))
+        return Response(json.dumps(payload).encode(), req.full_url)
+
+    monkeypatch.setattr(domestic, "urlopen", fetch)
+    assert str(domestic.find_update(config, "0.7.0").version) == "0.8.0"
+    assert requests == [primary, mirror]
+    requests.clear()
+    with pytest.raises(github.UpdateError):
+        domestic.find_update(dict(config, download_hosts=HOSTS))
+    assert requests == [primary]
+    requests.clear()
+
+    def invalid(req, **kwargs):
+        requests.append(req.full_url)
+        return Response(b"{}", req.full_url)
+
+    monkeypatch.setattr(domestic, "urlopen", invalid)
+    with pytest.raises(github.UpdateError):
+        domestic.find_update(config)
+    assert requests == [primary]

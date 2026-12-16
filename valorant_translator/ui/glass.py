@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from .material import finish
 from functools import lru_cache
 
 from PySide6.QtCore import Property, QEasingCurve, QEvent, QPropertyAnimation, QRect, QRectF, QSize, Qt
@@ -130,12 +131,14 @@ class GlassButton(QPushButton):
 
     @visualHover.setter
     def visualHover(self, value):
-        if round(self._hover * 4) != round(value * 4):
+        if self.objectName() not in ("guide", "more"):
+            self.update()
+        elif round(self._hover * 4) != round(value * 4):
             option = QStyleOptionButton()
             self.initStyleOption(option)
             inner = self.style().subElementRect(QStyle.SubElement.SE_PushButtonContents, option, self)
             span = self.fontMetrics().horizontalAdvance(self.text()) + SIZE + 4
-            left = inner.left() if self.property("navigation") else inner.center().x() - span // 2
+            left = inner.center().x() - span // 2
             region = QRect(left, inner.center().y() - SIZE // 2, SIZE, SIZE)
             self.update(region.adjusted(-7, -3, 7, 3))
         self._hover = value
@@ -149,7 +152,7 @@ class GlassButton(QPushButton):
             self.visualScale = 1.0
 
     def _animate_hover(self, target):
-        if not self._reduced and self._line_icon and self.isEnabled() and self.isVisible() and not self.window().isMinimized():
+        if not self._reduced and self.isEnabled() and self.isVisible() and not self.window().isMinimized():
             self._hover_animation.stop()
             self._hover_animation.setStartValue(self._hover)
             self._hover_animation.setEndValue(target)
@@ -214,6 +217,9 @@ class GlassButton(QPushButton):
             option.icon = button_icon(self._line_icon, self._line_color(), round(self._hover * 4))
             option.iconSize = self.iconSize() * (1 + 0.28 * self._dock_opacity)
         painter.drawControl(QStyle.ControlElement.CE_PushButton, option)
+        if (self.objectName() not in ("guide", "more") and self.parentWidget()
+                and self.parentWidget().objectName() != "nav" and hasattr(self.window(), "right")):
+            finish(painter, self.rect(), 11, self._hover * .7 + (1 - scale) * 20)
         if scale < 1:
             painter.setPen(QColor("transparent"))
             painter.setBrush(QColor(0, 0, 0, round((1 - scale) * 1600)))
@@ -343,6 +349,9 @@ class GlassSurface(QWidget):
             self.update()
 
     def paintEvent(self, event):
+        if getattr(self,"pulse_background",False):
+            from .pulse import Canvas
+            return Canvas.paintEvent(self,event)
         with QPainter(self) as painter:
             painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             painter.drawPixmap(self.rect(), _background_pixmap(self._background))
@@ -375,6 +384,7 @@ def glass_styles(accent: str, game="valorant") -> str:
     display = display_style()
     rim = rgba(t.MUTED, t.GLASS_RIM_ALPHA)
     top = rgba(t.MUTED, t.GLASS_HIGHLIGHT_ALPHA)
+    from .pulse import STYLE
     return f"""
         * {{ color: {t.TEXT}; font-family: "{t.BODY_FONT}"; font-size: {t.BODY}px; }}
         QLabel, QScrollArea, QScrollArea QWidget#pageBody, QTabWidget::pane {{
@@ -402,14 +412,14 @@ def glass_styles(accent: str, game="valorant") -> str:
         QFrame#warning QLabel {{ color: {t.WARNING}; font-size: {t.CAPTION}px; }}
         QLabel#toast {{ padding: {t.INLINE}px {t.INSET}px; color: {t.INFO}; }}
         QLabel#toast[success="true"] {{ color: {t.SUCCESS}; }}
-        QFrame#hero, QFrame#sidebar, QFrame#glassCard, QGroupBox#glassSection, QFrame#dock {{
+        QFrame#hero, QFrame#navigationBar, QFrame#glassCard, QGroupBox#glassSection, QFrame#dock {{
             background: {glass_fill(panel)}; border: 1px solid {rim}; border-top-color: {top};
             border-radius: {t.RADIUS}px;
         }}
         QFrame#hero {{
             background: {glass_fill(surface)}; border: 1px solid {rim}; border-top-color: {top};
         }}
-        QFrame#captionWell {{ background: {surface}; border: 0; border-radius: {t.CONTROL_RADIUS}px; }}
+        QFrame#captionWell {{ background: {rgba(surface, 165)}; border: 0; border-radius: {t.CONTROL_RADIUS}px; }}
         QFrame#hero QPushButton, QGroupBox[compactRun="true"] QPushButton {{
             padding: {t.HERO_BUTTON_PAD_Y}px {t.INSET}px;
         }}
@@ -436,7 +446,13 @@ def glass_styles(accent: str, game="valorant") -> str:
         QPushButton[gamePill="true"], QPushButton[navigation="true"] {{
             padding: {t.INSET}px; border-radius: {t.RADIUS}px;
         }}
-        QPushButton[navigation="true"] {{ text-align: left; }}
+        QPushButton[navigation="true"] {{ text-align: center; padding: 10px 6px; font-weight: 500; }}
+        QPushButton[navigation="true"]:checked {{
+            background: #174346; color: #9cfff1; border: 1px solid #5eead4; font-weight: 700;
+        }}
+        QPushButton[compactAction="true"] {{ padding: 6px 14px; }}
+        Switch::indicator {{ width: 38px; height: 22px; background: transparent; border: none; }}
+        Switch {{ spacing: 10px; }}
         QComboBox, QSpinBox, QLineEdit {{ padding: {t.INLINE}px {t.INSET}px; }}
         QComboBox QAbstractItemView, QMenu, QToolTip {{
             background: {panel}; color: {t.TEXT}; border: 1px solid {t.EDGE};
@@ -508,4 +524,5 @@ def glass_styles(accent: str, game="valorant") -> str:
         QTreeWidget#recentTranslations::item {{ padding: 0 {t.INLINE}px; }}
         QTreeWidget#recentTranslations::item:hover {{ background: {panel}; }}
         QTableWidget {{ background: {surface}; gridline-color: {t.EDGE}; }}
+    {STYLE}
     """

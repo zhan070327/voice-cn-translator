@@ -20,7 +20,10 @@ def main() -> None:
         canvas = QImage(size, size, QImage.Format.Format_ARGB32)
         canvas.fill(Qt.GlobalColor.transparent)
         painter = QPainter(canvas)
-        renderer.render(painter)
+        if size < 32:
+            QSvgRenderer(str(root / "assets" / "app_icon_16.svg")).render(painter)
+        else:
+            renderer.render(painter)
         painter.end()
         data = QByteArray()
         buffer = QBuffer(data)

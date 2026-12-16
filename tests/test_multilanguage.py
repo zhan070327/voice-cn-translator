@@ -257,12 +257,12 @@ def test_ui_language_switches_copy_and_english_covers_every_key():
     assert not missing, f"en.json is missing keys: {missing[:10]}"
     try:
         assert texts.set_language("en") == "en"
-        assert texts.tr("app.0001") == "SameFreq"
+        assert texts.tr("app.0001") == "同频 SameFreq"
         assert texts.tr("app.target_language") == "Subtitle language"
         assert texts.tr("app.ui_language") == "Interface language"
     finally:
         texts.set_language("zh")
-    assert texts.tr("app.0001") == "同频 / SameFreq"
+    assert texts.tr("app.0001") == "同频 SameFreq"
 
 
 def test_cloud_passes_language_and_target_through():

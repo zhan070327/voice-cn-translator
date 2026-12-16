@@ -150,7 +150,8 @@ def test_main_window_starts_without_models(qapp, monkeypatch, tmp_path):
     window.advanced_button.click()
     assert window.advanced_fields.isHidden()
     assert previous == (window.vad_spin.value(), window.timeout_spin.value(), window.age_spin.value())
-    for button in (*window.nav.buttons(), window.download_button, window.import_button, window.refresh_button,
+    assert all(button.text() for button in window.nav.buttons())
+    for button in (window.download_button, window.import_button, window.refresh_button,
                    window.test_button, window.start_button, window.stop_button, window.talk_button, window.reverse_copy):
         assert not button.icon().isNull()
 
@@ -365,8 +366,8 @@ def test_theme_switches_are_independent_saved_and_shared_with_onboarding(qapp, m
         assert guide.action.width() < guide.width() / 3
         assert guide.action.objectName() != "primary"
         assert "离线翻译" in guide.details.text()
-        assert "M2M100 418M" in guide.context.text()
-        assert "推荐 Whisper" in guide.context.text()
+        assert "本地翻译模型" in guide.context.text()
+        assert "推荐识别模型" in guide.context.text()
         assert guide.transfer.isVisible() and "4.7 MiB/s" in guide.transfer.text()
         assert guide.transfer.fontMetrics().height() <= guide.transfer.height()
         assert "预计" in guide.transfer.toolTip()
@@ -826,6 +827,7 @@ def test_upgrade_truthful_loading_empty_and_errors(qapp, monkeypatch, tmp_path):
         window._result(SubtitleResult("A main", "A 大。", "en", 0.2, 0.1, 0.35))
         assert window.chinese_label.text() == "A 大。"
         assert window.language_label.width() > 0
+        window.tabs.setCurrentWidget(window.runtime_page)
         assert window.latency_stat.isVisible() and "0.35" in window.latency_stat.text()
         assert window.confidence_label.isHidden()
         window.tabs.setCurrentWidget(window.runtime_page)
@@ -840,14 +842,16 @@ def test_upgrade_truthful_loading_empty_and_errors(qapp, monkeypatch, tmp_path):
         window._status("模型下载失败：网络中断")
         window._download_done()
         assert not window.model_loading.isVisible() and "网络中断" in window.model_state.text()
-        window.nav.button(window.tabs.indexOf(window.history_page)).click()
+        window.nav.button(4).click()
+        window.right.history_action.click()
         assert window.history_loading.isVisible()
         assert _wait_for(lambda: "暂无翻译历史" in window.history_state.text())
         monkeypatch.setattr(window.history, "recent", lambda *_: (_ for _ in ()).throw(OSError("读写失败")))
         window._request_history()
         assert _wait_for(lambda: "读写失败" in window.history_state.text())
         window.game_group.buttons()[1].click()
-        window.nav.button(window.tabs.indexOf(window.settings_page)).click()
+        window.nav.button(4).click()
+        window.right.glossary_action.click()
         assert window.glossary_loading.isVisible()
         assert _wait_for(lambda: window.glossary_status.text() == "该游戏词库建设中，暂用通用翻译")
         monkeypatch.setattr(ui, "read_default_glossary", lambda *_: (_ for _ in ()).throw(ValueError("词库损坏")))
@@ -1063,12 +1067,12 @@ def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_siz
             assert scroll.verticalScrollBar().maximum() == 0
             assert scroll.horizontalScrollBar().maximum() == 0
             assert not scroll.verticalScrollBar().isVisible()
-            for control in (window.hero, window.quick_stats, window.quick_actions,
-                            window.start_button, window.stop_button):
+            for control in (window.hero, window.scene, window.right, window.start_button):
                 assert control.isVisible()
                 assert viewport.rect().contains(QRect(control.mapTo(viewport, QPoint()), control.size()))
-            assert not window.hero.geometry().intersects(window.quick_stats.geometry())
-            assert not window.quick_stats.geometry().intersects(window.quick_actions.geometry())
+            assert not window.hero.geometry().intersects(window.scene.geometry())
+            assert not window.scene.geometry().intersects(window.right.geometry())
+            assert not window.stop_button.isVisible()
 
         assert window.size().toTuple() == (1160, 840)
         check_quick_start()
@@ -1210,8 +1214,8 @@ def test_quick_start_shows_live_pipeline_progress_without_changing_tabs(qapp, mo
     try:
         window._apply_devices([AudioDevice("mic", "测试麦克风", False)])
         qapp.processEvents()
-        stats_geometry = window.quick_stats.geometry()
-        audio_geometry = window.quick_audio_icon.geometry()
+        stats_geometry = window.hero.geometry()
+        audio_geometry = window.scene.geometry()
         assert window.live_phase.text() == "空闲"
         assert window.live_sentence.text() == "等待说话"
         assert window.live_audio.isHidden()
@@ -1243,8 +1247,8 @@ def test_quick_start_shows_live_pipeline_progress_without_changing_tabs(qapp, mo
         assert window.live_backlog.isHidden()
         assert window.tabs.currentWidget() is window.quick_page
         assert window.quick_page.verticalScrollBar().maximum() == 0
-        assert window.quick_stats.geometry() == stats_geometry
-        assert window.quick_audio_icon.geometry() == audio_geometry
+        assert window.hero.geometry() == stats_geometry
+        assert window.scene.geometry() == audio_geometry
         window.resize(920, 640)
         qapp.processEvents()
         viewport = window.quick_page.viewport()
@@ -1676,7 +1680,7 @@ def test_runtime_selfcheck_stays_read_only_and_ignores_stale_results(qapp, monke
 
 
 @pytest.mark.parametrize(("game", "opacity", "baseline"), [
-    ("valorant", 65, "9f5944eab8dabd83a8b52196e54e764ba0db7670cbf21ddce68966292d54fedd"),
+    ("valorant", 65, "d9e69303157c3fddf2255d1a2d1d92c0d1c8c25a1d6aeb51e0dfe23be1c9c552"),
     ("cs2", 0, "e1f0e0e544ed4da1a371804147f08a3a5ff2a61c130b0c35334a6ad74b6b3891"),
     ("apex", 100, "458d51b74d86790e886407db8d7a2741fbff3c1aa220d4117a8182bf8fba90b0"),
 ])
@@ -1685,7 +1689,7 @@ def test_follow_game_caption_theme_matches_baseline(qapp, monkeypatch, game, opa
 
     from valorant_translator.ui import overlay
 
-    # Recorded against b9ba3a9 with a fixed font string for cross-platform QSS parity.
+    # Opacity endpoints retain b9ba3a9 styling. The 65% sample uses translucent backing.
     monkeypatch.setattr(overlay, "display_style", lambda: "BASELINE_FONT_STYLE")
     widget = SubtitleOverlay(Settings(game=game, overlay_opacity=opacity))
     try:
@@ -1735,7 +1739,13 @@ def test_caption_theme_persistence_import_and_rollback(qapp, monkeypatch, tmp_pa
         assert window.pipeline.mock_calls == []
         if theme in tokens.CAPTION_PALETTES:
             palette = tokens.CAPTION_PALETTES[theme]
-            assert f"background: {palette.background};" in overlay.rows[0][0].styleSheet()
+            style = overlay.rows[0][0].styleSheet()
+            if theme == "dark":
+                from valorant_translator.ui.glass import rgba
+                assert "QFrame#captionBacking { background: qlineargradient" in style
+                assert f"stop:.36 {rgba(palette.background, 199)}" in style
+            else:
+                assert f"background: {palette.background};" in style
             assert f"color: {palette.text};" in overlay.rows[0][0].styleSheet()
 
     def write_v1(**extra):
@@ -2246,5 +2256,186 @@ def test_pair_result_in_bilingual_overlay(qapp, monkeypatch, tmp_path, code, spo
         assert spoken in window.original_label.text()
         assert window.overlay.rows[-1][2].text() == spoken
         assert window.overlay.rows[-1][3].text() == "快攻 A。"
+    finally:
+        window.close()
+
+
+def test_samefreq_navigation_wave_and_motion(qapp, monkeypatch, tmp_path):
+    from valorant_translator.ui.signal_glass import Switch
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    try:
+        assert window.windowTitle() == "同频 SameFreq"
+        assert not window.windowIcon().isNull()
+        buttons = window.nav.buttons()
+        assert len({b.y() for b in buttons}) == 1
+        for button in buttons:
+            assert button.width() >= button.fontMetrics().horizontalAdvance(button.text()) + 20
+        wave = window.signal_bars
+        window._set_quick_audio(.9)
+        assert not any(wave.samples)
+        window.pipeline = SimpleNamespace(stop=lambda: None)
+        window._set_quick_audio(.6)
+        assert wave.samples[-1] == .6
+        window.pipeline = None
+        window._set_quick_audio(0)
+        assert not any(wave.samples)
+        assert len(buttons) == window.right.count() == 8
+        for index, target in enumerate((window.device_combo, window.font_spin, window.speed_combo)):
+            window.nav.button(index).click()
+            window.right.currentWidget().findChild(type(window.start_button), "more").click()
+            qapp.processEvents()
+            assert target.isVisible()
+            window.nav.button(0).click()
+        window._set_reduce_motion(True)
+        assert wave.reduced
+        assert all(s.reduced for s in window.findChildren(Switch))
+        window.overlay.add_subtitle("测试")
+        assert not window.overlay.rows[-1][-1].motion.state().value
+    finally:
+        window.close()
+
+
+def test_caption_motion_respects_cpu_and_reduced(qapp):
+    overlay = SubtitleOverlay(Settings())
+    try:
+        overlay.show()
+        overlay.add_subtitle("字幕")
+        motion = overlay.rows[-1][-1].motion
+        assert motion.state().value
+        overlay.settings.reduce_motion = True
+        overlay.refresh_theme()
+        assert not motion.state().value
+        overlay.settings.reduce_motion = False
+        overlay.low_power = True
+        overlay.add_subtitle("第二句")
+        assert not motion.state().value
+    finally:
+        overlay.close()
+
+def test_pulse_update_states_and_settings(qapp, monkeypatch, tmp_path):
+    import json
+    from threading import Event
+    from valorant_translator.ui import app as ui
+    from valorant_translator.updates import domestic
+    from valorant_translator.updates.github import INSTALLERS
+    from valorant_translator.version import APP_VERSION
+
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    url = "https://updates.example.org/latest.json"
+    initiated = Event()
+    ready = Event()
+    version = APP_VERSION
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def geturl(self):
+            return url
+
+        def read(self, size):
+            assert ready.wait(3)
+            return json.dumps(dict(version=version, release_notes="测试说明",
+                                   download_url="https://updates.example.org/"+INSTALLERS["gpu"],
+                                   size=100, sha256="a"*64)).encode()
+
+    def fetch(request, **kwargs):
+        assert request.full_url == url
+        initiated.set()
+        return Response()
+
+    monkeypatch.setattr(ui, "load_channel", lambda: dict(channel="dual", manifest_url=url,
+                                                         download_hosts=("updates.example.org",)))
+    monkeypatch.setattr(domestic, "urlopen", fetch)
+    monkeypatch.setattr(ui.windows_updates, "update_in_progress", lambda: False)
+    try:
+        window.nav.button(1).click()
+        for source, control, _ in window.right.bindings:
+            if source in (window.opacity_spin, window.font_spin):
+                control.setValue(source.minimum())
+                assert source.value() == source.minimum()
+        assert window.settings.overlay_opacity == window.opacity_spin.minimum()
+        assert window.settings.font_size == window.font_spin.minimum()
+        from valorant_translator.audio.tts import Voice
+        window.nav.button(3).click()
+        window._set_tts_voices((Voice("zh", "Chinese", ("zh-CN",)), Voice("en", "English", ("en-US",))))
+        voice = next(dst for src,dst,_ in window.right.bindings if src is window.tts_settings.voice)
+        assert voice.isEnabled()
+        voice.activated.emit(1)
+        assert window.settings.tts_voice_id == "en"
+        window.nav.button(7).click()
+        window.check_now.click()
+        assert initiated.wait(2) and not window.check_now.isEnabled()
+        assert window.update_icon.mode == "spin"
+        ready.set()
+        assert _wait_for(lambda: "已是最新" in window.update_status.text())
+        assert window.install_now.isHidden()
+        version = "99.0.0"
+        window.check_now.click()
+        assert _wait_for(lambda: window.install_now.isVisible())
+        assert version in window.install_now.text() and "测试说明" in window.update_notes_label.text()
+        monkeypatch.setattr(domestic, "urlopen", lambda *_args, **_kwargs: (_ for _ in ()).throw(OSError("offline")))
+        window.check_now.click()
+        assert _wait_for(lambda: "失败" in window.update_status.text())
+        assert window.check_now.isEnabled() and window.install_now.isHidden()
+    finally:
+        ready.set()
+        window.close()
+
+def test_pulse_frost_cache_low_power_and_reduced(qapp, monkeypatch, tmp_path):
+    from unittest.mock import Mock
+    from valorant_translator.ui import pulse
+    from PySide6.QtCore import QEvent
+
+    blur = Mock(wraps=pulse.frost)
+    monkeypatch.setattr(pulse, "frost", blur)
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    try:
+        window.settings.compute_device = "auto"
+        window._sync_motion()
+        window.grab()
+        assert blur.called
+        blur.reset_mock()
+        for level in (.2, .4, .8):
+            window.signal_bars.feed(level)
+            window.grab()
+        blur.assert_not_called()
+        window.settings.compute_device = "cpu"
+        window._sync_motion()
+        window.resize(1200, 850)
+        window.scene.haze = None
+        window.grab()
+        assert window.signal_bars.low_power
+        blur.assert_not_called()
+        control = window.right.game
+        control.glint.eventFilter(control, QEvent(QEvent.Type.Enter))
+        QTest.qWait(60)
+        assert control.glint.light() > 0
+        window._set_reduce_motion(True)
+        assert control.glint.light() == 0 and not control.glint.state().value
+        assert not any(window.signal_bars.samples)
+    finally:
+        window.close()
+
+
+def test_glass_release_version_and_navigation(qapp, monkeypatch, tmp_path):
+    from valorant_translator.version import APP_VERSION
+    window = _launch_upgrade_preview(monkeypatch, tmp_path)
+    try:
+        window.resize(1, 1)
+        assert len(window.nav.buttons()) == 8
+        for index in range(8):
+            window.nav.button(index).click()
+            qapp.processEvents()
+            assert window.right.currentIndex() == index
+            assert window.right.currentWidget().horizontalScrollBar().maximum() == 0
+        assert APP_VERSION in window.findChild(QLabel, "footer").text()
+        texts = [item.text() for item in window.right.currentWidget().findChildren(QLabel)]
+        assert any(APP_VERSION in s for s in texts)
+        assert any("¥29" in s for s in texts)
     finally:
         window.close()

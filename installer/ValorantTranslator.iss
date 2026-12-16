@@ -1,8 +1,8 @@
 #if GetEnv("VALORANT_CPU_PACKAGE") == "1"
-  #define MyAppName "同频 CPU 版"
+  #define MyAppName "同频 SameFreq CPU 版"
   #define MySetupName "SameFreq_CPU_Beta_Setup"
 #else
-  #define MyAppName "同频"
+  #define MyAppName "同频 SameFreq"
   #define MySetupName "SameFreq_Beta_Setup"
 #endif
 #define MyAppVersion "0.9.0"
@@ -18,6 +18,8 @@ DefaultDirName={localappdata}\Programs\VoiceCNTranslator
 #endif
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+VersionInfoProductName={#MyAppName}
+VersionInfoDescription={#MyAppName}
 VersionInfoVersion={#MyAppVersion}
 VersionInfoTextVersion={#MyAppVersion}
 VersionInfoProductTextVersion={#MyAppVersion}
@@ -45,11 +47,11 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; Flags: checkedonce
 Source: "..\dist\ValorantTranslator\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; AppUserModelID: "SameFreq.Desktop"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; AppUserModelID: "SameFreq.Desktop"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExe}"; Description: "立即启动同频"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExe}"; Description: "立即启动同频 SameFreq"; Flags: nowait postinstall skipifsilent
 
 [Code]
 procedure CurStepChanged(CurStep: TSetupStep);

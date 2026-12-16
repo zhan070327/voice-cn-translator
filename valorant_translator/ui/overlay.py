@@ -1,5 +1,6 @@
 from __future__ import annotations
 from valorant_translator.ui.texts import tr
+from valorant_translator.ui.signal_glass import CaptionEntrance
 
 import sys
 import time
@@ -7,7 +8,7 @@ from dataclasses import dataclass
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QGuiApplication, QPalette
-from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsOpacityEffect, QHBoxLayout,
+from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout,
                                QLabel, QSizePolicy, QVBoxLayout, QWidget)
 
 from valorant_translator.config import DEFAULT_CAPTION_FRAME_SCALE, Settings
@@ -57,6 +58,7 @@ class SubtitleOverlay(QWidget):
                  Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint |
                  Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.WindowDoesNotAcceptFocus)
         super().__init__(None, flags)
+        self.low_power = False
         self.settings = settings
         self.entries: list[Caption] = []
         self.drag_anchor: QPoint | None = None
@@ -130,13 +132,16 @@ class SubtitleOverlay(QWidget):
             box.addWidget(label)
         original.setObjectName("captionOriginal")
         translated.setObjectName("captionTranslation")
-        opacity = QGraphicsOpacityEffect(panel)
+        opacity = CaptionEntrance(panel)
         panel.setGraphicsEffect(opacity)
         host.addWidget(panel)
         return panel, badge, original, translated, copy, opacity
 
     def refresh_theme(self) -> None:
+        # Preserve the released in-game contrast independently of the desktop palette.
         skin = t.skin_for(self.settings.game)
+        if self.settings.game == "valorant":
+            skin = t.Skin("#111214", "#232328", skin.accent, skin.light_origin)
         if self.settings.normal_window:
             palette = self.palette()
             palette.setColor(QPalette.ColorRole.Window, QColor(skin.background))
@@ -146,13 +151,21 @@ class SubtitleOverlay(QWidget):
             colors = t.CaptionPalette(skin.background, skin.panel, t.TEXT, t.MUTED, t.EDGE,
                                       accent_ink(self.settings.accent))
         alpha = max(0, min(255, round(self.settings.overlay_opacity * 2.55)))
+        # Never sample a game window. Keep an opaque reading surface for
+        # high contrast and preserve the historical opacity endpoints.
+        backing = colors.background
+        if 0 < alpha < 255 and self.settings.caption_theme not in ("high_contrast", "light"):
+            base = rgba(colors.background, 166 + round(alpha * .2))
+            shine = rgba(colors.panel, 191 + round(alpha * .2))
+            backing = (f"qlineargradient(x1:0,y1:0,x2:.82,y2:1,stop:0 {shine},"
+                       f"stop:.36 {base},stop:.84 {base},stop:1 {shine})")
         display = display_style()
         style = f"""
             QFrame#captionCard {{ background: {glass_fill(colors.panel, alpha) if alpha else "transparent"};
                 border: 1px solid {rgba(colors.muted, t.GLASS_RIM_ALPHA)};
                 border-top-color: {rgba(colors.muted, t.GLASS_HIGHLIGHT_ALPHA)};
                 border-left-color: {colors.accent}; border-radius: {t.RADIUS}px; }}
-            QFrame#captionBacking {{ background: {colors.background}; border-radius: {t.CONTROL_RADIUS}px; }}
+            QFrame#captionBacking {{ background: {backing}; border-radius: {t.CONTROL_RADIUS}px; }}
             QLabel {{ font-family: "{t.BODY_FONT}"; background: transparent; color: {colors.muted};
                 font-size: {t.CAPTION}px; }}
             QLabel#captionTranslation {{ color: {colors.text}; {display}
@@ -207,9 +220,15 @@ class SubtitleOverlay(QWidget):
         self.entries = [*self.entries, Caption(chinese, original, speaker, deadline, reverse,
                                                always_bilingual)][-2:]
         self._render()
+        effect = self.rows[-1][-1]
+        effect.motion.stop()
+        if self.isVisible() and not self.settings.reduce_motion and not self.low_power and self.settings.compute_device != "cpu":
+            effect.motion.start()
 
     def expire(self) -> None:
         now = time.monotonic()
+        if not self.entries or all(entry.expires - now > 0.6 for entry in self.entries):
+            return
         self.entries = [entry for entry in self.entries if entry.expires > now]
         self._render()
 
@@ -227,6 +246,8 @@ class SubtitleOverlay(QWidget):
         paired = [None] * (len(self.rows) - len(entries)) + entries
         for row, entry in zip(self.rows, paired):
             panel, badge, original, label, copy, opacity = row
+            if self.settings.reduce_motion or entry is None:
+                opacity.motion.stop()
             panel.setVisible(entry is not None)
             if entry is None:
                 continue

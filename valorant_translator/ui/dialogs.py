@@ -1,4 +1,4 @@
-"""Shared styling and Qt-only dialogs for VoiceTrans."""
+"""Shared styling and Qt-only dialogs for SameFreq."""
 from __future__ import annotations
 from valorant_translator.ui.texts import tr
 

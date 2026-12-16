@@ -1,6 +1,7 @@
 Option Explicit
 
-Dim fso, shell, projectDir, pythonwPath, mainPath, desktopPath, shortcutPath, shortcut
+Dim fso, shell, projectDir, brand, pythonwPath, mainPath, desktopPath, shortcutPath, shortcut
+brand = ChrW(&H540C) & ChrW(&H9891) & " SameFreq"
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 
@@ -9,23 +10,23 @@ pythonwPath = fso.BuildPath(projectDir, ".venv\Scripts\pythonw.exe")
 mainPath = fso.BuildPath(projectDir, "main.py")
 
 If Not fso.FileExists(mainPath) Then
-    MsgBox "Put this file in the same folder as main.py, then run it again.", vbExclamation, "SameFreq"
+    MsgBox "Put this file in the same folder as main.py, then run it again.", vbExclamation, brand
     WScript.Quit 1
 End If
 
 If Not fso.FileExists(pythonwPath) Then
-    MsgBox "Run start_windows.bat once to install dependencies, then run this file again.", vbExclamation, "SameFreq"
+    MsgBox "Run start_windows.bat once to install dependencies, then run this file again.", vbExclamation, brand
     WScript.Quit 1
 End If
 
 desktopPath = shell.SpecialFolders("Desktop")
-shortcutPath = fso.BuildPath(desktopPath, "SameFreq.lnk")
+shortcutPath = fso.BuildPath(desktopPath, brand & ".lnk")
 Set shortcut = shell.CreateShortcut(shortcutPath)
 shortcut.TargetPath = pythonwPath
 shortcut.Arguments = Chr(34) & mainPath & Chr(34)
 shortcut.WorkingDirectory = projectDir
-shortcut.IconLocation = pythonwPath & ",0"
-shortcut.Description = "SameFreq"
+shortcut.IconLocation = fso.BuildPath(projectDir, "assets\app_icon.ico") & ",0"
+shortcut.Description = brand
 shortcut.Save
 
-MsgBox "Desktop shortcut created: SameFreq", vbInformation, "SameFreq"
+MsgBox "Desktop shortcut created: " & brand, vbInformation, brand
