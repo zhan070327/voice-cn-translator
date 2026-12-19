@@ -600,7 +600,7 @@ class MainWindow(QMainWindow):
         self.motion_button.clicked.connect(lambda:self.reduce_motion_check.click())
         mode.addWidget(self.motion_button)
         left.addLayout(mode)
-        left.addWidget(self.hero)
+        left.addWidget(self.hero, 1)
         self.scene = pulse.Scene()
         scene_layout = pulse.box(self.scene, pad=14)
         scene_layout.addWidget(pulse.label(pulse.txt("演示 · 自制场景", "Demo · Illustration"), "demo"),0,Qt.AlignmentFlag.AlignLeft)

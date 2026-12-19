@@ -1,5 +1,6 @@
 """Pulse client shell. The compact controls delegate to the existing settings editors."""
 from pathlib import Path
+from . import tokens
 from .material import frost, finish, Glint
 
 from PySide6.QtCore import Qt, QSignalBlocker, QRectF
@@ -246,12 +247,13 @@ class RightPanel(QStackedWidget):
                 w.original_label.heightForWidth(width - 21) > 2 * w.original_label.fontMetrics().height()):
             # Give wrapped speech the whole preview before it can displace the controls.
             width = max(width, int(w.width() * .49))
-        # Keep both bilingual rows visible on short screens. Only the meter yields space.
+        # Let Qt reserve the wrapped captions' height before sizing the meter.
         stacked = not w.previous_caption.isHidden()
-        extra_height = max(0, w.height() - w.minimumHeight())
-        meter = min(183, 145 + extra_height) if stacked else 219
-        if w.hero.maximumHeight() != meter:
-            w.hero.setFixedHeight(meter)
+        if stacked != (w.hero.minimumHeight() == 0):
+            pad = tokens.INLINE if stacked else 20
+            w.hero.layout().setContentsMargins(20, pad, 20, pad)
+            w.hero.setMinimumHeight(0 if stacked else 219)
+            w.hero.setMaximumHeight(183 if stacked else 219)
         w.well.setFixedWidth(width)
         style = (f"#captionWell {{background:rgba(5,10,20,{int(opacity*2.55)});}}"
                  f"#captionWell #translation {{font-size:{size}px;}}")

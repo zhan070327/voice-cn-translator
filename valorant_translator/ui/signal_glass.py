@@ -26,7 +26,8 @@ class SignalBars(QWidget):
             self._halo.setColorAt(at, QColor(color))
 
     def sizeHint(self):
-        return QSize(240, 112)
+        # QScrollArea budgets the hint before the stretch factor distributes spare space.
+        return QSize(240, self.minimumHeight())
 
     def reset(self):
         self.last = self.peak = 0.0

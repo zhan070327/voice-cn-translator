@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QTimer, Qt
-from PySide6.QtGui import QColor, QEnterEvent, QHideEvent, QPalette, QShowEvent, QTextLayout
+from PySide6.QtGui import QColor, QEnterEvent, QHideEvent, QPalette, QRegion, QShowEvent, QTextLayout
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QGroupBox, QLabel, QVBoxLayout, QWidget
 
@@ -1051,7 +1051,7 @@ def test_onboarding_first_run_skip_reopen_and_finish(qapp, monkeypatch, tmp_path
 
 
 
-def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_size(qapp, monkeypatch, tmp_path):
+def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_size(qapp, monkeypatch, tmp_path, capsys):
     from valorant_translator.audio.capture import AudioDevice
     from valorant_translator.ui import app as ui
 
@@ -1062,8 +1062,24 @@ def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_siz
         scroll = window.quick_page
         viewport = scroll.viewport()
 
-        def check_quick_start():
+        captions = (window.original_label, window.chinese_label,
+                    window.previous_caption, window.previous_original)
+
+        def check_quick_start(target=None):
             qapp.processEvents()
+            if target is not None:
+                content = scroll.widget()
+                with capsys.disabled():
+                    print("Quick Start", "target", target.toTuple(), "actual", window.size().toTuple(),
+                          "viewport", viewport.size().toTuple(), "content", content.size().toTuple(),
+                          "required", content.heightForWidth(viewport.width()),
+                          "scroll", scroll.verticalScrollBar().maximum(),
+                          "meter", window.hero.height(), window.hero.minimumSizeHint().height(),
+                          "bars", window.signal_bars.height(),
+                          "captions (width, actual, required, font height)",
+                          [(x.width(), x.height(), x.heightForWidth(x.width()), x.fontMetrics().height())
+                           for x in captions], flush=True)
+                assert window.size() == target
             assert scroll.verticalScrollBar().maximum() == 0
             assert scroll.horizontalScrollBar().maximum() == 0
             assert not scroll.verticalScrollBar().isVisible()
@@ -1103,10 +1119,16 @@ def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_siz
         check_quick_start()
         for size in (window.minimumSize(), window.size()):
             window.resize(size)
-            check_quick_start()
-            for text in (window.original_label, window.chinese_label,
-                         window.previous_caption, window.previous_original):
-                assert text.height() >= text.heightForWidth(text.width())
+            check_quick_start(size)
+            assert window.hero.height() >= window.hero.minimumSizeHint().height()
+            for widget in (*captions, window.signal_bars, window.start_button,
+                           window.live_phase, window.live_sentence):
+                assert widget.isVisible()
+                assert QRegion(widget.rect()).subtracted(widget.visibleRegion()).isEmpty()
+                assert viewport.rect().contains(QRect(widget.mapTo(viewport, QPoint()), widget.size()))
+            for text in captions:
+                assert text.height() >= text.heightForWidth(text.width()) > 0
+            assert window.signal_bars.geometry().bottom() < window.start_button.geometry().top()
         assert "mid stairs" in window.original_label.text()
         assert "footsteps behind us" in window.previous_original.text()
         assert window.previous_original.isVisible()
