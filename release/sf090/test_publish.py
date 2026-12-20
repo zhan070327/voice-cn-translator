@@ -197,7 +197,7 @@ def test_unknown_build_provenance_blocks(monkeypatch):
 
 def test_limit_blocks_before_retry(monkeypatch):
     adapter = publisher.LimitedParts()
-    req = publisher.requests.Request("PUT", f"https://{publisher.cos.BUCKET}.cos.ap-guangzhou.myqcloud.com/foo",
+    req = publisher.requests.Request("PUT", f"https://{publisher.cos.BUCKET}.cos.accelerate.myqcloud.com/foo",
                                      data=b"abc").prepare()
     send = Mock(side_effect=TimeoutError())
     monkeypatch.setattr(publisher.requests.adapters.HTTPAdapter, "send", send)
@@ -212,13 +212,13 @@ def test_limit_blocks_before_retry(monkeypatch):
 def test_request_limit_blocks_before_transfer(monkeypatch):
     adapter = publisher.LimitedParts()
     adapter.requests_left = 0
-    req = publisher.requests.Request("PUT", f"https://{publisher.cos.BUCKET}.cos.ap-guangzhou.myqcloud.com/foo",
+    req = publisher.requests.Request("PUT", f"https://{publisher.cos.BUCKET}.cos.accelerate.myqcloud.com/foo",
                                      data=b"abc").prepare()
     with pytest.raises(publisher.UpdateError):
         adapter.send(req)
 
-def test_no_acceleration(monkeypatch):
-    req = publisher.requests.Request("PUT", f"https://{publisher.cos.BUCKET}.cos.accelerate.myqcloud.com/foo",
+def test_reject_unexpected_part_endpoint(monkeypatch):
+    req = publisher.requests.Request("PUT", f"https://{publisher.cos.BUCKET}.cos.ap-guangzhou.myqcloud.com/foo",
                                      data=b"abc").prepare()
     send = Mock()
     monkeypatch.setattr(publisher.requests.adapters.HTTPAdapter, "send", send)

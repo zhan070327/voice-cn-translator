@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum --strict --check <<'LOCK'
-          d12b0c627f22d5dc450b641d5b1891fa4f8e65a2640ed903e759c05b0649d7d7  ../release-control/release/sf090/publish.py
+          65a5052d6b15488fe0c745dde8ecc9b53290466c4ea8d7c496ecb2dc10d3bdf4  ../release-control/release/sf090/publish.py
           5aa89e353911678deae62e43d07385ccfde8306bb2a7beaec8bc050420c957bf  ../release-control/release/sf090/notes.txt
           LOCK
           args=(--publish)

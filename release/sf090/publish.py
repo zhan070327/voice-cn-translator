@@ -201,7 +201,7 @@ def resume(manifest, notes, evidence, folder):
 
 
 class LimitedParts(requests.adapters.HTTPAdapter):
-    """Charge every attempted regional part before transmission, including retries."""
+    """Charge every attempted accelerated part before transmission, including retries."""
 
     def __init__(self):
         super().__init__(max_retries=0)
@@ -212,12 +212,12 @@ class LimitedParts(requests.adapters.HTTPAdapter):
     def send(self, request, **kwargs):
         parsed = urlsplit(request.url)
         length = int(request.headers.get("Content-Length", "0"))
-        if (parsed.scheme != "https" or parsed.hostname != f"{cos.BUCKET}.cos.ap-guangzhou.myqcloud.com"
+        if (parsed.scheme != "https" or parsed.hostname != f"{cos.BUCKET}.cos.accelerate.myqcloud.com"
                 or request.method != "PUT" or not 0 < length <= upload.PART_BYTES):
-            raise UpdateError("Unexpected regional request.")
+            raise UpdateError("Unexpected accelerated request.")
         with self.lock:
             if length > self.remaining or not self.requests_left:
-                raise UpdateError("Regional upload budget exhausted.")
+                raise UpdateError("Accelerated upload budget exhausted.")
             self.remaining -= length
             self.requests_left -= 1
         return super().send(request, **kwargs)
@@ -226,7 +226,7 @@ class LimitedParts(requests.adapters.HTTPAdapter):
 def limited_client():
     from qcloud_cos import CosS3Client
     # Use the pinned SDK's session hook so its own retries also count.
-    config = cos._make_client(endpoint="cos.ap-guangzhou.myqcloud.com", timeout=300, retry=1)._conf
+    config = cos._make_client(endpoint="cos.accelerate.myqcloud.com", timeout=300, retry=1)._conf
     session = requests.Session()
     adapter = LimitedParts()
     session.mount("https://", adapter)
