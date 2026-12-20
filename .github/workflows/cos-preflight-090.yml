@@ -1,0 +1,60 @@
+name: Verify Guangzhou release baseline for SameFreq 0.9.0
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  preflight:
+    if: github.repository == 'zhan070327/voice-cn-translator' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read and pin the public Guangzhou manifest without redirects
+        shell: python
+        run: |
+          import hashlib, http.client, json, pathlib, ssl
+          host = "valorant-translator-update-1535709511.cos.ap-guangzhou.myqcloud.com"
+          def request(method, path, expected):
+              conn = http.client.HTTPSConnection(host, timeout=45, context=ssl.create_default_context())
+              try:
+                  conn.request(method, path)
+                  response = conn.getresponse()
+                  print(method, host, path, response.status, flush=True)
+                  if response.status != expected:
+                      raise RuntimeError("Unexpected COS status")
+                  return response.read(65537)
+              finally:
+                  conn.close()
+
+          data = request("GET", "/latest.json", 200)
+          digest = hashlib.sha256(data).hexdigest()
+          print("baseline", digest)
+          if digest != "47a102cdb4773c63666d4ba0a8e0e68440179b7b51c29fb97bd04f069dffd419":
+              raise RuntimeError("Unexpected manifest, stop before publishing")
+          manifest = json.loads(data)
+          if not manifest["model_manifest_url"] or not manifest["model_bundle"]:
+              raise RuntimeError("Missing model routing")
+          for entry in (manifest, manifest["editions"]["cpu"]):
+              if entry["version"] != "0.8.0":
+                  raise RuntimeError("Unexpected baseline version")
+          pathlib.Path("latest.original.json").write_bytes(data)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cos-baseline-090
+          path: latest.original.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Check that both versioned object names are free
+        shell: python
+        run: |
+          import http.client, ssl
+          host = "valorant-translator-update-1535709511.cos.ap-guangzhou.myqcloud.com"
+          for name in ("SameFreq_CPU_Beta_Setup.exe", "SameFreq_Beta_Setup.exe"):
+              conn = http.client.HTTPSConnection(host, timeout=45, context=ssl.create_default_context())
+              conn.request("HEAD", "/releases/0.9.0/" + name)
+              status = conn.getresponse().status
+              conn.close()
+              print(name, status, flush=True)
+              if status != 404:
+                  raise RuntimeError("Object exists or absence cannot be confirmed")
