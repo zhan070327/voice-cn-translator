@@ -1073,6 +1073,7 @@ def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_siz
                     print("Quick Start", "target", target.toTuple(), "actual", window.size().toTuple(),
                           "viewport", viewport.size().toTuple(), "content", content.size().toTuple(),
                           "required", content.heightForWidth(viewport.width()),
+                          "spare", viewport.height() - content.heightForWidth(viewport.width()),
                           "scroll", scroll.verticalScrollBar().maximum(),
                           "meter", window.hero.height(), window.hero.minimumSizeHint().height(),
                           "bars", window.signal_bars.height(),
@@ -1120,6 +1121,8 @@ def test_quick_start_fits_two_bilingual_captions_and_run_controls_at_default_siz
         for size in (window.minimumSize(), window.size()):
             window.resize(size)
             check_quick_start(size)
+            required = scroll.widget().heightForWidth(viewport.width())
+            assert 0 < required <= viewport.height() - 24
             assert window.hero.height() >= window.hero.minimumSizeHint().height()
             for widget in (*captions, window.signal_bars, window.start_button,
                            window.live_phase, window.live_sentence):

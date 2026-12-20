@@ -251,6 +251,7 @@ class RightPanel(QStackedWidget):
         stacked = not w.previous_caption.isHidden()
         if stacked != (w.hero.minimumHeight() == 0):
             pad = tokens.INLINE if stacked else 20
+            w.quick_column.setSpacing(tokens.INLINE if stacked else 18)
             w.hero.layout().setContentsMargins(20, pad, 20, pad)
             w.hero.setMinimumHeight(0 if stacked else 219)
             w.hero.setMaximumHeight(183 if stacked else 219)

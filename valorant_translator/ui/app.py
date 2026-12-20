@@ -591,7 +591,7 @@ class MainWindow(QMainWindow):
         recent_layout.addWidget(self.recent_list)
         self.caption_light = CaptionLight(self.hero)
         diagnostics_layout.addWidget(self._build_quick_stats())
-        left = pulse.box(None, gap=18)
+        left = self.quick_column = pulse.box(None, gap=18)
         mode = pulse.box(None, True)
         self.mode_title = pulse.label("", "modeTitle")
         mode.addWidget(self.mode_title, 1)
