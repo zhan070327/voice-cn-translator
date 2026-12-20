@@ -1,0 +1,61 @@
+name: Publish SameFreq 0.9.0 paired prerelease
+on:
+  workflow_dispatch:
+    inputs:
+      recovery_evidence:
+        description: Leave empty for publish, or paste Recovery evidence JSON for COS-only resume
+        required: false
+        type: string
+      confirmation:
+        description: Enter PUBLISH 0.9.0 for the verified pair
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'zhan070327/voice-cn-translator' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && inputs.confirmation == 'PUBLISH 0.9.0'
+    environment: cos-production
+    concurrency:
+      group: cos-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: release-control
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0a5c136ea0edd6f73eaa596162217484ee6ff9f0
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c
+        with:
+          python-version: '3.11'
+      - name: Install pinned-source release dependencies
+        working-directory: source
+        run: python -m pip install 'packaging>=24,<27' -r requirements_publish.txt
+      - name: Verify reviewed release-control bytes and publish or resume
+        working-directory: source
+        env:
+          RECOVERY_EVIDENCE: ${{ inputs.recovery_evidence }}
+          GH_TOKEN: ${{ github.token }}
+          COS_SECRET_ID: ${{ secrets.COS_SECRET_ID }}
+          COS_SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
+          COS_SESSION_TOKEN: ${{ secrets.COS_SESSION_TOKEN }}
+        run: |
+          set -euo pipefail
+          sha256sum --strict --check <<'LOCK'
+          d12b0c627f22d5dc450b641d5b1891fa4f8e65a2640ed903e759c05b0649d7d7  ../release-control/release/sf090/publish.py
+          5aa89e353911678deae62e43d07385ccfde8306bb2a7beaec8bc050420c957bf  ../release-control/release/sf090/notes.txt
+          LOCK
+          args=(--publish)
+          if [[ -n "$RECOVERY_EVIDENCE" ]]; then
+            args=(--resume "$RECOVERY_EVIDENCE")
+          fi
+          PYTHONPATH="$PWD" python ../release-control/release/sf090/publish.py \
+            --notes ../release-control/release/sf090/notes.txt "${args[@]}"

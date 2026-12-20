@@ -1,0 +1,11 @@
+同频 SameFreq 0.9.0
+
+新版声波玻璃界面新增「关于与更新」，可查看版本和检查更新。
+极速模式支持在线识别与翻译。免费试用 5 小时，按在线模式开启时长计时。收费关闭。
+日语、韩语支持识别、翻译和双语字幕。暂不支持德语、法语和西班牙语。
+Windows 真机、日韩真实对局、端到端在线更新尚未验证。Verfor 回新加坡后补测。可先备份设置，再用对应 CPU 或 GPU 安装包手动覆盖。
+
+The glass interface features a live waveform and an About & Updates tab.
+Extreme mode offers online recognition and translation. The five-hour trial counts time while online mode is on. Billing is off.
+Japanese and Korean support recognition, translation and bilingual captions. German, French and Spanish are unavailable.
+Verfor will test on a Windows PC, in live Japanese and Korean matches and through the full online update process after returning to Singapore. For a manual upgrade, back up settings and install the matching CPU or GPU edition over your current copy.
