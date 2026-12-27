@@ -6086,7 +6086,503 @@
     "echo duplicate their tank to stall checkpoint overtime": "回声复制对面坦克，拖检查点加时。",
     "bastion assault form shreds shield break it before push": "堡垒强攻形态融盾，推进前先破盾。",
     "widow grapple to off angle watch support rotation": "黑百合钩到偏角，盯辅助转点路线。",
-    "we have ult advantage three to one force fight on cart": "我们大招三比一占优，在车上逼团。"
+    "we have ult advantage three to one force fight on cart": "我们大招三比一占优，在车上逼团。",
+    "breach stun heaven then jett dash site on the same count": "铁臂先震高台，捷风同秒突进点内。",
+    "skye flash over the wall raze satchel in as it pops": "斯凯闪越墙爆开的瞬间，雷兹炸药包跟进。",
+    "sova recon dart first breach fault line off the ping": "猎枭侦察箭先探，铁臂照着标记位置震。",
+    "kayo knife main first if nobody suppressed we abort": "凯傲先刀大厅，没压制到人就中止爆弹。",
+    "omen smoke ct and heaven before neon wall crosses main": "幽影先封回防和高台，霓虹再拉墙过大厅。",
+    "viper wall goes up fade seize back site then we swing": "蝰蛇毒墙升起，黑梦先抓包点深处，我们再拉。",
+    "harbor cascade through main breach flash right behind it": "海神水墙推过大厅，铁臂闪紧跟墙后爆。",
+    "tejo missiles clear back site raze double satchel after": "钛狐导弹清完包点深处，雷兹再双包飞进。",
+    "astra suck the heaven corner before skye dog clears close": "星礈先吸高台角，斯凯再放狗清近点。",
+    "brimstone stim beacon at choke only after both smokes land": "炼狱的兴奋剂只在两颗烟落好后放路口。",
+    "gekko wingman plants only after the second smoke blooms": "盖可的嗨宝等第二颗烟完全散开再下包。",
+    "deadlock wall splits site once entry crosses the threshold": "钢锁等突破跨过门口再放墙切分包点。",
+    "vyse vines cut the heaven rotate the second plant starts": "维斯下包一开始就用藤蔓断高台回防路线。",
+    "cypher cage the heaven door pop it when jett dashes": "瑟符在高台门放笼子，捷风突进时再激活。",
+    "sage wall the heaven window after site is ours": "点拿下来后贤者再封高台窗口。",
+    "iso contingency up first reyna leer high behind him": "壹决先开无双护盾进，芮娜在后面高抛噬魂眼。",
+    "waylay refract bait first real entry swings off the echo": "幻棱先用折射残影骗枪，真突破跟着残影拉。",
+    "yoru clone walks main flash pops behind the clone": "夜露假身先走大厅，闪在假身后面爆。",
+    "phoenix wall splits close corner flash out on our count": "火男火墙切开近角，数到三再闪出。",
+    "neon stun bounces back site jett dash before it fades": "霓虹电击弹到包点深处，捷风赶在眩晕结束前突进。",
+    "fade haunt lands breach aftershock the marked corner": "黑梦诡眼标到人，铁臂立刻震那个角。",
+    "skye dog clears close left entry holds cross to deep": "斯凯狗清近点左边，突破架住深处交叉位。",
+    "raze boombot clears lamps entry does not peek ahead of it": "雷兹机器人清灯房时，突破别抢在它前面露。",
+    "sova drone tags heaven breach flash heaven off the tag": "猎枭无人机标到高台，铁臂立刻闪高台。",
+    "gekko dizzy high flash mosh pit on the close corner": "盖可眩晕怪高抛，黏性炸弹同时封近角。",
+    "clove save the after death smoke for the ct cross": "暮蝶死后烟留给回防过点那条线。",
+    "killjoy alarmbot watches flank second wave holds main": "奇乐哨兵看侧翼，第二波人架住大厅入口。",
+    "chamber trip on flank entry pair commits without looking back": "尚勃勒陷阱看侧翼，进点两人不用回头直接冲。",
+    "ascent a breach stun tree door jett dash generator side": "亚海悬城 A 点铁臂震树屋门，捷风突进发电机侧。",
+    "ascent b sova dart lane breach flash market exit": "亚海悬城 B 点猎枭箭探通道，铁臂闪市场出口。",
+    "bind a skye flash short raze satchel showers on pop": "源工重镇 A 点斯凯闪近道，闪爆雷兹就炸进浴室。",
+    "bind b viper wall long fade haunt hookah before entry": "源工重镇 B 点蝰蛇墙封长道，黑梦先探水烟房再进。",
+    "haven a breach stun long smoke heaven jett dash boxes": "隐世修所 A 点铁臂震长道，烟封高台，捷风突进箱子。",
+    "haven c sova dart long breach flash platform corner": "隐世修所 C 点猎枭箭探长道，铁臂闪平台角。",
+    "lotus a flash rubble first rotating door opens second wave": "莲华古城 A 点先闪碎石，旋转门开时第二波跟上。",
+    "lotus c smoke waterfall mound entry clears bend first": "莲华古城 C 点烟封瀑布和高坡，突破先清弯道。",
+    "sunset a breach stun alley neon wall through main": "日落之城 A 点铁臂震小巷，霓虹拉墙穿大厅。",
+    "sunset b skye flash main raze satchel market side": "日落之城 B 点斯凯闪大厅，雷兹炸药包飞市场侧。",
+    "icebox a smoke nest and belt jett dash rafters side": "森寒冬港 A 点烟封鸟巢和传送带，捷风突进横梁侧。",
+    "icebox b fade haunt yellow breach stun kitchen door": "森寒冬港 B 点黑梦探黄箱，铁臂震厨房门。",
+    "breeze a harbor wall pyramids entry clears cave first": "微风岛屿 A 点海神水墙封金字塔，突破先清洞穴。",
+    "breeze b tejo missiles arch tunnel pair swings on impact": "微风岛屿 B 点钛狐导弹砸拱门，隧道两人落地瞬间拉。",
+    "abyss a smoke bridge and secret neon slides main": "深海明珠 A 点烟封桥和暗道，霓虹滑进大厅。",
+    "abyss b breach stun tower door entry clears nest first": "深海明珠 B 点铁臂震塔门，突破先清鸟巢。",
+    "pearl a sova dart art breach flash dugout corner": "霓虹深海 A 点猎枭箭探艺术馆，铁臂闪掩体角。",
+    "pearl b viper wall link fade seize tower stairs": "霓虹深海 B 点蝰蛇墙封连接，黑梦抓塔楼楼梯。",
+    "fracture a flash dish drop pair lands as stun hits": "裂变峡谷 A 点先闪雷达站，震落时跳下两人同时落地。",
+    "fracture b smoke tower and canteen tunnel entry goes first": "裂变峡谷 B 点烟封塔楼和食堂，隧道突破先走。",
+    "split a breach stun ramp heaven smoke screens entry": "霓虹町 A 点铁臂震斜坡，烟封高台和屏风再进。",
+    "split b skye flash garage raze satchel heaven stairs": "霓虹町 B 点斯凯闪车库，雷兹炸上高台楼梯。",
+    "duelist dash lands second man swings before dash ends": "决斗者突进落地的瞬间，第二个人就要拉出来补枪。",
+    "second man stay one body length behind not on my back": "第二个人跟我保持一个身位，别贴在我背上。",
+    "third man delay half second so flash only catches two": "第三个人晚半秒进，别让一个闪罩住三个人。",
+    "entry jump spot the corner second man pre aims the swing": "突破跳看角落，第二个人预瞄他拉出来的位置。",
+    "if entry dies in choke second wave util goes immediately": "突破死在路口，第二波道具立刻补上别等。",
+    "hold second flash until first entry calls contact": "第二颗闪先捏住，等第一个进点的人报接触再放。",
+    "smoke fades in five either plant now or re smoke ct": "烟五秒后散，要么现在下包要么补封回防。",
+    "abort the exec if heaven smoke misses the doorway": "高台烟没封住门口就中止这次爆弹。",
+    "convert to split if main util gets countered early": "大厅道具一被反制就转成分进夹击。",
+    "fake util spent rotate quiet real exec keeps second flash": "假爆弹道具用完就静步转点，真爆弹留着第二颗闪。",
+    "entry calls clear close second wave crosses without stopping": "突破报近点清完，第二波直接过别停在门口。",
+    "do not stack both flashes same second stagger them": "两颗闪别同一秒全交，错开时间放。",
+    "cypher trip a main low on ascent and anchor dice while heaven covers tree exit": "亚海悬城零在 A 大厅低位拉绊线，你守骰子箱，天堂的人架树屋出口。",
+    "killjoy turret ascent b main and nanoswarm lane for early contact info": "亚海悬城奇乐炮台放 B 大厅，纳米蜂群埋通道口，先拿开局接触信息。",
+    "one way smoke ascent a main door and hold generator feet only": "亚海悬城 A 大厅门做单向烟，你在发电机后只架脚线。",
+    "retake ascent a from heaven and tree together not one by one through main": "亚海悬城回防 A 点从天堂和树屋一起进，别从大厅一个一个送。",
+    "chamber trademark bind b long and anchor elbow with rendezvous behind hookah": "源工重镇尚勃勒商标陷阱放 B 长道，你守拐角，传送锚点藏在水烟房后。",
+    "cypher cam bind a short high and trip showers exit play off the tag": "源工重镇零的摄像头架 A 近道高点，绊线拉浴室出口，触发标记再拉。",
+    "sage wall bind b long orb side and crossfire from garden door": "源工重镇贤者墙封 B 长道大招球一侧，你在花园门口架交叉枪线。",
+    "retake bind a through showers and short sync flash into lamps": "源工重镇回防 A 点走浴室和近道同步，闪光丢进灯房再进。",
+    "killjoy alarmbot haven c long turret on site anchor back c": "隐世修所奇乐报警机器人放 C 长道，炮台架点内，你守 C 点深位。",
+    "cypher trip haven garage door and play window crossfire with b anchor": "隐世修所零绊线拉车库门，你和 B 点锚位在窗口架交叉火力。",
+    "vyse shear haven a long choke and arc rose sewer exit for info": "隐世修所维斯剪切墙封 A 长道窄口，电弧玫瑰放下水道出口拿信息。",
+    "retake haven c from spawn and garage pinch do not peek long alone": "隐世修所回防 C 点从警家和车库夹，别一个人探 C 长道。",
+    "deadlock sonic sensor lotus a rubble and barrier mesh tree door choke": "莲华古城钢锁声波传感器放 A 碎石，屏障网格封树屋门窄口。",
+    "cypher trip lotus c mound and anchor waterfall side crossfire link": "莲华古城零绊线拉 C 土丘，你守瀑布一侧，和连接位架交叉枪线。",
+    "killjoy turret lotus b main upper alarmbot lower for split info": "莲华古城奇乐炮台架 B 大厅上层，报警机器人放下层，分开拿信息。",
+    "one way cage lotus a main door hold rubble only when trip tags": "莲华古城 A 大厅门开单向牢笼，绊线标到人你再在碎石后架枪。",
+    "cypher trip sunset b main choke and anchor market side with cam mid": "日落之城零绊线拉 B 大厅窄口，你守市场一侧，摄像头看中路。",
+    "killjoy turret sunset a main and nanoswarm elbow deny default plant": "日落之城奇乐炮台架 A 大厅，纳米蜂群埋拐角，防他们下默认包。",
+    "vyse razorvine sunset mid tiles and shear boba exit isolate first entry": "日落之城维斯剃刀藤蔓铺中路瓷砖，剪切墙封 B 大厅出口，隔出第一个进点的人。",
+    "retake sunset b from market and spawn cross flash boba corner": "日落之城回防 B 点从市场和警家交叉进，闪光先清 B 大厅拐角。",
+    "sage wall icebox a main pipes and anchor nest crossfire rafters": "森寒冬港贤者墙封 A 大厅管道口，你守巢穴，和横梁位架交叉火力。",
+    "killjoy turret icebox b yellow and alarmbot kitchen exit early info": "森寒冬港奇乐炮台架 B 黄箱，报警机器人放厨房出口拿开局信息。",
+    "cypher trip icebox a belt and cam nest call rafters count": "森寒冬港零绊线拉 A 传送带，摄像头架巢穴，报横梁上来几个人。",
+    "retake icebox b from kitchen and snowman sync before defuse tap": "森寒冬港回防 B 点从厨房和雪人同步进，站好位再假拆。",
+    "chamber trademark breeze a hall and anchor pyramids rendezvous cave exit": "微风岛屿尚勃勒商标陷阱放 A 侧厅，你守金字塔，传送锚点放在洞穴出口。",
+    "cypher trip breeze b main tunnel and cam mid doors for rotate info": "微风岛屿零绊线拉 B 大厅隧道，摄像头看中路双门，拿回防信息。",
+    "viper one way breeze a main doors hold left pyramid feet only": "微风岛屿蝰蛇在 A 大厅双门做单向烟，你在左侧金字塔后只架脚线。",
+    "retake breeze a from cave and bridge pinch do not drop alone": "微风岛屿回防 A 点从洞穴和桥上夹，别一个人先跳下去。",
+    "killjoy turret abyss a main bridge and alarmbot tower drop landing": "深海明珠奇乐炮台架 A 大厅桥，报警机器人放塔楼跳落点。",
+    "cypher trip abyss b main narrow and anchor tower crossfire link": "深海明珠零绊线拉 B 大厅窄口，你守塔楼，和连接位架交叉枪线。",
+    "deadlock barrier mesh abyss mid library choke sonic sensor flank": "深海明珠钢锁屏障网格封中路图书室窄口，声波传感器看侧翼。",
+    "retake abyss a from spawn and tower drop together flash site boxes": "深海明珠回防 A 点从警家和塔楼一起下，闪光先清点内箱子后。",
+    "cypher trip pearl a main choke and cam art side call count early": "霓虹深海零绊线拉 A 大厅窄口，摄像头看艺术厅一侧，开局就报人数。",
+    "killjoy turret pearl b link and nanoswarm ramp deny default plant": "霓虹深海奇乐炮台架 B 连接，纳米蜂群埋斜坡，防他们下默认包。",
+    "vyse shear pearl mid doors and arc rose b link exit punish lurk": "霓虹深海维斯剪切墙封中路双门，电弧玫瑰放 B 连接出口，抓后摸的人。",
+    "retake pearl b from spawn and link pinch hold ramp crossfire": "霓虹深海回防 B 点从警家和连接夹，先架住斜坡交叉枪线。",
+    "killjoy turret fracture b arcade and alarmbot tunnel exit split info": "裂变峡谷奇乐炮台架 B 街机厅，报警机器人放隧道出口，分开拿信息。",
+    "cypher trip fracture a main drop and cam dish side anchor satellite": "裂变峡谷零绊线拉 A 大厅跳落口，摄像头看雷达站一侧，你守卫星区。",
+    "deadlock sonic sensor fracture a rope and barrier mesh main choke": "裂变峡谷钢锁声波传感器放 A 绳索口，屏障网格封大厅窄口。",
+    "retake fracture b from canteen and tower sync flash arcade corner": "裂变峡谷回防 B 点从食堂和塔楼同步，闪光先清街机厅拐角。",
+    "cypher trip split a main choke and anchor screens crossfire heaven": "霓虹广场零绊线拉 A 大厅窄口，你守屏风后，和天堂位架交叉火力。",
+    "killjoy turret split b garage and alarmbot mail exit early contact": "霓虹广场奇乐炮台架 B 车库，报警机器人放邮箱出口拿开局接触。",
+    "sage wall split mid vents and anchor b heaven crossfire garage door": "霓虹广场贤者墙封中路通风口，你守 B 天堂，架车库门口交叉枪线。",
+    "retake split a from heaven and screens pinch do not peek ramp solo": "霓虹广场回防 A 点从天堂和屏风后夹，别一个人探斜坡。",
+    "cypher trip corrode a yard choke and cam link call early count": "盐海矿镇零绊线拉 A 院子窄口，摄像头看连接，开局就报人数。",
+    "killjoy turret corrode b link and nanoswarm main deny plant spot": "盐海矿镇奇乐炮台架 B 连接，纳米蜂群埋大厅下包位。",
+    "vyse shear corrode mid choke arc rose a yard exit info play": "盐海矿镇维斯剪切墙封中路窄口，电弧玫瑰放 A 院子出口拿信息。",
+    "retake corrode b from spawn and link together flash main corner": "盐海矿镇回防 B 点从警家和连接一起进，闪光先清大厅拐角。",
+    "anchor play off tripwire tag swing only when second gun ready": "守点听绊线标记拉，第二把枪没就位就别拉出去。",
+    "set crossfire at ninety degrees so they cannot clear both with one swing": "交叉枪线摆成九十度，他们一次拉枪清不掉两个人。",
+    "one way smoke hold feet line crouch under it do not stand full body": "单向烟只架脚线，蹲在烟下打，别整个人站直露出来。",
+    "sentinel setup layer trip first turret second gun third contact": "哨兵布防分层：绊线先接触，炮台第二，你的枪第三个露。",
+    "early info play jiggle choke once then fall to anchor spot": "开局信息打法：窄口晃一下探头，然后退回锚点位置守。",
+    "retake setup stack two heaven one main flash before anyone drops": "回防站位：两个人叠天堂，一个人走大厅，闪光爆了再一起下。",
+    "play off alarmbot pop swing together not on first beep alone": "听报警机器人触发一起拉，别一听见第一声响就单拉。",
+    "anchor spot change after one way smoke expires do not stay exposed": "单向烟一散就换守点位置，别留在原地白白暴露。",
+    "double sentinel setup split sites each anchor solo with utility": "双哨兵布防一人守一个点，各自靠道具单守锚位。",
+    "crossfire breaks if anchor peeks before entry commits wait": "进点的人还没真压进来，锚位先探头交叉枪线就断了，先等。",
+    "retake positioning hold spawn exit crossfire while defuser taps half": "回防站位先架警家出口交叉枪线，拆包的人假拆到一半。",
+    "early round info cam high main count rifles before calling stack": "开局信息：摄像头架大厅高点，先数清长枪数量再喊堆点。",
+    "sentinel anchor save nanoswarm for plant spot not early chip damage": "哨兵守点把纳米蜂群留给下包位，别开局拿来磨血。",
+    "one way cage pop timing hold until footsteps cross trip line": "单向牢笼别急着开，等脚步越过绊线位置再触发。",
+    "we cannot force twice in a row": "我们没法连着强起两把。",
+    "lose this and we are on pistols next": "这把输了下把就只能起手枪了。",
+    "win this and their economy collapses": "这把赢了对面经济直接崩。",
+    "they are one loss away from a full eco": "对面再输一把就得纯经济局了。",
+    "keep enough to buy next round if we lose": "留够下把输了还能起枪的钱。",
+    "light shields now so we can full buy next": "这把先轻甲，下把才能全起。",
+    "regen shield is better value this round": "这把再生甲更划算。",
+    "skip armor and buy full util instead": "别买甲了，把钱花在技能上。",
+    "at eleven eleven we spend everything": "十一比十一了，钱全花掉。",
+    "do not save anything on match point": "赛点了什么都别留。",
+    "last round of the half spend it all": "上半场最后一把，钱花光。",
+    "save credits for the overtime buy": "留点钱给加时局起枪。",
+    "we are up big buy an op and hunt": "大比分领先，起大狙去抓人。",
+    "their loss bonus resets if we win this": "这把赢了他们的连败奖励就断了。",
+    "do not break our own loss bonus with a force": "别强起把我们自己的连败奖励断了。",
+    "i am two hundred short for a vandal": "我起狂徒还差两百块。",
+    "i am one hundred short for light shield": "我买轻甲还差一百块。",
+    "who has enough money to drop a rifle": "谁钱够发一把步枪？",
+    "you are capped at nine thousand drop someone": "你钱都九千封顶了，发一把枪吧。",
+    "do not sit on max credits buy us out": "别攥着满钱不花，帮我们起枪。",
+    "drop the entry player first": "先给突破手发枪。",
+    "do not drop me i am saving for an op": "别给我发，我在攒钱起大狙。",
+    "i will drop you next round if you drop me now": "这把你发我，下把我发你。",
+    "viper gets her ult if she takes that orb": "蝰蛇吃到那个球就有大了。",
+    "contest mid orb or killjoy ults next round": "中路球必须抢，不然奇乐下把有大。",
+    "trade orbs take b orb while they take a": "换球，他们吃A球我们吃B球。",
+    "let sage plant she needs the ult point": "让贤者下包，她需要那个大招点。",
+    "get the orb first then plant the spike": "先吃球再下包。",
+    "do not ult into their eco round": "别把大招交在对面经济局上。",
+    "save your ult this round is already won": "留大招吧，这把已经赢了。",
+    "they have three ults this round play slow": "对面这把三个大招，慢打。",
+    "burn their ults with a fake then save": "假打骗出他们大招，然后保枪。",
+    "if they ult we save our rifles": "他们一开大我们就保枪。",
+    "stagger our ults do not use both together": "大招错开交，别两个一起开。",
+    "combo our ults on the retake": "回防的时候大招打连招。",
+    "kayo is two points away from his ult": "KAY/O 还差两点就有大了。",
+    "their sage already has ult play around it": "对面贤者已经有大了，绕着打。",
+    "bait out lockdown then fall back and save": "骗出奇乐大招就撤退保枪。",
+    "pick up their vandal before you save": "保枪前先把对面狂徒捡了。",
+    "swap your spectre for their dropped rifle": "把你的骇灵换成地上那把步枪。",
+    "hunt the last saver do not let him keep the op": "去抓最后一个保枪的，别让他保住大狙。",
+    "keep two rifles alive for next round": "保住两把步枪到下把。",
+    "throw your gun back before you die": "死之前把枪往回丢。",
+    "do not peek wide with the saved op": "拿着保住的大狙别大身位拉。",
+    "five stack eco rush play close angles": "经济局五人抱团冲，打近点。",
+    "eco round play for one rifle then swarm": "经济局先抢一把步枪再一起扑。",
+    "sheriff eco hold the long angle together": "警长经济局一起架长线。",
+    "marshal eco double peek mid together": "莽侠经济局中路双拉。",
+    "stinger force play close range only": "毒刺强起只打近距离。",
+    "spectre force run and gun close angles": "骇灵强起近点跑打。",
+    "outlaw plus light shield on this force": "这把强起冥驹加轻甲。",
+    "ghost plus full util on the eco": "经济局鬼魅加技能买满。",
+    "skye buy the flash over the heal": "斯凯先买闪，别买治疗。",
+    "sage buy wall over slow on eco": "贤者经济局先买墙，别买减速。",
+    "killjoy buy turret skip nanoswarm on eco": "奇乐经济局买炮台，蜂群别买。",
+    "sova buy drone over shock dart on force": "猎枭强起先买无人机，别买电箭。",
+    "breach buy flash over aftershock this round": "这把铁臂先买闪，别买余震。",
+    "raze buy satchel over boom bot on eco": "雷兹经济局先买炸药包，别买机器人。",
+    "chamber buy headhunter skip trademark on eco": "尚勃勒经济局买猎头，商标别买。",
+    "fade buy prowler over seize on force": "黑梦强起先买夜巡，别买幽爪。",
+    "gekko buy wingman over mosh pit on eco": "盖可经济局先买嗨爆全场，别买Mosh。",
+    "brimstone buy stim over molly on eco": "炼狱经济局先买兴奋剂，别买燃烧弹。",
+    "smoke ct stairs and jungle then flash over ramp": "封 CT、楼梯和丛林烟，再往 A 坡上扔闪。",
+    "jump throw ct smoke from mirage ramp lineup": "在 Mirage A 坡用跳投点位扔 CT 烟。",
+    "molly under palace forces the lurker out on mirage": "往宫殿下扔火，把 Mirage 断后的人逼出来。",
+    "boost window on mirage catches the short player crossing cat": "Mirage 窗口双架能抓过猫道的小道敌人。",
+    "plant for short on mirage and cover from connector": "在 Mirage 下小道包，从连接处架枪掩护。",
+    "flash b apartments pop flash then swing balcony inferno": "Inferno B 公寓扔高闪，然后一起拉阳台。",
+    "molly sandbags and flash arch for the inferno a take": "扔火烧沙袋、闪拱门，再打 Inferno A。",
+    "he grenade stack on banana car punishes the inferno rush": "香蕉道汽车位叠手雷，惩罚 Inferno 快攻。",
+    "plant for banana on inferno and cover from coffins": "在 Inferno 下香蕉道包，从棺材位架枪。",
+    "fake a execute with pop flashes then explode banana": "假打 A 扔高闪骗回防，然后真爆香蕉道。",
+    "smoke suicide and flash long corner on dust two": "封中路自杀位烟，再闪 Dust2 A 大拐角。",
+    "short boost over smoke catches mid player on dust two": "小道双架越过烟，能抓 Dust2 中路敌人。",
+    "smoke lower tunnels and flash upper for dust two b split": "封下水道烟、闪上水道，夹攻 Dust2 B。",
+    "nuke outside smoke wall lets us run secret untagged": "Nuke 外场烟墙掩护我们无伤跑地下通道。",
+    "flash hut roof then drop squeaky together on nuke": "闪 Nuke 小屋顶，然后一起跳铁门。",
+    "vent dive after smoke hell delays the nuke b retake": "封地狱烟后跳通风管，拖延 Nuke B 回防。",
+    "ancient donut smoke lets us cross into a main": "封 Ancient 甜甜圈烟，掩护我们进 A 大。",
+    "flash cave exit and molly b ramp for ancient take": "闪洞穴出口、火烧 B 坡，再打 Ancient B。",
+    "anubis water flash blinds the canal player holding bridge": "Anubis 水道闪能白掉架桥的运河敌人。",
+    "overpass monster smoke and flash short for b execute": "封 Overpass 怪物烟、闪小道，再爆 B。",
+    "overpass bathrooms molly forces awper off short angle": "Overpass 厕所火能逼狙击手离开小道枪位。",
+    "train ivy smoke and pop flash for outer yard cross": "封 Train 藤蔓烟、扔高闪，掩护过外场。",
+    "bangalore smoke revive inside then rolling thunder the push": "班加罗尔封烟在里面救人，再用雷霆滚滚压推进。",
+    "caustic gas trap the door while we battery inside": "腐蚀把毒气陷阱放门口，我们在里面打大电。",
+    "wattson fence the choke and pylon eats their grenades": "沃特森用电网封路口，拦截塔吃掉他们的投掷物。",
+    "crypto drone emp cracks the whole squad holding height": "密客无人机 EMP 破掉占高点的整队甲。",
+    "loba bracelet onto roof then black market armor swap": "罗芭手镯上房顶，再开黑市换甲。",
+    "newcastle mobile shield drag revive behind cover": "纽卡斯尔用机动护盾拖着救到掩体后。",
+    "rampart amped wall shreds the team crossing open ground": "兰伯特增幅掩体能撕碎过开阔地的队伍。",
+    "fuse knuckle cluster the door forces them off the heal": "暴雷集束炸弹封门，逼他们中断治疗。",
+    "vantage echo reposition then sniper mark reveals their armor": "万蒂奇用回声换位，狙击标记能看清他们甲量。",
+    "sparrow stinger bolt scans the squad holding the building": "斯帕罗毒刺箭能扫出守楼的那队。",
+    "ash arc snare tether then stick the cracked player": "艾许电弧陷阱绑住他，再粘住破甲的人。",
+    "ballistic whistler overheats their gun push him now": "弹道用啸叫让他的枪过热，现在推他。",
+    "alter portal through the wall escapes final ring focus": "变幻开传送门穿墙，躲开决赛圈集火。",
+    "revenant shadow pounce resets after the armor swap": "亡灵换甲后用暗影猛扑重新拉开距离。",
+    "pathfinder grapple swing onto height for the third party angle": "探路者钩索荡上高点，找第三方枪位。",
+    "valkyrie missile swarm stuns the squad rotating through choke": "瓦尔基里导弹群晕住过路口转点的队伍。",
+    "seer focus of attention silences the heal behind rock": "希尔专注凝视能打断石头后的人治疗。",
+    "conduit radiant transfer shields our entry crossing open": "导线用辐射转移给突破手套盾过开阔地。",
+    "heat shield and medkit walk the ring edge in final zone": "决赛圈贴圈边打热盾加医疗包慢慢进。",
+    "juno orbital ray and speed ring engage through the choke": "朱诺开轨道射线加速环，一起冲过路口。",
+    "mauga cardiac overdrive sustains the brawl on point": "毛加心脏过载能在点上硬扛团战。",
+    "hazard jagged wall blocks their retreat down the choke": "骇灾锯齿墙堵住他们往路口撤退的路。",
+    "venture burrow under shield then drill dash the backline": "探奇钻地穿盾，再钻头冲刺切后排。",
+    "freja take aim bolt sticks the tank burst him down": "芙蕾娅瞄准箭粘住坦克，一起集火秒他。",
+    "wuyang guardian wave knocks the dive off high ground": "无漾守护之浪把切入的人推下高点。",
+    "illari captive sun combos with graviton surge follow up": "伊拉锐阳升爆裂接重力喷涌一起收割。",
+    "ramattra annihilation nemesis form contests payload overtime": "拉玛刹歼灭形态开天罚形态摸车拖加时。",
+    "junker queen rampage anti heals their whole team push": "渣客女王暴走禁疗对面全队，再一起推。",
+    "lifeweaver life grip pulls our tank out of graviton": "生命之梭生命之握把坦克从重力喷涌里拉出来。",
+    "sojourn railgun charge one shots the support rotation": "索杰恩磁轨炮蓄满一枪秒转点的辅助。",
+    "kiriko kitsune rush speed engage with ult combo": "雾子狐灵疾走加速开团接大招连招。",
+    "baptiste immortality field baits the pulse bomb stick": "巴蒂斯特维生力场骗掉脉冲炸弹粘人。",
+    "brigitte rally armor pack peels the tracer flank": "布丽吉塔集结号令给甲包，保后排防猎空绕后。",
+    "cassidy deadeye zones the point forces shield cooldowns": "卡西迪神射手压点，逼他们交盾技能。",
+    "echo duplicate the tank copy shatter combo this fight": "回声复制坦克，复制裂地猛击打连招。",
+    "ashe bob contests point while we regroup from spawn": "艾什叫鲍勃摸点拖时间，我们从出生点集合。",
+    "orisa terra surge pulls their team off the payload": "奥丽莎猎兽狂潮把他们整队拉离运载目标。",
+    "sigma gravitic flux lifts their team off the objective": "西格玛引力乱流把他们整队抬离目标点。",
+    "ana nano boost winston primal dive their backline": "安娜纳米激素给温斯顿原始暴怒切后排。",
+    "mad maggie drill the cover and wrecking ball the choke": "疯玛吉钻头穿掩体，破坏球滚路口开团。",
+    "double peek mid bottom and trade the op line together": "中路下层双拉，一起把大狙线补掉。",
+    "flash catwalk then walk courtyard behind the smoke": "猫道给闪，然后贴着烟走庭院。",
+    "their catwalk player peeks tiles every round punish him early": "他们猫道的人每把都探瓷砖，开局就抓他。",
+    "smoke courtyard and cross to market without showing top mid": "庭院封烟过到集市，别在中路上层露头。",
+    "hold pizza angle while i clear cubby under catwalk": "你架披萨位，我清猫道下面的小隔间。",
+    "one slipped past pizza into market watch the b rotate cut": "一个从披萨位摸进集市了，小心他断 B 点转点。",
+    "take tiles first then threaten a short and b market both": "先拿瓷砖区，再同时威胁 A 小和 B 集市。",
+    "do not fight top mid dry while their op is still missing": "对面大狙还没露，别干拉抢中路上层。",
+    "recon tiles then swing bottom mid only on the tag": "侦察箭探瓷砖，扫到人再拉中路下层。",
+    "if catwalk is ours their b anchor cannot leave market early": "猫道在我们手里，他们 B 点锚点就不敢早离开集市。",
+    "fight mid bottom with two and keep the mail player hidden": "两个人抢中路下层，邮箱里的人先别露。",
+    "flash mail exit then clear ramps before climbing to heaven": "闪邮箱出口，清完斜坡再上天台。",
+    "their vent player drops ramps the moment we show mail": "我们一在邮箱露头，他们通风口的人就跳斜坡。",
+    "hold mid top with vent and mail angles split between us": "守中路上层，咱俩一人架通风口一人架邮箱。",
+    "smoke ramps and walk mid bottom to bait the heaven peek": "斜坡封烟，静步走中路下层，钓天台的人探头。",
+    "climb the mid rope only after mail is cleared and vent is smoked": "邮箱清完、通风口封烟了再上中路绳索。",
+    "leave one in mail to cut the sewer rotate after we show a": "邮箱留一个人，我们在 A 露头后断下水道转点。",
+    "if we lose mid bottom give up ramps and play heaven crossfire": "中路下层丢了就放斜坡，在天台架交叉。",
+    "contest vent early but fall back to mail if their flash lands": "开局抢通风口，他们闪一到就退回邮箱。",
+    "show mid top then drop vent quietly and split a through ramps": "中路上层露一下，再静步跳通风口，从斜坡夹 A。",
+    "fight tiles with a flash and keep the alley player ready to swing": "带闪抢瓷砖区，小巷的人准备好随时拉。",
+    "their top mid op line covers tiles and courtyard both": "他们中路上层的大狙线同时架着瓷砖区和庭院。",
+    "smoke mid courtyard and cross tiles toward boba unseen": "中路庭院封烟，穿瓷砖区往 B 大厅摸，别被看见。",
+    "hold bottom mid angle while i jiggle tiles for the op shot": "你架中路下层，我在瓷砖区晃身骗大狙开枪。",
+    "one crossed tiles into alley cut his market rotate": "一个穿瓷砖区进小巷了，断他去集市的转点。",
+    "take mid alley then threaten a link and b market at once": "拿下中路小巷，再同时威胁 A 连接和 B 集市。",
+    "do not channel the mid orb while the tiles window is uncleared": "瓷砖区窗口没清，别站着吃中路球。",
+    "if tiles is ours force their a anchor to respect the alley": "瓷砖区在我们手里，逼他们 A 点锚点不得不看小巷。",
+    "fight mid doors with two and keep the plaza player off the angle": "两个人抢中路双门，广场的人别站在枪线上。",
+    "smoke mid plaza and walk shops to cut the b link rotate": "中路广场封烟，静步摸商店，断 B 连接转点。",
+    "their doors player closes mid doors whenever we show plaza": "我们一在广场露头，他们双门的人就把门关上。",
+    "hold secret angle while i clear mid shops corner by corner": "你架秘密通道，我一个角一个角清中路商店。",
+    "take art control then threaten a link without crossing doors": "先控艺术馆，再威胁 A 连接，不用穿双门。",
+    "one pushed through mid doors into shops watch the a main flank": "一个穿中路双门进商店了，小心 A 大绕后。",
+    "break mid doors early so their rotate has no safe crossing": "开局把中路双门打掉，让他们转点没法安全过。",
+    "if plaza is ours their b anchor must watch link and doors": "广场在我们手里，他们 B 点锚点得同时看连接和双门。",
+    "fight mid cannon with a flash and keep the chute player hidden": "带闪抢中路大炮位，滑道里的人先别露。",
+    "smoke mid doors and cross to switch without giving cannon info": "中路双门封烟过到开关处，别给大炮位信息。",
+    "their cannon op peeks doors on a timing every gun round": "长枪局他们大炮位大狙每把都卡时机探双门。",
+    "hold chute exit while i clear mid pillar and boxes": "你架滑道出口，我清中路柱子和箱子。",
+    "take a hall then pinch cave and pyramids from two sides": "拿下 A 通道，再从两边夹洞穴和金字塔。",
+    "one crossed mid doors toward b elbow cut his hall rotate": "一个穿中路双门往 B 拐角去了，断他通道转点。",
+    "double peek mid boiler and trade the blue angle together": "中路锅炉房双拉，一起补掉蓝色位的人。",
+    "smoke mid blue and walk kitchen to threaten the b tube rotate": "中路蓝色位封烟，静步摸厨房，威胁 B 管道转点。",
+    "their boiler player falls back to nest whenever we flash blue": "我们一闪蓝色位，他们锅炉房的人就退巢穴。",
+    "hold tube exit while i clear mid boiler close corners": "你架管道出口，我清中路锅炉房的近角。",
+    "if boiler is ours their a anchor cannot rotate through nest safely": "锅炉房在我们手里，他们 A 点锚点没法安全从巢穴转。",
+    "one slipped through mid into kitchen watch the yellow flank early": "一个从中路摸进厨房了，早点小心黄箱绕后。",
+    "fight garage window early and keep the c link player ready to swing": "开局抢车库窗口，C 连接的人准备好随时拉。",
+    "smoke c link and cross garage to cut the b rotate": "C 连接封烟，穿车库断 B 点转点。",
+    "their garage player peeks window the moment c long goes quiet": "C 长一没动静，他们车库的人就探窗口。",
+    "take b upper on lotus then threaten a link and c mound both": "莲华古城先拿 B 上层，再同时威胁 A 连接和 C 土丘。",
+    "hold the revolving door angle while i clear b lower quietly": "你架旋转门，我静步清 B 下层。",
+    "smoke b upper and walk link to cut the c rotate unseen": "B 上层封烟，静步走连接，悄悄断 C 点转点。",
+    "fight hookah window with a flash and keep the showers player hidden": "带闪抢浴室窗口，淋浴间的人先别露。",
+    "take lamps control then threaten a short and hookah both": "先控灯房，再同时威胁 A 小和浴室。",
+    "their hookah player drops window whenever we show a short": "我们一在 A 小露头，他们浴室的人就跳窗口。",
+    "fight a yard on corrode and keep the elbow player off the angle": "盐海矿镇抢 A 院子，拐角的人别站在枪线上。",
+    "cross elbow behind the a yard smoke and cut the b link rotate": "A 院子封烟，穿拐角断 B 连接转点。",
+    "take arcade control then threaten b tunnel and canteen both": "先控游戏厅，再同时威胁 B 隧道和食堂。",
+    "hold dish angle while i clear the a main drop corners": "你架圆盘，我清 A 大厅落点的近角。",
+    "if arcade is ours their b anchor must respect tunnel and tower": "游戏厅在我们手里，他们 B 点锚点得同时防隧道和塔楼。",
+    "he swung out of the left side of the smoke": "他从烟的左边拉出来了。",
+    "two of them pushed out of the smoke together": "他们两个一起从烟里冲出来了。",
+    "he is peeking the edge of the smoke": "他在烟边探头看。",
+    "i can see his feet under the smoke": "我能看见烟下面他的脚。",
+    "his barrel is sticking out of the smoke": "他的枪管从烟里露出来了。",
+    "stop spamming the smoke you are giving away your position": "别再穿烟扫了，你位置都暴露了。",
+    "aim lower in the smoke they crouch out": "穿烟瞄低一点，他们是蹲着出来的。",
+    "jump out of the smoke to make him whiff": "从烟里跳出来骗他空枪。",
+    "he flashed and swung right after it": "他闪完立刻就拉出来了。",
+    "i turned the flash i am only half blind": "我转头躲了，只被白了一半。",
+    "he is full blind rush him now": "他全白了，现在直接冲他。",
+    "only one is blind the other can still trade": "只白了一个，另一个还能补枪。",
+    "the flash bounced off the door frame": "闪弹在门框上爆了。",
+    "bounce your flash off that wall": "把闪弹墙扔过去。",
+    "your flash blinded me too": "你的闪把我也白了。",
+    "flash over my head not in my face": "闪往我头顶上扔，别扔我脸上。",
+    "keep your crosshair at head level while you turn from the flash": "转头躲闪的时候准星保持在爆头线。",
+    "hold the smoke close with the judge": "拿判官贴着烟近距离架。",
+    "check the corner inside the smoke before you plant": "下包前先清烟里面的角落。",
+    "there is one hiding in the smoke corner": "烟角落里蹲了一个。",
+    "the smoke corner is clear": "烟里面的角落清干净了。",
+    "revive him inside the smoke i will cover": "在烟里拉他起来，我来架枪。",
+    "plant on the edge of the smoke not the center": "包下在烟的边缘，别下正中间。",
+    "they smoked the spike and are sticking the defuse": "他们给包封烟了，正在硬拆。",
+    "that smoke is too shallow they can peek around it": "这烟封太浅了，他们能从边上拉出来看。",
+    "there is a gap in the smoke on the right": "烟右边有个缝。",
+    "walk through the gap between the two smokes": "从两颗烟中间的缝穿过去。",
+    "their smoke gives us a one way angle": "他们这烟反而给了我们单向优势。",
+    "sit inside the smoke and listen for steps": "蹲在烟里听脚步。",
+    "walk through the smoke do not run": "静步穿烟，别跑。",
+    "flash the smoke exit before they push out": "他们冲出来之前先闪出烟口。",
+    "recon dart through the smoke will reveal them": "侦查箭穿烟能扫到他们。",
+    "send the prowler through the smoke": "让黯兽穿烟追他们。",
+    "throw dizzy over the smoke they have to shoot it": "把眩晕光球抛过烟，他们必须打掉它。",
+    "do not shoot the yoru clone in the smoke": "别打烟里的夜露假身。",
+    "plant inside the cove they cannot spam you": "在海盾里面下包，他们穿不了你。",
+    "shoot the cove down before he plants": "他下包之前先把海盾打碎。",
+    "turn the viper orb off and swing": "把蝰蛇毒球关掉再拉出去。",
+    "astra suck them out of the smoke": "星礁把他们从烟里吸出来。",
+    "right click flash for the close corner": "近角用右键闪。",
+    "left click flash deep into site": "左键闪往包点深处扔。",
+    "flash him again he turned the first one": "再闪他一次，他把第一颗躲掉了。",
+    "he keeps turning our flashes stop flashing him": "他老是转头躲闪，别再闪他了。",
+    "flash deep behind the anchor so he cannot turn it": "闪往守点的人身后深处扔，他转头也躲不掉。",
+    "my flash whiffed nobody is blind fall back": "我闪空了，没人被白，先退。",
+    "bad smoke do not cross yet": "这烟封坏了，先别过。",
+    "my flash bounced back on us sorry": "我的闪弹回来了，对不起。",
+    "i am looking away flash it now": "我已经转头了，现在扔闪。",
+    "swing wide the blinded player sprays the close angle": "大身位拉，被白的人会扫近角。",
+    "he is blind but spraying back off a second": "他被白了但在乱扫，先退一下。",
+    "his tracers came from the left side of the smoke": "他的弹道是从烟左边打出来的。",
+    "he is reloading behind the smoke push now": "他在烟后面换弹，现在冲。",
+    "footsteps on the left side of the smoke": "烟左边有脚步。",
+    "exit left i will exit right": "你从左边出烟，我从右边出。",
+    "they crossfired the smoke exit do not walk out": "他们交叉架住出烟口了，别走出去。",
+    "prefire the smoke exit as it fades": "烟一散就提前枪打出烟口。",
+    "op is scoped on the smoke exit flash him first": "大狙架着出烟口，先闪他。",
+    "one spams the smoke the other holds the exit": "一个穿烟扫，另一个架出烟口。",
+    "nano swarm inside the smoke pop it when they push": "纳米蜂群放烟里，他们一冲就引爆。",
+    "tripwire across the smoke exit watch it": "绊线横在出烟口，小心点。",
+    "pop the cage as they push through the smoke": "他们穿烟的时候开牢笼。",
+    "undercut through the smoke he is vulnerable": "隔烟丢暗切，他易伤了。",
+    "our sage disconnected before the buy phase ended": "我们 Sage 在买枪阶段结束前就掉线了。",
+    "he disconnected right as the round started": "他刚开局就掉线了。",
+    "play slow until he reconnects": "慢打，等他重连回来。",
+    "dont take dry fights while we are four": "四打五别干拉对枪。",
+    "he is back but he missed the buy": "他回来了，但错过买枪了。",
+    "drop him a rifle he just reconnected": "给他发把步枪，他刚重连回来。",
+    "he reconnected with only a classic": "他重连回来只有一把标配。",
+    "we are four until he gets back": "他回来之前我们只能四打五。",
+    "his agent is still standing in spawn": "他的人物还站在出生点没动。",
+    "he is stuck on the reconnect screen": "他卡在重连界面了。",
+    "the reconnect button does nothing for him": "他点重连按钮一点反应都没有。",
+    "my power just went out mid round": "我打到一半家里停电了。",
+    "my internet cut out for a second there": "我刚才网络断了一下。",
+    "i crashed straight to desktop": "我直接闪退到桌面了。",
+    "the game kicked me back to the lobby": "游戏把我踢回大厅了。",
+    "our omen has not moved in three rounds": "我们 Omen 三局都没动过了。",
+    "he only moves enough to dodge the afk timer": "他就动那一下，专门躲挂机检测。",
+    "report him for afk after the game": "打完举报他挂机。",
+    "he went afk right after we lost pistol": "手枪局一输他就挂机了。",
+    "do not buy a gun for the afk player": "别给挂机的人发枪。",
+    "stack one site we are down a player": "少一个人，咱们抱团守一个点。",
+    "we need one pick to even the numbers": "先偷一个，把人数扳平。",
+    "save your ult until he comes back": "大招先留着，等他回来再用。",
+    "he came back but his mic is gone": "他回来了，但麦没声音了。",
+    "if he is not back by halftime we ff": "他半场前还不回来咱们就投了。",
+    "the remake vote popped up automatically": "重开投票自动弹出来了。",
+    "three yes votes is enough to remake": "三票同意就能重开。",
+    "one no vote does not block the remake": "一票反对也拦不住重开了。",
+    "we already missed the remake window": "我们已经错过重开窗口了。",
+    "he left too late for a remake": "他走得太晚了，已经没法重开了。",
+    "surrender unlocks in round four": "第四局才能投降。",
+    "competitive surrender needs the whole team": "竞技模式投降要全队同意。",
+    "not voting counts as a no vote": "不投票就算投反对。",
+    "who voted no on that surrender": "刚才投降谁投的反对？",
+    "i already used my surrender vote this half": "我这半场的投降投票已经用过了。",
+    "save your surrender vote for the second half": "投降投票留到下半场再用。",
+    "surrendering still counts as a full loss": "投降照样算完整输一场。",
+    "vote draw we cannot win overtime four v five": "投平局吧，四打五加时赢不了。",
+    "a draw here barely costs any rr": "这把平局基本不掉分。",
+    "ask the admin for a tech pause": "跟管理员申请技术暂停。",
+    "do not start the tech pause yourself": "别自己开技术暂停。",
+    "no coach talk during a tech pause": "技术暂停期间不能跟教练说话。",
+    "keep your headset on during the pause": "暂停期间耳机别摘。",
+    "hands off the mouse during the timeout": "暂停期间手别碰鼠标。",
+    "the timeout must be called during buy phase": "战术暂停必须在买枪阶段叫。",
+    "call it in the first twenty seconds of buy": "买枪阶段前二十秒内就得叫暂停。",
+    "we called it too late so it rolled over": "我们叫晚了，暂停顺延到下一局了。",
+    "unused timeouts do not carry into overtime": "没用完的暂停不会带进加时。",
+    "overtime gives each team one fresh timeout": "加时每队多一次新的暂停。",
+    "the coach can only speak during timeouts": "教练只能在暂停时说话。",
+    "our coach only sees our side of the match": "我们教练只能看我们这边的视角。",
+    "the observer missed that whole fight": "导播把那波团战全错过了。",
+    "we need the substitute he cannot reconnect": "他重连不上了，赶紧换替补。",
+    "the whole lobby froze at the same time": "整个房间刚才一起卡住了。",
+    "that was server lag not my connection": "那是服务器卡，不是我的网。",
+    "my shots are not registering at all": "我打中了根本不判定伤害。",
+    "i died after i was already behind cover": "我都躲回掩体后面了还被打死。",
+    "he is teleporting around every corner": "他每个拐角都在瞬移。",
+    "voice chat died but the game runs fine": "语音断了，但游戏本身没事。",
+    "his ping is stuck at three hundred": "他延迟一直卡在三百。",
+    "remake means nobody here loses rr": "重开的话我们谁都不掉分。",
+    "i need this win to place diamond": "赢了这把我就能定到钻石。",
+    "this retake spawn gives me a molly and one flash": "这把回防出生点给我一个火一个闪。",
+    "retake pistol rounds are free practice for site holds": "回防手枪局正好练守包点。",
+    "queue retakes after warmup to practice trading site players": "热身后排回防服，练补枪包点里的人。",
+    "dry run the execute once before we add flashes": "先无闪干跑一遍进攻流程，再加闪光。",
+    "nade practice on this map until the window smoke is automatic": "在这张图练道具，练到窗口烟闭眼都能扔。",
+    "we are one win from twenty thousand premier rating": "再赢一把就上两万优先分了。",
+    "ban anubis first our rating lobby always loses it": "先禁阿努比斯，我们这个分段老输这张图。",
+    "pick mirage our win rate on it carries the rating grind": "选米拉奇，我们这张胜率高，靠它上分。",
+    "trust factor lobby feels full of fresh accounts tonight": "今晚信任分局感觉全是新号。",
+    "prime status queue still matched us with a cheater": "优先状态队列还是排到挂了。",
+    "vac live will cancel this if he keeps spinbotting": "他再转圈锁头，VAC实时检测会取消这局。",
+    "trade up contract needs ten skins from the same collection": "汰换合同要十件同收藏的皮肤。",
+    "check the float before you scrape that sticker": "刮贴纸前先看磨损值。",
+    "subtick jump throw lineup misses if you move too early": "subtick跳投点位动早了就扔偏。",
+    "bind jump throw so the smoke lands every time": "绑个跳投键，这颗烟每次都能到位。",
+    "hs only deathmatch will fix your first bullet aim": "只爆头死斗能练你的首发精准度。",
+    "yprac prefire angles cover every common mirage peek": "Yprac预瞄点位覆盖米拉奇常见peek位。",
+    "refrag crossfire mode teaches trade spacing on retakes": "Refrag交叉火力模式练回防补枪间距。",
+    "ring four damage will outtick a shield battery": "四圈毒伤掉得比打大电回得还快。",
+    "chain heat shields to tank ring five for placement": "连扔隔热罩扛五圈毒保排名。",
+    "medkit tank the final ring while i play knockdown shield": "我举击倒护盾，你打医疗包扛决赛圈毒。",
+    "gold knockdown self revive wins rat endgames": "金击倒自救能赢苟排名的残局。",
+    "block the door with your knockdown shield they cannot push": "用击倒护盾堵门，他们推不进来。",
+    "wattson fences in final ring stop every late push": "决赛圈沃特森电网能拦住所有后进圈的队。",
+    "caustic gas in the last building forces them into zone": "最后那栋楼放侵蚀毒气，逼他们进毒圈。",
+    "newcastle shield wall covers our bat in open final zone": "纽卡斯尔护盾墙掩护我们在决赛圈空地打大电。",
+    "rampart walls on the roof make this spot unpushable": "屋顶架兰伯特墙，这个点根本推不上来。",
+    "crypto drone scan ring beacon without leaving cover": "密客无人机去扫毒圈信标，本体别露头。",
+    "ash portal through the choke skips the gatekeep entirely": "艾许传送门穿过隘口，直接跳过卡圈队。",
+    "alter void nexus pulls us back if the endgame push fails": "变换者虚空枢纽能在决赛圈推进失败时把我们拉回来。",
+    "conduit shield regen keeps our tank alive in ring": "导线管护盾回复能让前排在毒里站住。",
+    "sparrow double jump reaches that roof without a pad": "斯帕罗二段跳不用弹跳板就能上那屋顶。",
+    "solo rat under the building for top three placement": "一个人苟楼下保前三排名。",
+    "evo harvester farm gets us red shields before endgame": "去进化收割机刷，进决赛圈前全队红甲。",
+    "survey beacon scan shows zone pulling away from us": "勘测信标扫到圈往远离我们的方向刷。",
+    "drop a heat shield before crafting banner outside ring": "圈外造旗子前先扔隔热罩。",
+    "they used both support ults last fight this one is dry": "上波他们双辅大都交了，这波是干团。",
+    "dry fight first to build ults without spending ours": "先打干团攒大，别交我们的大招。",
+    "ult disadvantage fight slow poke until we even it": "大招劣势就慢打消耗，等大招追平。",
+    "tempo push after first pick before their tank resets": "拿到首杀立刻提速推，别等对面坦克站好位。",
+    "snowball the stagger into a full team wipe": "把对面掉队的人滚雪球滚成团灭。",
+    "win condition is forcing suzu before blade": "这波赢法就是龙刃前先逼出铃铛。",
+    "cooldown tracking wins fights more than raw aim": "记技能冷却比纯枪法更能赢团。",
+    "pharah needs a mercy pocket or hitscan deletes her": "法老之鹰没天使牵着会被长枪点掉。",
+    "genji into moira and zarya beam is a hard counter": "源氏打莫伊拉加查莉娅光束就是被硬克。",
+    "zarya beam goes through dva matrix swap her in": "查莉娅光束穿D.Va矩阵，换她上来。",
+    "winston into reaper bastion needs bubble discipline": "猩猩打死神堡垒得把罩子捏好。",
+    "mauga into ana needs kiriko cleanse on cooldown": "毛加打安娜得靠雾子净化跟冷却。",
+    "orisa fortify blocks doom punch counter his engage": "奥丽莎金身挡末日铁拳，克他的进场。",
+    "sigma rock cancels moira coalescence if timed right": "西格玛石头时机对能断莫伊拉大招。",
+    "sombra emp combo with dva bomb wipes point": "黑影EMP配D.Va核弹能清点。",
+    "mei wall splits their tank from both supports": "小美冰墙把对面坦克和双辅隔开。",
+    "sym teleporter rotates us past the choke spam": "秩序传送门带我们绕过隘口火力。",
+    "torbjorn turret counters tracer flanks on defense": "托比昂炮台克猎空防守绕后。",
+    "bastion turret form shreds barriers swap him into sigma": "堡垒炮台形态撕盾，打西格玛换他。",
+    "widow sightline forces us to play corners whole fight": "黑百合枪线逼我们整波贴墙角打。",
+    "hanzo sonic arrow reveals flank before it starts": "半藏音波箭提前照出绕后。",
+    "junkrat trap on flank stops genji dash engage": "狂鼠夹子放侧翼拦源氏突进。",
+    "roadhog hook cancels sigma flux if you track it": "路霸钩子能断西格玛大招，记好时机。",
+    "lifeweaver grip saves tank from grav combo": "生命之梭拉能救坦克出重力喷涌连招。",
+    "my premier rating went inactive after a month off": "一个月没打，我优先分变未激活了。",
+    "ballistic ult gives whole team faster reloads in final": "弹道大招给全队决赛圈加速换弹。"
   },
   "contextual_rewrites": [
     {
@@ -7598,6 +8094,21 @@
     ],
     "日落之城集市破门": [
       "sunset market breakable door"
+    ],
+    "香蕉道": [
+      "banana"
+    ],
+    "宫殿": [
+      "palace"
+    ],
+    "票房": [
+      "ticket"
+    ],
+    "棺材位": [
+      "coffins"
+    ],
+    "墓地": [
+      "graveyard"
     ]
   },
   "weapon_names": [
@@ -8983,41 +9494,79 @@
     "Solo Anchor": "单人守点",
     "Stall Setup": "拖延站位",
     "Anti Eco Spacing": "防eco站位间距",
+    "Bonus Bulldog": "奖励局獠犬",
     "Bonus Buy": "奖励局起枪",
+    "Bonus Marshal": "奖励局莽侠",
+    "Bonus Spectre": "奖励局骇灵",
     "Gun Denial": "不送枪",
     "Pistol Buy": "手枪局起枪",
     "Pistol Plant": "手枪局下包",
     "Pistol Strat": "手枪局战术",
     "Rifle Money": "步枪钱",
     "Second Round Save": "第二把存钱",
+    "Last Known Position": "最后已知位置",
+    "Stale Info": "过期信息",
     "Damage Call": "报伤害数",
+    "Audio Cue": "声音线索",
     "Player Count": "人数清点",
+    "Missing Player": "未露面的人",
     "Kill Confirmed": "确认击杀",
     "Utility Spent": "技能已交完",
     "Correction": "更正报点",
     "Shield Broken": "护盾已破",
+    "Misheard": "听错了",
+    "Molotov": "燃烧瓶",
     "Flashbang": "闪光弹",
+    "AWP": "大狙",
+    "Defuse Kit": "拆弹钳",
     "Shield Battery": "护盾电池",
     "Shield Cell": "护盾电芯",
+    "Evo Shield": "进化护甲",
     "Death Box": "死亡箱",
     "Nano Boost": "纳米激素",
     "Earthshatter": "裂地猛击",
     "Payload": "运载目标",
+    "Plant Animation": "下包动画",
+    "Defuse Animation": "拆包动画",
+    "Spike Beeps": "包的滴滴声",
     "Fast Beeps": "快速滴滴声",
     "Slow Beeps": "缓慢滴滴声",
+    "Lose on Time": "超时判负",
     "Plant Interruption": "下包被打断",
+    "Defuse Progress": "拆包进度",
+    "Molly Pool": "火池",
+    "Bait the Molly": "骗火",
     "smurfing": "小号炸鱼",
     "boosted account": "代练号",
     "elo hell": "elo 地狱",
     "tilt queueing": "上头连排",
+    "rank-up game": "晋级局",
+    "alt account": "小号",
+    "bought account": "买来的号",
     "toxic teammate": "喷子队友",
+    "giving up": "摆烂",
     "coaching session": "陪练课",
+    "Banana": "香蕉道",
+    "Palace": "宫殿",
+    "Coffins": "棺材位",
+    "Graveyard": "墓地",
+    "Dome Shield": "护盾穹顶",
+    "Black Hole": "黑洞",
     "Kitsune Rush": "狐",
     "Blizzard": "暴风雪",
+    "Deadeye": "午时已到",
+    "Tactical Visor": "战术目镜",
     "Clear Order": "清角顺序",
     "Converting The Fake": "假转真打",
+    "Double Clear": "双人清角",
+    "Exec Sequencing": "爆弹顺序",
     "Flash Pop Timing": "闪爆时机",
+    "Flood Retake": "涌入回防",
+    "Selling The Fake": "卖假打",
     "Smoke Bloom Timing": "烟展开时机",
+    "Split Retake": "分路回防",
+    "Utility Order": "道具顺序",
+    "Op Lane": "狙击线",
     "Op Diff": "狙击手差距",
     "Op Pick": "大狙首杀",
     "Op Save": "保大狙",
@@ -9025,12 +9574,64 @@
     "Op Economy": "大狙经济",
     "Marshal Round": "飞将局",
     "Outlaw Round": "莽侠局",
+    "Quick Scope": "快速开镜",
     "Hard Scope": "死架开镜",
+    "Op Duel": "对狙",
+    "Patch Notes": "更新公告",
+    "Nerf": "削弱",
+    "Buff": "加强",
+    "Rework": "重做",
+    "Tier List": "梯队排行",
+    "Pick Rate": "出场率",
+    "Win Rate": "胜率",
+    "Map Pool": "地图池",
+    "Power Creep": "数值膨胀",
     "Balance Patch": "平衡补丁",
+    "Hotfix": "热修复",
+    "Contact Lurk": "接触式摸点",
+    "Late Lurk": "晚摸",
+    "Early Lurk": "早摸",
+    "Anti-Lurk": "反摸后",
+    "Cut Rotations": "断回防",
+    "Catch Rotators": "抓回防",
+    "Isolate The Anchor": "孤立守点人",
+    "Lurk Info": "摸后信息",
+    "Flank Watcher": "断后的人",
+    "Mid-Round Lurk": "中期摸后",
+    "Eco Lurk": "经济局摸后",
+    "Smoke Wall": "烟墙",
     "Double Flash Retake": "双闪回防",
+    "Boost Spot": "垫人位",
+    "Smoke Cross": "封烟过点",
+    "Armor Swap": "换甲",
+    "Gatekeeping": "卡圈",
+    "Ring Console": "毒圈控制台",
+    "Mobile Respawn Beacon": "移动复活信标",
+    "Banner Crafting": "旗帜合成",
     "Double Ult": "双大重叠",
+    "Dry Fight": "干打",
+    "smoke fade": "烟雾消散",
+    "resmoke": "补烟",
+    "cooldown window": "技能空窗期",
+    "orb channel": "吃球读条",
+    "orb contest": "大招球争夺",
+    "wall expiry": "墙体到期",
+    "reclaim window": "回收窗口",
     "ability windup": "技能启动读条",
+    "ticking damage": "持续跳伤",
+    "ability ready": "技能就绪",
+    "fuel depletion": "燃料耗尽",
+    "Jitter": "网络抖动",
     "Desync": "同步问题",
+    "Network Buffering": "网络缓冲",
+    "One Percent Lows": "百分之一低帧",
+    "Thermal Throttling": "过热降频",
+    "Bloom": "泛光",
+    "Vignette": "暗角",
+    "Anti-Aliasing": "抗锯齿",
+    "Boost Player Contrast": "增强玩家对比度",
+    "Stretched Resolution": "拉伸分辨率",
+    "Mic Threshold": "麦克风阈值",
     "Demo Review": "Demo复盘",
     "Enemy Tendencies": "对手习惯倾向",
     "Flank Watch": "后路警戒",
@@ -9039,27 +9640,152 @@
     "Pattern Recognition": "套路识别",
     "Post-Round Review": "回合后复盘",
     "Round Breakdown": "回合拆解复盘",
+    "Scrim Review": "训练赛复盘",
     "Util Timing": "技能时机",
+    "Warm-Up Routine": "热手流程",
+    "Jump Throw Smoke": "跳投烟",
+    "Window Smoke Lineup": "窗户烟点位",
+    "Retake Smoke Reserve": "留烟回防",
+    "Decoy Grenade": "诱饵雷",
     "Zone Edge": "圈边",
+    "Late Rotate": "晚进圈",
+    "Third Party Timing": "劝架时机",
+    "Final Ring Building": "决赛圈守楼",
+    "Cooldown Tracking": "冷却追踪",
+    "Counter Pick": "克制换人",
+    "Beam Hero": "光束英雄",
     "Noise Fake": "脚步声假打",
+    "Footstep Fake": "假脚步",
     "Utility Bait": "道具诱饵",
     "Split Pressure": "分路施压",
     "Mid Pressure": "中路压力",
+    "Delayed Rotate": "延迟回防",
     "Solo Fake": "单人假打",
     "Two-Man Fake": "双人假打",
     "Fake Pressure": "假打压力",
+    "Rotation Route": "回防路线",
     "Sound Cover": "声响掩护",
+    "orb control": "控球权",
+    "default setup": "默认阵型",
+    "first pick": "首杀",
+    "opening setup": "开局站位",
     "eco rush": "经济局抱团冲",
     "orb bait": "大招球诱饵",
+    "early pick": "开局首杀",
     "pistol default": "手枪局默认站位",
+    "ult points": "大招点数",
     "orb race": "抢大招球",
+    "channeling the orb": "引导吃球",
+    "Bot Challenge": "机器人挑战",
     "Static Clicking": "静态定位训练",
     "Dynamic Clicking": "动态定位训练",
+    "Reactive Tracking": "反应跟枪",
     "Arm Aiming": "手臂流瞄准",
     "Wrist Aiming": "手腕流瞄准",
+    "Aim Trainer": "瞄准训练软件",
+    "Headshot Rate": "爆头率",
     "Eliminate 50": "五十个机器人挑战",
     "Hard Bots": "困难机器人",
-    "Open Range": "开放靶场区域"
+    "Open Range": "开放靶场区域",
+    "Anti-Eco": "反经济局",
+    "Retake Server": "回防服",
+    "Scan Beacon": "扫描信标",
+    "Support Bin": "支援箱",
+    "Placement Points": "排名分",
+    "Kill Points": "击杀分",
+    "Extended Magazine": "扩容弹匣",
+    "Evo Harvester": "进化收割机",
+    "Checkpoint": "检查点",
+    "Ultimate Economy": "大招经济",
+    "Counterswap": "反制换人",
+    "First Wave Util": "第一波道具",
+    "Second Wave Util": "第二波道具",
+    "Util Layering": "道具衔接",
+    "Staggered Entry": "错峰进点",
+    "Entry Order": "进点次序",
+    "Abort Execute": "中止爆弹",
+    "Convert To Split": "转成分进",
+    "Plant Cover Smoke": "下包掩护烟",
+    "Flash Follow Up": "跟闪进点",
+    "Stun Follow Up": "跟震进点",
+    "Dash Timing": "突进时机",
+    "Tripwire Crossfire": "绊线交叉枪线",
+    "Turret Contact Info": "炮台接触信息",
+    "Alarmbot Double Swing": "报警机器人双拉",
+    "Heaven Retake Drop": "天堂回防跳下",
+    "Deep Anchor Angle": "深位锚点枪线",
+    "Close Bait Angle": "近点诱饵枪位",
+    "One-Way Feet Line": "单向烟脚线位",
+    "Sentinel Layer Setup": "哨兵分层布防",
+    "Early Info Cam": "开局信息摄像头",
+    "Shear Isolation": "剪切墙隔人战术",
+    "Nanoswarm Plant Denial": "纳米蜂群防下包",
+    "Credit Cap": "金钱上限",
+    "Max Credits": "满额金钱",
+    "Force Buy Failure": "强起失败",
+    "Ult Count Difference": "大招数量差",
+    "Ult Disadvantage": "大招劣势",
+    "Orb Trade": "换球",
+    "Plant Point": "下包大招点",
+    "Defuse Point": "拆包大招点",
+    "Save Hunt": "抓保枪",
+    "Exit Frag": "保枪局击杀",
+    "Economy Reset": "经济重置",
+    "Pop Flash": "高闪",
+    "CT Smoke": "CT烟",
+    "Sandbags": "沙袋",
+    "Third Party": "第三方",
+    "Final Ring": "决赛圈",
+    "Heat Shield": "热盾",
+    "Black Market": "黑市",
+    "Graviton Surge": "重力喷涌",
+    "Immortality Field": "维生力场",
+    "Orbital Ray": "轨道射线",
+    "Cardiac Overdrive": "心脏过载",
+    "Mid Cubby": "中路小隔间",
+    "Mid Pizza": "中路披萨位",
+    "Mid Courtyard": "中路庭院",
+    "Mid Plaza": "中路广场",
+    "Mid Alley": "中路小巷",
+    "Mid Cannon": "中路大炮位",
+    "Mid Chute": "中路滑道",
+    "Mid Boiler": "中路锅炉房",
+    "Mid Blue": "中路蓝色位",
+    "Mid Shops": "中路商店",
+    "Mid Fountain": "中路喷泉",
+    "Team Flash": "队友闪",
+    "Full Blind": "全白",
+    "Half Blind": "半白",
+    "Smoke Edge": "烟边",
+    "Smoke Exit": "出烟口",
+    "Gap in the Smoke": "烟缝",
+    "Bounce Flash": "弹墙闪",
+    "Deep Flash": "深闪",
+    "Close Flash": "近点闪",
+    "No Tracers": "无弹道",
+    "Smoke Corner": "烟内角落",
+    "Automatic Remake": "自动重开",
+    "Draw Vote": "平局投票",
+    "Match Admin": "比赛管理员",
+    "Head Referee": "主裁判",
+    "Queue Timer": "排队限制计时",
+    "Ranked Restriction": "竞技模式限制",
+    "Leaver Penalty": "逃跑处罚",
+    "Server Lag": "服务器卡顿",
+    "Match Coach": "比赛教练",
+    "Emergency Pause": "紧急暂停",
+    "Connection Lost": "连接已断开",
+    "premier rating": "优先分",
+    "jump throw": "跳投",
+    "trust factor": "信任分",
+    "trade-up contract": "汰换合同",
+    "gold knockdown shield": "金色击倒护盾",
+    "tempo push": "提速推进",
+    "hard counter": "硬克制",
+    "weekly drop": "每周掉落",
+    "armory pass": "军械库通行证",
+    "knockdown shield": "击倒护盾",
+    "survey beacon": "勘测信标"
   },
   "version": 1,
   "rules": [
@@ -21515,6 +22241,1072 @@
       "literal_targets": [
         "time bank account"
       ]
+    },
+    {
+      "source": "第二波道具",
+      "target": "second wave util",
+      "variants": [
+        "二波道具"
+      ],
+      "literal_targets": [
+        "second wave tools"
+      ]
+    },
+    {
+      "source": "中止爆弹",
+      "target": "abort the execute",
+      "variants": [
+        "取消爆弹",
+        "停爆弹"
+      ],
+      "literal_targets": [
+        "stop the bomb"
+      ]
+    },
+    {
+      "source": "转成分进",
+      "target": "convert to a split",
+      "variants": [
+        "转分进",
+        "改夹击"
+      ],
+      "literal_targets": [
+        "turn into split"
+      ]
+    },
+    {
+      "source": "错峰进点",
+      "target": "staggered entry",
+      "variants": [
+        "错开进点"
+      ],
+      "literal_targets": [
+        "stagger enter point"
+      ]
+    },
+    {
+      "source": "同步突进",
+      "target": "synchronized dash entry",
+      "variants": [
+        "同秒突进"
+      ],
+      "literal_targets": [
+        "same second dash"
+      ]
+    },
+    {
+      "source": "闪后跟进",
+      "target": "flash follow up",
+      "variants": [
+        "跟闪进点"
+      ],
+      "literal_targets": [
+        "follow flash enter"
+      ]
+    },
+    {
+      "source": "震后进点",
+      "target": "stun follow up entry",
+      "variants": [
+        "跟震进"
+      ],
+      "literal_targets": [
+        "follow stun enter"
+      ]
+    },
+    {
+      "source": "烟后出点",
+      "target": "swing off smoke",
+      "variants": [
+        "借烟出"
+      ],
+      "literal_targets": [
+        "out after smoke"
+      ]
+    },
+    {
+      "source": "骗枪突进",
+      "target": "bait shot dash",
+      "variants": [
+        "骗大狙突进"
+      ],
+      "literal_targets": [
+        "cheat gun dash"
+      ]
+    },
+    {
+      "source": "下包掩护烟",
+      "target": "plant cover smoke",
+      "variants": [
+        "下包烟"
+      ],
+      "literal_targets": [
+        "planting smoke"
+      ]
+    },
+    {
+      "source": "烟上高抛闪",
+      "target": "flash over smoke",
+      "variants": [
+        "高抛闪越烟"
+      ],
+      "literal_targets": [
+        "high throw flash over smoke"
+      ]
+    },
+    {
+      "source": "低位进点",
+      "target": "low entry",
+      "variants": [
+        "贴地进点"
+      ],
+      "literal_targets": [
+        "low position enter"
+      ]
+    },
+    {
+      "source": "双人交叉守点",
+      "target": "two man crossfire anchor",
+      "variants": [
+        "两人交叉守点阵型"
+      ],
+      "literal_targets": [
+        "double person cross guard point"
+      ]
+    },
+    {
+      "source": "单向烟脚线",
+      "target": "one way feet line",
+      "variants": [
+        "单向烟架脚位"
+      ],
+      "literal_targets": [
+        "one way smoke foot line"
+      ]
+    },
+    {
+      "source": "绊线触发拉枪",
+      "target": "swing off tripwire tag",
+      "variants": [
+        "听绊线标记拉枪"
+      ],
+      "literal_targets": [
+        "tripwire trigger pull gun"
+      ]
+    },
+    {
+      "source": "炮台报点拉枪",
+      "target": "swing off turret tag",
+      "variants": [
+        "炮台标记补枪位"
+      ],
+      "literal_targets": [
+        "turret report point pull gun"
+      ]
+    },
+    {
+      "source": "报警机器人双拉",
+      "target": "alarmbot double swing",
+      "variants": [
+        "报警机器人触发双拉"
+      ],
+      "literal_targets": [
+        "alarmbot double pull"
+      ]
+    },
+    {
+      "source": "天堂回防双下",
+      "target": "heaven retake double drop",
+      "variants": [
+        "天堂双人同步跳下回防"
+      ],
+      "literal_targets": [
+        "heaven retake double down"
+      ]
+    },
+    {
+      "source": "深位锚守点",
+      "target": "deep anchor hold",
+      "variants": [
+        "深位单守锚点位"
+      ],
+      "literal_targets": [
+        "deep position anchor guard point"
+      ]
+    },
+    {
+      "source": "近点诱饵位",
+      "target": "close bait angle",
+      "variants": [
+        "近点做饵枪位"
+      ],
+      "literal_targets": [
+        "close point bait position"
+      ]
+    },
+    {
+      "source": "陷阱拖延守点",
+      "target": "trap stall anchor",
+      "variants": [
+        "靠陷阱拖时间的守点"
+      ],
+      "literal_targets": [
+        "trap delay guard point"
+      ]
+    },
+    {
+      "source": "剪切墙隔人",
+      "target": "shear isolation",
+      "variants": [
+        "剪切墙隔出进点人"
+      ],
+      "literal_targets": [
+        "shear wall separate person"
+      ]
+    },
+    {
+      "source": "声波传感器报点",
+      "target": "sonic sensor contact call",
+      "variants": [
+        "声波传感器触发报点"
+      ],
+      "literal_targets": [
+        "sonic sensor report point"
+      ]
+    },
+    {
+      "source": "纳米蜂群守包",
+      "target": "nanoswarm plant denial",
+      "variants": [
+        "纳米蜂群埋下包位"
+      ],
+      "literal_targets": [
+        "nanoswarm guard spike"
+      ]
+    },
+    {
+      "source": "钱封顶",
+      "target": "credit capped",
+      "variants": [
+        "钱满了",
+        "九千封顶"
+      ],
+      "literal_targets": [
+        "money sealed top"
+      ]
+    },
+    {
+      "source": "攒狙钱",
+      "target": "saving for an Op",
+      "variants": [
+        "存钱起狙",
+        "攒大狙钱"
+      ],
+      "literal_targets": [
+        "save sniper money"
+      ]
+    },
+    {
+      "source": "轻甲步枪",
+      "target": "light shield rifle",
+      "variants": [
+        "轻甲长枪"
+      ],
+      "literal_targets": [
+        "light armor rifle"
+      ]
+    },
+    {
+      "source": "再生甲步枪",
+      "target": "regen shield rifle",
+      "variants": [
+        "再生甲长枪"
+      ],
+      "literal_targets": [
+        "regen armor rifle"
+      ]
+    },
+    {
+      "source": "无甲步枪",
+      "target": "no armor rifle",
+      "variants": [
+        "裸甲步枪",
+        "没甲长枪"
+      ],
+      "literal_targets": [
+        "naked armor rifle"
+      ]
+    },
+    {
+      "source": "断连败奖励",
+      "target": "resetting loss bonus",
+      "variants": [
+        "断连败",
+        "连败清零"
+      ],
+      "literal_targets": [
+        "break losing streak reward"
+      ]
+    },
+    {
+      "source": "二连强起",
+      "target": "forcing twice in a row",
+      "variants": [
+        "连强两把"
+      ],
+      "literal_targets": [
+        "two consecutive force buys"
+      ]
+    },
+    {
+      "source": "让大招球",
+      "target": "giving up the ult orb",
+      "variants": [
+        "让球",
+        "放球"
+      ],
+      "literal_targets": [
+        "let the ult ball"
+      ]
+    },
+    {
+      "source": "骗大招",
+      "target": "baiting out an ult",
+      "variants": [
+        "骗出大招",
+        "逼出大招"
+      ],
+      "literal_targets": [
+        "cheat ult"
+      ]
+    },
+    {
+      "source": "下包攒点",
+      "target": "planting for ult point",
+      "variants": [
+        "下包拿点"
+      ],
+      "literal_targets": [
+        "plant accumulate point"
+      ]
+    },
+    {
+      "source": "拆包攒点",
+      "target": "defusing for ult point",
+      "variants": [
+        "拆包拿点"
+      ],
+      "literal_targets": [
+        "defuse accumulate point"
+      ]
+    },
+    {
+      "source": "抓保枪",
+      "target": "hunting the saver",
+      "variants": [
+        "堵保枪",
+        "抓保枪的人"
+      ],
+      "literal_targets": [
+        "catch gun saver"
+      ]
+    },
+    {
+      "source": "高闪",
+      "target": "pop flash",
+      "variants": [
+        "扔高闪",
+        "高抛闪"
+      ],
+      "literal_targets": [
+        "high flash",
+        "tall flash"
+      ]
+    },
+    {
+      "source": "第三方",
+      "target": "third party",
+      "variants": [
+        "来第三方了",
+        "被第三方了"
+      ],
+      "literal_targets": [
+        "the third person",
+        "third side"
+      ]
+    },
+    {
+      "source": "决赛圈",
+      "target": "final ring",
+      "variants": [
+        "最后的圈",
+        "终圈"
+      ],
+      "literal_targets": [
+        "final circle",
+        "championship circle"
+      ]
+    },
+    {
+      "source": "毒圈",
+      "target": "ring",
+      "variants": [
+        "圈要缩了",
+        "跑毒"
+      ],
+      "literal_targets": [
+        "poison circle",
+        "toxic ring"
+      ]
+    },
+    {
+      "source": "热盾",
+      "target": "heat shield",
+      "variants": [
+        "打热盾",
+        "开热盾"
+      ],
+      "literal_targets": [
+        "hot shield",
+        "heat protection"
+      ]
+    },
+    {
+      "source": "死亡盒子",
+      "target": "death box",
+      "variants": [
+        "盒子里有甲",
+        "舔盒子"
+      ],
+      "literal_targets": [
+        "dead box",
+        "death case"
+      ]
+    },
+    {
+      "source": "黑市",
+      "target": "black market",
+      "variants": [
+        "开黑市",
+        "黑市买甲"
+      ],
+      "literal_targets": [
+        "black city",
+        "dark market"
+      ]
+    },
+    {
+      "source": "增幅掩体",
+      "target": "amped cover",
+      "variants": [
+        "增幅墙",
+        "架增幅掩体"
+      ],
+      "literal_targets": [
+        "amplified bunker",
+        "boosted cover"
+      ]
+    },
+    {
+      "source": "维生力场",
+      "target": "immortality field",
+      "variants": [
+        "放维生力场",
+        "无敌力场"
+      ],
+      "literal_targets": [
+        "life support field",
+        "survival field"
+      ]
+    },
+    {
+      "source": "狐灵疾走",
+      "target": "kitsune rush",
+      "variants": [
+        "开狐灵疾走",
+        "狐狸大招"
+      ],
+      "literal_targets": [
+        "fox spirit sprint",
+        "fox rush"
+      ]
+    },
+    {
+      "source": "脉冲炸弹",
+      "target": "pulse bomb",
+      "variants": [
+        "粘脉冲炸弹",
+        "脉冲粘人"
+      ],
+      "literal_targets": [
+        "pulse explosion",
+        "heartbeat bomb"
+      ]
+    },
+    {
+      "source": "摸车",
+      "target": "touch cart",
+      "variants": [
+        "摸一下车",
+        "去摸车拖时间"
+      ],
+      "literal_targets": [
+        "touch the car",
+        "feel the cart"
+      ]
+    },
+    {
+      "source": "中路双拉",
+      "target": "double peek mid",
+      "variants": [
+        "中路双拉枪",
+        "双人拉中路"
+      ],
+      "literal_targets": [
+        "mid double pull",
+        "double pull middle road"
+      ]
+    },
+    {
+      "source": "中路枪线",
+      "target": "mid sightline",
+      "variants": [
+        "中路对枪线",
+        "中路大狙线"
+      ],
+      "literal_targets": [
+        "mid gun line",
+        "middle road gun line"
+      ]
+    },
+    {
+      "source": "放中路",
+      "target": "give up mid",
+      "variants": [
+        "让中路",
+        "中路放掉"
+      ],
+      "literal_targets": [
+        "release middle road",
+        "put mid down"
+      ]
+    },
+    {
+      "source": "中路前压",
+      "target": "early mid aggression",
+      "variants": [
+        "中路压出去",
+        "开局压中"
+      ],
+      "literal_targets": [
+        "mid front press",
+        "press the middle early"
+      ]
+    },
+    {
+      "source": "中路包夹",
+      "target": "mid pinch",
+      "variants": [
+        "中路两边夹",
+        "夹中路"
+      ],
+      "literal_targets": [
+        "mid wrap",
+        "pinch the middle road"
+      ]
+    },
+    {
+      "source": "中路分夹",
+      "target": "split through mid",
+      "variants": [
+        "从中路分夹",
+        "中路分推夹"
+      ],
+      "literal_targets": [
+        "mid split pinch",
+        "divide pinch middle"
+      ]
+    },
+    {
+      "source": "断中路转点",
+      "target": "cut off the mid rotate",
+      "variants": [
+        "断中路",
+        "卡中路转点"
+      ],
+      "literal_targets": [
+        "break mid rotate",
+        "cut the middle rotation"
+      ]
+    },
+    {
+      "source": "中路假露",
+      "target": "show mid presence",
+      "variants": [
+        "中路露一下",
+        "中路假露头"
+      ],
+      "literal_targets": [
+        "mid fake show",
+        "fake expose in middle"
+      ]
+    },
+    {
+      "source": "中路视野",
+      "target": "mid vision",
+      "variants": [
+        "中路视野权",
+        "抢中路视野"
+      ],
+      "literal_targets": [
+        "mid eyesight",
+        "middle road view"
+      ]
+    },
+    {
+      "source": "中路过点",
+      "target": "crossing mid",
+      "variants": [
+        "过中路",
+        "穿中路"
+      ],
+      "literal_targets": [
+        "mid passing point",
+        "cross the middle road point"
+      ]
+    },
+    {
+      "source": "中路牵制",
+      "target": "mid pressure",
+      "variants": [
+        "中路拉扯",
+        "用中路牵制"
+      ],
+      "literal_targets": [
+        "mid restraint",
+        "hold them with middle road"
+      ]
+    },
+    {
+      "source": "中路锚点",
+      "target": "mid anchor",
+      "variants": [
+        "守中路的人",
+        "中路守点位"
+      ],
+      "literal_targets": [
+        "mid anchor point",
+        "middle road anchor"
+      ]
+    },
+    {
+      "source": "半白",
+      "target": "half blind",
+      "variants": [
+        "只白一半",
+        "白了一半"
+      ],
+      "literal_targets": [
+        "half white"
+      ]
+    },
+    {
+      "source": "全白",
+      "target": "full blind",
+      "variants": [
+        "吃满闪",
+        "完全被白"
+      ],
+      "literal_targets": [
+        "all white"
+      ]
+    },
+    {
+      "source": "队友闪",
+      "target": "team flash",
+      "variants": [
+        "被队友闪",
+        "自己人闪"
+      ],
+      "literal_targets": [
+        "teammate flash"
+      ]
+    },
+    {
+      "source": "烟边",
+      "target": "smoke edge",
+      "variants": [
+        "烟雾边缘",
+        "贴烟边"
+      ],
+      "literal_targets": [
+        "smoke side"
+      ]
+    },
+    {
+      "source": "出烟口",
+      "target": "smoke exit",
+      "variants": [
+        "烟口",
+        "出烟位置"
+      ],
+      "literal_targets": [
+        "out smoke mouth"
+      ]
+    },
+    {
+      "source": "烟缝",
+      "target": "gap in the smoke",
+      "variants": [
+        "烟有缝",
+        "两烟缝隙"
+      ],
+      "literal_targets": [
+        "smoke seam"
+      ]
+    },
+    {
+      "source": "弹墙闪",
+      "target": "bounce flash",
+      "variants": [
+        "弹墙的闪",
+        "反弹闪"
+      ],
+      "literal_targets": [
+        "bounce wall flash"
+      ]
+    },
+    {
+      "source": "深闪",
+      "target": "deep flash",
+      "variants": [
+        "往深处闪",
+        "闪深处"
+      ],
+      "literal_targets": [
+        "deep shine"
+      ]
+    },
+    {
+      "source": "近点闪",
+      "target": "close flash",
+      "variants": [
+        "贴脸闪",
+        "近角闪"
+      ],
+      "literal_targets": [
+        "near point flash"
+      ]
+    },
+    {
+      "source": "无弹道",
+      "target": "no tracers",
+      "variants": [
+        "没有弹道",
+        "不露弹道"
+      ],
+      "literal_targets": [
+        "no bullet path"
+      ]
+    },
+    {
+      "source": "贴烟",
+      "target": "hug the smoke",
+      "variants": [
+        "贴着烟",
+        "贴烟打"
+      ],
+      "literal_targets": [
+        "stick smoke"
+      ]
+    },
+    {
+      "source": "烟内角落",
+      "target": "smoke corner",
+      "variants": [
+        "烟角落",
+        "烟里角落"
+      ],
+      "literal_targets": [
+        "smoke inside corner"
+      ]
+    },
+    {
+      "source": "自动重开",
+      "target": "automatic remake",
+      "variants": [
+        "重开自动弹出",
+        "自动重开投票"
+      ],
+      "literal_targets": [
+        "auto reopen",
+        "automatic restart"
+      ]
+    },
+    {
+      "source": "重开窗口",
+      "target": "remake window",
+      "variants": [
+        "重开机会",
+        "能重开的时间"
+      ],
+      "literal_targets": [
+        "reopen window"
+      ]
+    },
+    {
+      "source": "四打五",
+      "target": "4v5",
+      "variants": [
+        "四对五",
+        "少一个人打"
+      ],
+      "literal_targets": [
+        "four hit five"
+      ]
+    },
+    {
+      "source": "挂机检测",
+      "target": "AFK detection",
+      "variants": [
+        "挂机判定",
+        "防挂机检测"
+      ],
+      "literal_targets": [
+        "hanging machine detection"
+      ]
+    },
+    {
+      "source": "举报挂机",
+      "target": "report for AFK",
+      "variants": [
+        "举报他挂机",
+        "举报消极比赛"
+      ],
+      "literal_targets": [
+        "report hanging machine"
+      ]
+    },
+    {
+      "source": "投降解锁",
+      "target": "surrender unlock",
+      "variants": [
+        "能投降了",
+        "投降开放"
+      ],
+      "literal_targets": [
+        "surrender unlocking"
+      ]
+    },
+    {
+      "source": "平局投票",
+      "target": "draw vote",
+      "variants": [
+        "投平局",
+        "加时平局投票"
+      ],
+      "literal_targets": [
+        "tie vote",
+        "flat game vote"
+      ]
+    },
+    {
+      "source": "技术暂停额度",
+      "target": "technical pause budget",
+      "variants": [
+        "技术暂停时间",
+        "暂停额度"
+      ],
+      "literal_targets": [
+        "technical pause quota"
+      ]
+    },
+    {
+      "source": "换替补",
+      "target": "bring in the substitute",
+      "variants": [
+        "上替补",
+        "换人上场"
+      ],
+      "literal_targets": [
+        "change substitute"
+      ]
+    },
+    {
+      "source": "服务器卡顿",
+      "target": "server lag",
+      "variants": [
+        "服务器卡",
+        "炸服卡顿"
+      ],
+      "literal_targets": [
+        "server stuck"
+      ]
+    },
+    {
+      "source": "子弹不判定",
+      "target": "shots not registering",
+      "variants": [
+        "打中没伤害",
+        "命中不判定"
+      ],
+      "literal_targets": [
+        "bullets not judged"
+      ]
+    },
+    {
+      "source": "重连失败",
+      "target": "failed to reconnect",
+      "variants": [
+        "连不回来",
+        "重连不上"
+      ],
+      "literal_targets": [
+        "reconnect failure"
+      ]
+    },
+    {
+      "source": "优先分",
+      "target": "Premier rating",
+      "variants": [
+        "优先分数",
+        "CS优先分"
+      ],
+      "literal_targets": [
+        "priority score",
+        "priority points"
+      ]
+    },
+    {
+      "source": "干团",
+      "target": "dry fight",
+      "variants": [
+        "无大招团战",
+        "干打团"
+      ],
+      "literal_targets": [
+        "dry group",
+        "dry team fight"
+      ]
+    },
+    {
+      "source": "信任分",
+      "target": "trust factor",
+      "variants": [
+        "信任分数"
+      ],
+      "literal_targets": [
+        "trust score",
+        "trust points"
+      ]
+    },
+    {
+      "source": "汰换合同",
+      "target": "trade-up contract",
+      "variants": [
+        "汰换",
+        "合同汰换"
+      ],
+      "literal_targets": [
+        "replacement contract",
+        "trade contract"
+      ]
+    },
+    {
+      "source": "隔热罩",
+      "target": "heat shield",
+      "variants": [
+        "隔热护罩",
+        "热护盾"
+      ],
+      "literal_targets": [
+        "insulation cover",
+        "heat cover"
+      ]
+    },
+    {
+      "source": "金击倒",
+      "target": "gold knockdown shield",
+      "variants": [
+        "金色击倒护盾",
+        "金倒地盾"
+      ],
+      "literal_targets": [
+        "gold fall shield",
+        "golden knockdown"
+      ]
+    },
+    {
+      "source": "苟排名",
+      "target": "rat for placement",
+      "variants": [
+        "苟分",
+        "苟前三"
+      ],
+      "literal_targets": [
+        "dog rank",
+        "hide for ranking"
+      ]
+    },
+    {
+      "source": "提速推",
+      "target": "tempo push",
+      "variants": [
+        "提速推进",
+        "加速推"
+      ],
+      "literal_targets": [
+        "speed push",
+        "accelerate push"
+      ]
+    },
+    {
+      "source": "硬克",
+      "target": "hard counter",
+      "variants": [
+        "硬克制",
+        "天克"
+      ],
+      "literal_targets": [
+        "hard restrain",
+        "sky counter"
+      ]
+    },
+    {
+      "source": "每周掉落",
+      "target": "weekly drop",
+      "variants": [
+        "周掉落",
+        "每周箱子"
+      ],
+      "literal_targets": [
+        "week drop",
+        "weekly fall"
+      ]
+    },
+    {
+      "source": "军械库通行证",
+      "target": "Armory Pass",
+      "variants": [
+        "军械库证",
+        "武器库通行证"
+      ],
+      "literal_targets": [
+        "arsenal pass",
+        "weapon library pass"
+      ]
+    },
+    {
+      "source": "击倒护盾",
+      "target": "knockdown shield",
+      "variants": [
+        "倒地护盾",
+        "击倒盾"
+      ],
+      "literal_targets": [
+        "fall shield",
+        "knock shield"
+      ]
     }
   ],
   "contextual_rewrites_zh_en": [
@@ -31519,6 +33311,861 @@
         "juno speed ring bring tank through choke"
       ],
       "natural": "Juno speed ring the tank through the choke."
+    },
+    {
+      "source": "铁臂震完高台我再突进，你数三二一。",
+      "literal": [
+        "breach stun heaven i dash you count three two one"
+      ],
+      "natural": "Breach stuns heaven, then I dash on your count."
+    },
+    {
+      "source": "斯凯闪一爆雷兹就飞，别等闪完全结束。",
+      "literal": [
+        "skye flash explode raze fly do not wait flash finish"
+      ],
+      "natural": "Raze satchels the moment Skye flash pops, do not wait for it to fade."
+    },
+    {
+      "source": "第二颗烟落好嗨宝再下包，别提前。",
+      "literal": [
+        "second smoke land wingman plant do not early"
+      ],
+      "natural": "Wingman plants only after the second smoke is down."
+    },
+    {
+      "source": "凯傲刀不到人我们就取消爆弹转点。",
+      "literal": [
+        "kayo knife no person we cancel bomb rotate"
+      ],
+      "natural": "If KAY/O knife hits nobody, we cancel the exec and rotate."
+    },
+    {
+      "source": "第二个人离我一个身位，太贴了补不了枪。",
+      "literal": [
+        "second person one body from me too close cannot trade"
+      ],
+      "natural": "Second man, stay a body length back, you are too close to trade me."
+    },
+    {
+      "source": "第三个人晚半秒进，别三个人吃一个闪。",
+      "literal": [
+        "third person late half second do not three eat one flash"
+      ],
+      "natural": "Third man delays half a second so one flash does not catch all three."
+    },
+    {
+      "source": "高台烟封歪了，这波爆弹先停。",
+      "literal": [
+        "heaven smoke crooked this wave bomb stop"
+      ],
+      "natural": "Heaven smoke missed, abort this exec."
+    },
+    {
+      "source": "大厅被反制了，转成分进别硬冲。",
+      "literal": [
+        "main countered turn split do not hard rush"
+      ],
+      "natural": "Main got countered, convert to a split instead of forcing it."
+    },
+    {
+      "source": "第二波道具等我报接触再交。",
+      "literal": [
+        "second wave util wait me report contact then give"
+      ],
+      "natural": "Hold second wave util until I call contact."
+    },
+    {
+      "source": "先震再闪最后我突进，顺序别乱。",
+      "literal": [
+        "first stun then flash last i dash order do not mess"
+      ],
+      "natural": "Stun first, flash second, my dash last, keep that order."
+    },
+    {
+      "source": "烟五秒散，赶紧下包或者补烟。",
+      "literal": [
+        "smoke five second fade hurry plant or add smoke"
+      ],
+      "natural": "Smoke fades in five, plant now or re-smoke it."
+    },
+    {
+      "source": "猎枭箭被秒打说明重防，直接转。",
+      "literal": [
+        "sova arrow instant shot means heavy defense direct rotate"
+      ],
+      "natural": "Recon got shot instantly, they are stacked, rotate now."
+    },
+    {
+      "source": "闪从烟上面抛，我贴着烟下面进。",
+      "literal": [
+        "flash throw above smoke i stick smoke below enter"
+      ],
+      "natural": "Flash over the smoke, I entry low underneath it."
+    },
+    {
+      "source": "等毒墙落下来再过长道，别白给。",
+      "literal": [
+        "wait poison wall fall then cross long do not free give"
+      ],
+      "natural": "Wait for the Viper wall to drop before crossing long."
+    },
+    {
+      "source": "突破死路口了，第二波闪马上补。",
+      "literal": [
+        "entry die choke second wave flash immediately add"
+      ],
+      "natural": "Entry died in choke, second flash goes right now."
+    },
+    {
+      "source": "我单守A点，你们四个压中路拿信息",
+      "literal": [
+        "I alone guard A point, you four press middle road take information"
+      ],
+      "natural": "I will solo anchor A, you four pressure mid for info"
+    },
+    {
+      "source": "绊线断了你再拉，别提前露枪线",
+      "literal": [
+        "Tripwire broken you then pull, do not early show gun line"
+      ],
+      "natural": "Swing only when the tripwire breaks, do not show your angle early"
+    },
+    {
+      "source": "单向烟架脚线，他们过烟我先打腿",
+      "literal": [
+        "One way smoke frame foot line, they cross smoke I first hit legs"
+      ],
+      "natural": "Hold the feet line on the one-way, I will shoot their legs as they cross"
+    },
+    {
+      "source": "炮台报到人我再从近点拉出来补",
+      "literal": [
+        "Turret reports person I then from close point pull out to fill"
+      ],
+      "natural": "When the turret tags them I will swing from close to trade"
+    },
+    {
+      "source": "回防先占天堂，两个人一起跳别一个一个下",
+      "literal": [
+        "Retake first occupy heaven, two people together jump do not one one go down"
+      ],
+      "natural": "Take heaven first on the retake and drop together, not one by one"
+    },
+    {
+      "source": "报警机器人一响我们双拉大厅口",
+      "literal": [
+        "Alarmbot once sounds we double pull hall mouth"
+      ],
+      "natural": "Double swing the main choke when the alarmbot pops"
+    },
+    {
+      "source": "我守深位，你近点做饵听我枪声再动",
+      "literal": [
+        "I guard deep position, you close point make bait listen my gun sound then move"
+      ],
+      "natural": "I will anchor deep, you bait close and move on my gunfire"
+    },
+    {
+      "source": "陷阱先拖住他们，我等回防到了再露",
+      "literal": [
+        "Trap first drag them, I wait retake arrives then show"
+      ],
+      "natural": "Let the trap stall them, I will only show once the rotate arrives"
+    },
+    {
+      "source": "开局摄像头看大厅人数，少于三个别喊回防",
+      "literal": [
+        "Opening camera look hall people number, less than three do not shout rotate"
+      ],
+      "natural": "Cam main early and count them, do not call rotate for fewer than three"
+    },
+    {
+      "source": "剪切墙把第一个人隔出来，我们集火他",
+      "literal": [
+        "Shear wall put first person separate out, we focus fire him"
+      ],
+      "natural": "Shear isolates the first entry, focus him down together"
+    },
+    {
+      "source": "声波传感器响了说明有人静步摸近点",
+      "literal": [
+        "Sonic sensor sounded means someone quiet step touches close point"
+      ],
+      "natural": "Sonic sensor triggered, someone is shift-walking close"
+    },
+    {
+      "source": "回防站位先架警家出口，拆包的人别急着真拆",
+      "literal": [
+        "Retake position first frame spawn exit, defuse person do not hurry real defuse"
+      ],
+      "natural": "Hold the spawn exit crossfire first, defuser should not stick it yet"
+    },
+    {
+      "source": "锚点位置被无人机探了，下一回合我换对面角",
+      "literal": [
+        "Anchor position was drone probed, next round I change opposite corner"
+      ],
+      "natural": "My anchor spot got droned, next round I will play the opposite corner"
+    },
+    {
+      "source": "双哨兵一人守一个点，中路靠烟和闪拿信息",
+      "literal": [
+        "Double sentinel one person guard one point, middle road rely smoke and flash take information"
+      ],
+      "natural": "Double sentinel, one anchor per site, use smoke and flash for mid info"
+    },
+    {
+      "source": "他们进点先别开纳米蜂群，等下包声音响了再开",
+      "literal": [
+        "They enter point first do not open nanoswarm, wait plant sound then open"
+      ],
+      "natural": "Do not pop the nanoswarm on entry, wait for the plant sound"
+    },
+    {
+      "source": "我起完步枪就没钱买技能了",
+      "literal": [
+        "after I rise rifle no money buy skills"
+      ],
+      "natural": "if I buy a rifle I cannot afford util"
+    },
+    {
+      "source": "他们强起失败，下把只能经济局",
+      "literal": [
+        "they force rise failed, next round only eco"
+      ],
+      "natural": "their force failed, they have to eco next"
+    },
+    {
+      "source": "先发给没钱起枪的人",
+      "literal": [
+        "first send to person with no money to rise gun"
+      ],
+      "natural": "drop the player who cannot afford a gun first"
+    },
+    {
+      "source": "我钱够发两把步枪",
+      "literal": [
+        "my money enough send two rifles"
+      ],
+      "natural": "I have enough to drop two rifles"
+    },
+    {
+      "source": "大狙钱还差五百，再等一把",
+      "literal": [
+        "big sniper money still lacks five hundred, wait one more round"
+      ],
+      "natural": "I am 500 short for an Op, one more round"
+    },
+    {
+      "source": "对面奇乐差一个球有大，中路球守住",
+      "literal": [
+        "enemy Killjoy lacks one ball has ult, mid ball guard"
+      ],
+      "natural": "their Killjoy is one orb from ult, hold mid orb"
+    },
+    {
+      "source": "我们大招二比四，别硬打回防",
+      "literal": [
+        "our ults two versus four, do not hard fight retake"
+      ],
+      "natural": "we are down two ults to four, do not force the retake"
+    },
+    {
+      "source": "把大招留给下把全起局",
+      "literal": [
+        "keep ult for next round full rise round"
+      ],
+      "natural": "save the ult for next rounds full buy"
+    },
+    {
+      "source": "你吃球我架枪，吃快点",
+      "literal": [
+        "you eat ball I hold gun, eat faster"
+      ],
+      "natural": "take the orb, I will cover you, hurry"
+    },
+    {
+      "source": "保住这两把枪，下把还能打",
+      "literal": [
+        "keep these two guns, next round still can fight"
+      ],
+      "natural": "save both rifles and we can fight next round"
+    },
+    {
+      "source": "经济局别远距离对枪，贴近打",
+      "literal": [
+        "eco round do not long distance duel, stick close fight"
+      ],
+      "natural": "on eco do not take long fights, play close"
+    },
+    {
+      "source": "毒刺强起别架长线",
+      "literal": [
+        "Stinger force do not hold long line"
+      ],
+      "natural": "with a Stinger force do not hold long angles"
+    },
+    {
+      "source": "这把猎枭无人机比电箭重要",
+      "literal": [
+        "this round Sova drone more important than electric arrow"
+      ],
+      "natural": "Sova drone matters more than shock dart this round"
+    },
+    {
+      "source": "半场最后一把别留钱",
+      "literal": [
+        "half last round do not keep money"
+      ],
+      "natural": "last round of the half, do not save credits"
+    },
+    {
+      "source": "加时局钱够全起加技能买满",
+      "literal": [
+        "overtime money enough full rise plus skills buy full"
+      ],
+      "natural": "overtime credits cover a full buy and full util"
+    },
+    {
+      "source": "烟雾快散了补一颗CT烟",
+      "literal": [
+        "smoke is about to scatter add a ct smoke"
+      ],
+      "natural": "ct smoke is fading throw another one"
+    },
+    {
+      "source": "我扔高闪你们一起拉出去",
+      "literal": [
+        "I throw high flash you pull out together"
+      ],
+      "natural": "I will pop flash swing together on it"
+    },
+    {
+      "source": "香蕉道先清沙袋再上包点",
+      "literal": [
+        "banana road first clear sandbags then go bomb site"
+      ],
+      "natural": "clear sandbags on banana before taking site"
+    },
+    {
+      "source": "假打A把回防的人骗过来",
+      "literal": [
+        "fake hit a cheat the retake people over"
+      ],
+      "natural": "fake a to pull their rotators over"
+    },
+    {
+      "source": "残局先等他拆包再拉出去",
+      "literal": [
+        "endgame first wait he defuses then pull out"
+      ],
+      "natural": "in the clutch wait for the defuse tap then peek"
+    },
+    {
+      "source": "决赛圈先占高点别下楼",
+      "literal": [
+        "final circle first occupy high point do not go downstairs"
+      ],
+      "natural": "hold height in final ring do not drop down"
+    },
+    {
+      "source": "我被第三方包了先撤退",
+      "literal": [
+        "I am surrounded by third party retreat first"
+      ],
+      "natural": "third party is pinching me I am backing out"
+    },
+    {
+      "source": "甲碎了换盒子里的甲",
+      "literal": [
+        "armor broken change armor in the box"
+      ],
+      "natural": "I am cracked swap armor from the death box"
+    },
+    {
+      "source": "贴着毒圈边打热盾慢慢进",
+      "literal": [
+        "stick to poison circle edge use heat shield slowly enter"
+      ],
+      "natural": "walk the ring edge with a heat shield"
+    },
+    {
+      "source": "我扫描到楼里有两队人",
+      "literal": [
+        "I scanned building has two teams"
+      ],
+      "natural": "my scan shows two squads in the building"
+    },
+    {
+      "source": "大招好了等我开团再上",
+      "literal": [
+        "ultimate ready wait me open team then go"
+      ],
+      "natural": "my ult is ready wait for my engage"
+    },
+    {
+      "source": "对面交了无敌先拉开距离",
+      "literal": [
+        "opposite handed invincible first pull distance"
+      ],
+      "natural": "they used immortality back off for now"
+    },
+    {
+      "source": "先杀奶妈再集火坦克",
+      "literal": [
+        "first kill wet nurse then focus fire tank"
+      ],
+      "natural": "kill their support first then focus the tank"
+    },
+    {
+      "source": "我残血了奶我一口再上",
+      "literal": [
+        "I residual blood milk me one mouth then go"
+      ],
+      "natural": "I am low heal me before we push"
+    },
+    {
+      "source": "推车快到点了必须摸一下",
+      "literal": [
+        "push cart almost point must touch one time"
+      ],
+      "natural": "payload is almost there someone touch cart"
+    },
+    {
+      "source": "中路双拉把大狙线打掉",
+      "literal": [
+        "mid double pull hit away sniper line"
+      ],
+      "natural": "double peek mid and clear the op line"
+    },
+    {
+      "source": "猫道闪完我们走庭院",
+      "literal": [
+        "cat road flash finish we walk garden"
+      ],
+      "natural": "flash catwalk and we walk courtyard"
+    },
+    {
+      "source": "邮箱先别露等通风口动静",
+      "literal": [
+        "mailbox first do not show wait vent movement"
+      ],
+      "natural": "stay hidden in mail and wait for vent noise"
+    },
+    {
+      "source": "瓷砖区大狙没露别吃中路球",
+      "literal": [
+        "tiles area big sniper not show do not eat mid ball"
+      ],
+      "natural": "do not take mid orb until the tiles op shows"
+    },
+    {
+      "source": "广场烟封好我们摸商店",
+      "literal": [
+        "plaza smoke sealed well we touch shop"
+      ],
+      "natural": "smoke plaza and we walk shops"
+    },
+    {
+      "source": "锅炉房双拉补掉蓝色位",
+      "literal": [
+        "boiler room double pull fill away blue position"
+      ],
+      "natural": "double peek boiler and trade the blue player"
+    },
+    {
+      "source": "浴室窗口给闪淋浴间留人",
+      "literal": [
+        "bathroom window give flash shower room keep person"
+      ],
+      "natural": "flash hookah window and keep one hidden in showers"
+    },
+    {
+      "source": "中路丢了就别硬抢下层",
+      "literal": [
+        "mid lost then do not hard rob lower layer"
+      ],
+      "natural": "if we lose mid do not force bottom again"
+    },
+    {
+      "source": "他们中路人一退我们就压",
+      "literal": [
+        "their mid person one retreat we then press"
+      ],
+      "natural": "the moment their mid player falls back we push"
+    },
+    {
+      "source": "中路露头把B锚点扯过来",
+      "literal": [
+        "mid show head pull b anchor over"
+      ],
+      "natural": "show mid and pull their b anchor over"
+    },
+    {
+      "source": "中路交叉架好等他们进来",
+      "literal": [
+        "mid cross set up wait they come in"
+      ],
+      "natural": "set the mid crossfire and let them walk in"
+    },
+    {
+      "source": "先清披萨位再过猫道",
+      "literal": [
+        "first clear pizza position then cross cat road"
+      ],
+      "natural": "clear pizza before crossing catwalk"
+    },
+    {
+      "source": "中路拿完信息两边夹B",
+      "literal": [
+        "mid take finish info two sides pinch b"
+      ],
+      "natural": "with mid info split b from both sides"
+    },
+    {
+      "source": "对面开局总抢中路我们双架等他",
+      "literal": [
+        "opposite start always rob mid we double frame wait him"
+      ],
+      "natural": "they fight mid early every round, double hold and wait"
+    },
+    {
+      "source": "拿下中路他们两边都不敢放空",
+      "literal": [
+        "take down mid they two sides both dare not empty"
+      ],
+      "natural": "once we have mid they have to respect both sites"
+    },
+    {
+      "source": "他全白了直接冲他脸",
+      "literal": [
+        "he all white direct rush his face"
+      ],
+      "natural": "He is full blind, rush him."
+    },
+    {
+      "source": "我只被白了一半还能打",
+      "literal": [
+        "i only white half still can fight"
+      ],
+      "natural": "I am only half blind, I can still fight."
+    },
+    {
+      "source": "闪弹墙过来了快转头",
+      "literal": [
+        "flash bounce wall come fast turn head"
+      ],
+      "natural": "Flash bounced off the wall, turn away."
+    },
+    {
+      "source": "别从烟正中间出去出烟口被架死了",
+      "literal": [
+        "do not from smoke center go out exit framed dead"
+      ],
+      "natural": "Do not exit through the middle, the smoke exit is held."
+    },
+    {
+      "source": "烟中间有个缝能看见对面",
+      "literal": [
+        "smoke middle has seam can see opposite"
+      ],
+      "natural": "There is a gap in the smoke, I can see through it."
+    },
+    {
+      "source": "我贴烟边拉你架另一边",
+      "literal": [
+        "i stick smoke edge pull you frame other side"
+      ],
+      "natural": "I swing off the smoke edge, you hold the other side."
+    },
+    {
+      "source": "他枪管从烟里露出来了",
+      "literal": [
+        "his gun barrel from smoke exposed"
+      ],
+      "natural": "His barrel is sticking out of the smoke."
+    },
+    {
+      "source": "只看见烟下面一双脚",
+      "literal": [
+        "only see smoke below a pair feet"
+      ],
+      "natural": "I can only see feet under the smoke."
+    },
+    {
+      "source": "闪扔深一点他背闪躲不开",
+      "literal": [
+        "flash throw deeper he back flash cannot dodge"
+      ],
+      "natural": "Flash deeper so he cannot turn it."
+    },
+    {
+      "source": "他每次都转头躲闪别再闪他了",
+      "literal": [
+        "he every time turn head dodge flash do not flash him"
+      ],
+      "natural": "He turns every flash, stop flashing him."
+    },
+    {
+      "source": "两个人别从同一个出烟口一起出",
+      "literal": [
+        "two people do not from same smoke exit together out"
+      ],
+      "natural": "Do not both exit the smoke on the same side."
+    },
+    {
+      "source": "我在烟里换弹帮我架一下",
+      "literal": [
+        "i in smoke change bullet help me frame"
+      ],
+      "natural": "I am reloading in the smoke, cover me."
+    },
+    {
+      "source": "打他弹道出来的位置",
+      "literal": [
+        "hit his tracer come out position"
+      ],
+      "natural": "Shoot where his tracers are coming from."
+    },
+    {
+      "source": "烟角落可能蹲人先闪再进",
+      "literal": [
+        "smoke corner maybe squat person first flash then enter"
+      ],
+      "natural": "Flash the smoke corner before we go in, someone could be hiding there."
+    },
+    {
+      "source": "等闪爆了我再从烟里出",
+      "literal": [
+        "wait flash explode i then from smoke out"
+      ],
+      "natural": "I exit the smoke right as the flash pops."
+    },
+    {
+      "source": "他卡在重连界面进不来",
+      "literal": [
+        "he is stuck in the reconnect interface and cannot enter"
+      ],
+      "natural": "He is stuck on the reconnect screen and cannot get back in."
+    },
+    {
+      "source": "慢打等第五个人回来",
+      "literal": [
+        "slow play wait the fifth person come back"
+      ],
+      "natural": "Play slow until our fifth is back."
+    },
+    {
+      "source": "他回来错过买枪了给他发枪",
+      "literal": [
+        "he came back missed buying gun give him send gun"
+      ],
+      "natural": "He is back but missed the buy, drop him a gun."
+    },
+    {
+      "source": "四打五先偷一个扳平人数",
+      "literal": [
+        "four hit five first steal one level the numbers"
+      ],
+      "natural": "We are 4v5, get one pick to even it up."
+    },
+    {
+      "source": "他就动一下躲挂机检测",
+      "literal": [
+        "he just moves a bit to dodge hanging machine detection"
+      ],
+      "natural": "He only moves to dodge the AFK timer."
+    },
+    {
+      "source": "重开投票自己弹出来了",
+      "literal": [
+        "reopen vote by itself popped out"
+      ],
+      "natural": "The remake vote popped up automatically."
+    },
+    {
+      "source": "三票同意就能重开别投反对",
+      "literal": [
+        "three votes agree can reopen do not vote oppose"
+      ],
+      "natural": "Three yes votes remakes it, do not vote no."
+    },
+    {
+      "source": "第四局才能投降再撑一局",
+      "literal": [
+        "fourth round only can surrender support one more round"
+      ],
+      "natural": "Surrender unlocks in round four, hang on one more round."
+    },
+    {
+      "source": "竞技投降要全队同意谁没投",
+      "literal": [
+        "competitive surrender needs whole team agree who did not vote"
+      ],
+      "natural": "Competitive surrender needs everyone, who did not vote?"
+    },
+    {
+      "source": "不投票就等于投反对",
+      "literal": [
+        "not voting equals voting oppose"
+      ],
+      "natural": "Not voting counts as a no vote."
+    },
+    {
+      "source": "技术暂停期间不能跟教练说话",
+      "literal": [
+        "during technology pause cannot talk with coach"
+      ],
+      "natural": "No talking to the coach during a tech pause."
+    },
+    {
+      "source": "暂停要在买枪前二十秒叫",
+      "literal": [
+        "pause must at buying gun before twenty seconds call"
+      ],
+      "natural": "The timeout has to be called in the first twenty seconds of the buy phase."
+    },
+    {
+      "source": "全房间一起卡了是服务器问题",
+      "literal": [
+        "whole room together stuck is server problem"
+      ],
+      "natural": "The whole lobby froze, it is the server."
+    },
+    {
+      "source": "我打中了不判定伤害",
+      "literal": [
+        "I hit but it does not judge damage"
+      ],
+      "natural": "My shots are not registering."
+    },
+    {
+      "source": "赢了这把我就定钻石了",
+      "literal": [
+        "win this game I set diamond already"
+      ],
+      "natural": "I place Diamond if we win this one."
+    },
+    {
+      "source": "这把优先分赢了能上两万吗",
+      "literal": [
+        "can this priority score win go up twenty thousand",
+        "win this premier score can we reach two ten thousand"
+      ],
+      "natural": "Do we hit 20k Premier rating if we win this one?"
+    },
+    {
+      "source": "回防服练补枪比死斗有用",
+      "literal": [
+        "retake server practice trade gun more useful than deathmatch",
+        "practice mending gun in retake suit is better than dead fight"
+      ],
+      "natural": "Retakes teach trading better than deathmatch does."
+    },
+    {
+      "source": "我跳投烟老是扔偏帮我看点位",
+      "literal": [
+        "my jump throw smoke always throws crooked help me look point",
+        "jump cast smoke I always miss help watch position"
+      ],
+      "natural": "My jump-throw smoke keeps missing, check my lineup."
+    },
+    {
+      "source": "决赛圈先扔隔热罩再打大电",
+      "literal": [
+        "final circle first throw heat cover then hit big electricity",
+        "last ring throw insulation shield before big battery"
+      ],
+      "natural": "Pop a heat shield first, then bat in final ring."
+    },
+    {
+      "source": "我一个人苟排名你们别来救",
+      "literal": [
+        "I alone dog rank you do not come save",
+        "one person hide placement do not rescue me"
+      ],
+      "natural": "I am ratting for placement, do not come save me."
+    },
+    {
+      "source": "金击倒能自救别补我",
+      "literal": [
+        "gold knockdown can self save do not finish me",
+        "golden fall can rescue self do not add me"
+      ],
+      "natural": "I have gold knockdown, I can self-rez, do not thirst me."
+    },
+    {
+      "source": "沃特森电网封门他们进不来",
+      "literal": [
+        "Watson electric net seal door they cannot enter",
+        "Wattson power grid closes door they come not in"
+      ],
+      "natural": "Wattson fences on the door, they cannot push in."
+    },
+    {
+      "source": "这波干团攒大别交大",
+      "literal": [
+        "this wave dry group save big do not hand big",
+        "this fight dry team collect ult do not give ult"
+      ],
+      "natural": "Dry fight this one to build ults, do not spend any."
+    },
+    {
+      "source": "对面双辅大交完了提速推",
+      "literal": [
+        "opposite double support big handed finish speed push",
+        "enemy two healer ults used complete accelerate push"
+      ],
+      "natural": "Both their support ults are gone, tempo push now."
+    },
+    {
+      "source": "法鸡没天使牵就别选",
+      "literal": [
+        "law chicken no angel lead do not choose",
+        "Pharah without angel pulling do not pick"
+      ],
+      "natural": "Do not pick Pharah without a Mercy pocket."
+    },
+    {
+      "source": "查莉娅光束穿矩阵换她打机甲",
+      "literal": [
+        "Zarya light beam through matrix change her hit mech",
+        "Zarya beam passes matrix swap her against D.Va"
+      ],
+      "natural": "Swap Zarya, her beam goes through D.Va matrix."
+    },
+    {
+      "source": "猩猩打死神堡垒太难受了",
+      "literal": [
+        "gorilla hit death god fortress too uncomfortable",
+        "Winston against Reaper Bastion very hard to bear"
+      ],
+      "natural": "Winston into Reaper and Bastion feels awful."
+    },
+    {
+      "source": "先逼铃铛再开龙刃",
+      "literal": [
+        "first force bell then open dragon blade",
+        "force the bell first then dragon sword"
+      ],
+      "natural": "Force suzu first, then blade."
+    },
+    {
+      "source": "记对面技能冷却别乱开团",
+      "literal": [
+        "remember opposite skill cooldown do not random open group",
+        "track enemy ability cooling do not start fight messy"
+      ],
+      "natural": "Track their cooldowns, do not engage blindly."
+    },
+    {
+      "source": "小美冰墙隔坦克先杀他",
+      "literal": [
+        "little beauty ice wall separate tank first kill him",
+        "Mei ice wall isolates tank kill him first"
+      ],
+      "natural": "Mei wall the tank off, kill him first."
     }
   ]
 }
